@@ -11,3 +11,5 @@ The following areas will be demonstrated in this chapter:
 
 ## Download and Setup
 As stated above we will be using the Symfony Standard Distribution. This distribution comes complete with the Symfony core libraries and the most common bundles required to create websites. You can Download the Symfony framework from the Symfony website. As I don’t want to repeat the excellent documentation provided by the Symfony book, please refer to the Installing and Configuring Symfony chapter for detailed requirements. This will guide you through the process of which package to download, how to install the required vendors, and how to correctly permission folders.
+
+    It is important to pay special attention to the Setting up Permissions section in the Installation chapter. This explains the various ways you should permission the app/cache and app/logs folders so the web server user and command line user have write access to them.
