@@ -40,3 +40,8 @@ NameVirtualHost 127.0.0.1
 </pre>
 
 Next add a new domain to the bottom of the host file located at `/etc/hosts`. Again, you will need to edit this file with `sudo` privileges.
+
+<pre>
+# /etc/hosts
+127.0.0.1     symblog.dev
+</pre>
