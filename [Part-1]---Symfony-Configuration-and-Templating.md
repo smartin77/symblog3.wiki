@@ -23,7 +23,7 @@ For the purpose of this tutorial we will be using the local domain `http://symbl
 
 Lets begin by creating a virtual host with Apache. Locate the Apache configuration file and append the following settings, making sure to change the `DocumentRoot` and Directory paths accordingly. The location and name of the Apache configuration can vary a lot depending on your OS. In Fedora its located at `/etc/httpd/conf/httpd.conf`. You will need to edit this file with `sudo` privileges.
 
-`
+> `
 # /etc/httpd/conf/httpd.conf
 
 NameVirtualHost 127.0.0.1
