@@ -56,4 +56,4 @@ $ sudo service httpd restart
 > If you find yourself creating virtual domains all the time, you can simplify this process by using Dynamic virtual hosts
 
 ### Windows users (UwAmp)
-On windows you can use any WAMP (Windows Apache MySQL Php) service. I (smartin77)[https://github.com/smartin77] recomend to use [UwAmp](http://www.uwamp.com/en/). No need to install. Just unzip and run.
+On windows you can use any WAMP (Windows Apache MySQL Php) service. I ([smartin77](https://github.com/smartin77)] recomend to use [UwAmp](http://www.uwamp.com/en/). No need to install. Just unzip and run.
