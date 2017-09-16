@@ -8,3 +8,14 @@ This tutorial will guide you through the process of creating a full featured blo
 * [[Part 4] - The Comments Model: Adding comments, Doctrine Repositories and Migrations](https://github.com/smartin77/symblog3/wiki/%5BPart-4%5D---The-Comments-Model:-Adding-comments,-Doctrine-Repositories-and-Migrations)
 * [[Part 5] - Customising the view: Twig extensions, The sidebar and Assetic](https://github.com/smartin77/symblog3/wiki/%5BPart-5%5D---Customising-the-view:-Twig-extensions,-The-sidebar-and-Assetic)
 * [[Part 6] - Testing: Unit and Functional with PHPUnit](https://github.com/smartin77/symblog3/wiki/%5BPart-6%5D---Testing:-Unit-and-Functional-with-PHPUnit)
+
+## Demo Website
+The symblog website http://symblog.co.uk is down. The original source code is available via [Github](https://github.com/dsyph3r/symblog).
+
+Original english texts are available thanks to [web.archive.org](https://web.archive.org/web/20161120022620/http://tutorial.symblog.co.uk:80/)
+
+## Translations
+* [French](http://keiruaprod.fr/symblog-fr/)
+* [Chinese](http://twpug.net/docs/symblog/)
+* [Japanese](http://symblog.ganchiku.com/)
+* [Russian (Symfony 2.8)](https://habrahabr.ru/post/301760/)
