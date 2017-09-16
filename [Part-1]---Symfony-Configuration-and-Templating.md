@@ -96,5 +96,7 @@ Inside .htaccess file in `/web` directory of your project replace all app.php de
 ### Warning
 >
 ```diff
+-
 - Do not use .htaccess with app_dev.php on production!
+-
 ```
