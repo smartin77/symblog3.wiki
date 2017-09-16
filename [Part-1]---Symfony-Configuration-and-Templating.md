@@ -57,6 +57,7 @@ $ sudo service httpd restart
 
 ### Windows users (UwAmp)
 _This section is not part of original tutorial._
+
 On windows you can use any WAMP (Windows Apache MySQL Php) service. I ([smartin77](https://github.com/smartin77)) recommend to use [UwAmp](http://www.uwamp.com/en/). No need to install. Just unzip and run.
 
 ![UwAmp](http://www.uwamp.com/en/images/screen_1.png)
