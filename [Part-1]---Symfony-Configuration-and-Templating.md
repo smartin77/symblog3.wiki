@@ -66,7 +66,7 @@ Click on button "Apache config"...
 
 ![UwAmp/Apache config](http://www.uwamp.com/en/images/screen_4.jpg)
 
-And click to plus button beneath "Virtual Server" tab. There will be new virtual host added. Click on it and edit:
+On opened view click to plus button beneath "Virtual Server" tab. There will be new virtual host added. Click on it and edit:
 Host IP: leave *
 Port: for example 8000
 Server name: localhost
@@ -74,7 +74,7 @@ _project will be available on `http://localhost:8000`_
 
 Document Root: path to your installation of symfony and folder /web inside it (for example: `d:/dev/sfprojects/symblog3/web/`)
 
-Also click to plus button uder the "Folder:" and use thi same path. Click on this path. New window "Directory" will be opened and there setup these options:
+Also click to plus button uder the "Folder:" and use this same path. Click on this path. New view labelled "Directory" will be opened and there set these options:
 Check options Follow Symlinks, Includes, Indexes
 Allow Override: All
 
