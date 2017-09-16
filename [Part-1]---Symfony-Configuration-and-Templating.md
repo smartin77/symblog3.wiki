@@ -68,7 +68,7 @@ And click to plus button beneath "Virtual Server" tab. There will be new virtual
 Host IP: leave *
 Port: for example 8000
 Server name: localhost
-_project will be available on http://localhost:8000_
+_project will be available on `http://localhost:8000`_
 
 Document Root: path to your installation of symfony and folder /web inside it (for example: `d:/dev/sfprojects/symblog3/web/`)
 
