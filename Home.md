@@ -39,7 +39,7 @@ This tutorial aims to cover the common tasks you are faced with when creating we
 Symfony is highly customisable and provides a number of different ways to perform the same task. Some examples of this include writing configuration options in YAML, XML, PHP, or Annotation, and creating templates using Twig or PHP. To keep this tutorial simple we will use YAML and Annotations for configuration and Twig for templating. The Symfony book provides a great resource for examples of how to use the other methods. If other people would like to contribute to the completion of alternative methods simply fork the repository on Github and send over the pull requests :)
 
 ## Translations
-* [French](http://keiruaprod.fr/symblog-fr/)
+* [French](http://keiruaprod.fr/symblog-fr/) 
 * [Chinese](http://twpug.net/docs/symblog/)
 * [Japanese](http://symblog.ganchiku.com/)
 * [Russian (Symfony 2.8)](https://habrahabr.ru/post/301760/)
