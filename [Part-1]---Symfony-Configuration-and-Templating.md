@@ -13,8 +13,10 @@ The following areas will be demonstrated in this chapter:
 As stated above we will be using the Symfony Standard Distribution (version 3.3). This distribution comes complete with the Symfony core libraries and the most common bundles required to create websites. You can [Download](http://symfony.com/download) the Symfony framework from the Symfony website. As I don’t want to repeat the excellent documentation provided by the Symfony book, please refer to the [Installing and Configuring Symfony](http://symfony.com/doc/current/setup.html) chapter for detailed requirements. This will guide you through the process of which package to download, how to install the required vendors, and how to correctly permission folders.
 
 ### Warning
-> It is important to pay special attention to the [Setting up Permissions](http://symfony.com/doc/current/setup/file_permissions.html) section in the [Installation chapter](http://symfony.com/doc/current/setup.html#configuration-and-setup). This explains the various ways you should permission the app/cache and app/logs (Symfony 2) or the var/cache and var/logs (Symfony 3) folders so the web server user and command line user have write access to them.
-
+>
+```diff
+- It is important to pay special attention to the [Setting up Permissions](http://symfony.com/doc/current/setup/file_permissions.html) section in the [Installation chapter](http://symfony.com/doc/current/setup.html#configuration-and-setup). This explains the various ways you should permission the app/cache and app/logs (Symfony 2) or the var/cache and var/logs (Symfony 3) folders so the web server user and command line user have write access to them.
+```
 ## Creating a Development Domain
 For the purpose of this tutorial we will be using the local domain `http://symblog.dev/`, however you can choose any domain you want. These instructions are specific to [Apache](http://httpd.apache.org/) and assume you already have Apache setup and running on your machine. If you are comfortable with setting up local domains, or use a different web server such as [nginx](http://nginx.org/) you can skip this section.
 
@@ -96,7 +98,5 @@ Inside .htaccess file in `/web` directory of your project replace all app.php de
 ### Warning
 >
 ```diff
--
 - Do not use .htaccess with app_dev.php on production!
--
 ```
