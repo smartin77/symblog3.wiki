@@ -17,3 +17,6 @@ As stated above we will be using the Symfony Standard Distribution (version 3.3)
 
 ## Creating a Development Domain
 For the purpose of this tutorial we will be using the local domain `http://symblog.dev/`, however you can choose any domain you want. These instructions are specific to [Apache](http://httpd.apache.org/) and assume you already have Apache setup and running on your machine. If you are comfortable with setting up local domains, or use a different web server such as [nginx](http://nginx.org/) you can skip this section.
+
+### Note
+These steps were performed on the Linux distribution Fedora so path names, etc, may differ depending on your Operating System.
