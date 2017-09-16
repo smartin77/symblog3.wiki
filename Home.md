@@ -15,7 +15,7 @@ The symblog website http://symblog.co.uk is down. The original source code is av
 Original english texts of [this tutorial](https://web.archive.org/web/20161120022620/http://tutorial.symblog.co.uk:80/) are available thanks to [web.archive.org](https://web.archive.org/web/20161120022620/http://tutorial.symblog.co.uk:80/)
 
 ## Tutorial Coverage
-This tutorial aims to cover the common tasks you are faced with when creating websites using Symfony2.
+This tutorial aims to cover the common tasks you are faced with when creating websites using Symfony framework.
 * Bundles
 * Controllers
 * Templating (Using TWIG)
