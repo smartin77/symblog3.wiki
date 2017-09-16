@@ -72,8 +72,8 @@ _project will be available on `http://localhost:8000`_
 
 Document Root: path to your installation of symfony and folder /web inside it (for example: `d:/dev/sfprojects/symblog3/web/`)
 
-Also click to plus button uder the "Folder:" and use thi same path. Click on this path. New widow "Directory" will be opened and there setup these options:
-check options Follow Symlinks, Includes, Indexes
+Also click to plus button uder the "Folder:" and use thi same path. Click on this path. New window "Directory" will be opened and there setup these options:
+Check options Follow Symlinks, Includes, Indexes
 Allow Override: All
 
 After you confirm this setting apeche will be restarted. And you can check project on Server name and Port address in your browser.
