@@ -28,13 +28,13 @@ Lets begin by creating a virtual host with Apache. Locate the Apache configurati
 
 NameVirtualHost 127.0.0.1
 
-<VirtualHost 127.0.0.1>
+&lt;VirtualHost 127.0.0.1&gt;
   ServerName symblog.dev
   DocumentRoot "/var/www/html/symblog.dev/web"
   DirectoryIndex app.php
-  <Directory "/var/www/html/symblog.dev/web">
+  &lt;Directory "/var/www/html/symblog.dev/web"&gt;
     AllowOverride All
     Allow from All
-  </Directory>
-</VirtualHost>
+  &lt;/Directory&gt;
+&lt;/VirtualHost&gt;
 </pre>
