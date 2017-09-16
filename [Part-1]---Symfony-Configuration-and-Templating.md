@@ -94,7 +94,15 @@ By default Symfony framework is switched to prod environment.
 Inside .htaccess file in `/web` directory of your project replace all app.php declarations with app_dev.php. Use it only for development.
 
 ### Warning
->
-```diff
-- Do not use .htaccess with app_dev.php on production!
-```
+> Do not use .htaccess with app_dev.php on production!
+
+## Configuring Symfony: Web Interface
+_rewrite of this section in progress_
+
+## Bundles: Symfony Building Blocks
+Bundles are the basic building block of any Symfony application, in fact the Symfony framework is itself a bundle. Bundles allow us to separate functionality to provide reusable units of code. They encapsulate the entire needs to support the bundles purpose including the controllers, the model, the templates, and the various resources such as images and CSS. We will create a bundle for our website in the namespace Blogger. If you are not familiar with namespaces in PHP you should spend some time reading up on them as they are heavily used in Symfony2, everything is namespaced. See the Symfony2 autoloader for specific details on how Symfony2 achieves autoloading.
+
+### Tip
+> A good understanding of namespaces can help eliminate common problems you may face when folder structures do not correctly map to namespace structures.
+
+## Creating the bundle
