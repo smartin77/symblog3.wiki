@@ -94,4 +94,4 @@ By default Symfony framework is switched to prod environment.
 Inside .htaccess file in `/web` directory of your project replace all app.php declarations with app_dev.php. Use it only for development.
 
 ### Warning
-> <span sttyle="color:red">Do not use .htaccess with app_dev.php on production!</span>
+> <span style="color:red">Do not use .htaccess with app_dev.php on production!</span>
