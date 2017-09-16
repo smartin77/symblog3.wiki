@@ -45,3 +45,7 @@ Next add a new domain to the bottom of the host file located at `/etc/hosts`. Ag
 # /etc/hosts
 127.0.0.1     symblog.dev
 </pre>
+
+Lastly don’t forget to restart the Apache service. This will reload the updated configuration settings we have made.
+
+<pre>
