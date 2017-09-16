@@ -49,3 +49,8 @@ Next add a new domain to the bottom of the host file located at `/etc/hosts`. Ag
 Lastly don’t forget to restart the Apache service. This will reload the updated configuration settings we have made.
 
 <pre>
+$ sudo service httpd restart
+</pre>
+
+### Tip
+> If you find yourself creating virtual domains all the time, you can simplify this process by using Dynamic virtual hosts
