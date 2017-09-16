@@ -89,3 +89,9 @@ If this is your first visit to the Symfony welcome page, take some time to view 
 ### Note
 > You will also notice a toolbar at the bottom of the welcome screen. This is the developer toolbar and provides you will invaluable information about the state of the application. Information including the page execution time, memory usage, database queries, authentication state and much more can be viewed from this toolbar. By default the toolbar is only visible when running in the `dev` environment, as providing the toolbar in production would be a big security risk as it exposes a lot of the internals of your application. References to the toolbar will be made through this tutorial as we introduce new features.
 By default Symfony framework is switched to prod environment.
+
+## Switch to DEV environment
+Inside .htaccess file in `/web` directory of your project replace all app.php declarations with app_dev.php. Use it only for development.
+
+### Warning
+> Do not use .htaccess with app_dev.php on production!
