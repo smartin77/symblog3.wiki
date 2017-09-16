@@ -77,3 +77,9 @@ Check options Follow Symlinks, Includes, Indexes
 Allow Override: All
 
 After you confirm this setting apeche will be restarted. And you can check project on Server name and Port address in your browser.
+
+### Note
+> Please read UwAmp documentation how to setup php.ini (php_uwamp.ini) for UwAmp.
+
+You should now be able to visit `http://symblog.dev/app_dev.php/` or `http://localhost:8000` depending of your preferred settings.
+![Symfony 3 welcome page](https://www.itnetwork.cz/images/10733/symfony/symfony_first_page.png)
