@@ -83,3 +83,9 @@ After you confirm this setting apeche will be restarted. And you can check proje
 
 You should now be able to visit `http://symblog.dev/app_dev.php/` or `http://localhost:8000` depending on your preferred setup of virtual server.
 ![Symfony 3 welcome page](https://www.itnetwork.cz/images/10733/symfony/symfony_first_page.png)
+
+If this is your first visit to the Symfony welcome page, take some time to view the demo pages. Each demo page provides code snippets that demonstrate how each page works behind the scenes. [Demo pages](https://symfony.com/blog/introducing-the-symfony-demo-application) are no longer in standard Symfony bundle, but you can download it separatelly: https://symfony.com/blog/introducing-the-symfony-demo-application.
+
+### Note
+> You will also notice a toolbar at the bottom of the welcome screen. This is the developer toolbar and provides you will invaluable information about the state of the application. Information including the page execution time, memory usage, database queries, authentication state and much more can be viewed from this toolbar. By default the toolbar is only visible when running in the `dev` environment, as providing the toolbar in production would be a big security risk as it exposes a lot of the internals of your application. References to the toolbar will be made through this tutorial as we introduce new features.
+By default is framework switched to prod environment.
