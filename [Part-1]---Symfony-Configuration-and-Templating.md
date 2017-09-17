@@ -101,6 +101,7 @@ By default Symfony framework is switched to prod environment without toolbar.
 ## Configuring Symfony: Web Interface
 The Symfony Installer checks if your system is ready to run Symfony applications. However, the PHP configuration for the command console can be different from the PHP web configuration. For that reason, Symfony provides a visual configuration checker. Access the following URL to check your configuration and fix any issue before moving on: 
 `http://localhost:8000/config.php`
+
 You can also set basic project settings in `app/config/parameters.yml` file.
 
 ### Warning
