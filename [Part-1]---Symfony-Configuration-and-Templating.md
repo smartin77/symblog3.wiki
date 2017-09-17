@@ -105,7 +105,7 @@ The Symfony Installer checks if your system is ready to run Symfony applications
 You can also set basic project settings in `app/config/parameters.yml` file.
 
 ### Warning
-> Project parameters file must not be added to GIT index of project for security reasons. By default in Symfony framework is this file added to .gitingnore.
+> Project parameters file must not be added to project GIT repository for security reasons. By default in Symfony framework this file is added to .gitingnore.
 
 ## Bundles: Symfony Building Blocks
 Bundles are the basic building block of any Symfony application, in fact the Symfony framework is itself a bundle. Bundles allow us to separate functionality to provide reusable units of code. They encapsulate the entire needs to support the bundles purpose including the controllers, the model, the templates, and the various resources such as images and CSS. We will create a bundle for our website in the namespace Blogger. If you are not familiar with namespaces in PHP you should spend some time reading up on them as they are heavily used in Symfony2, everything is namespaced. See the Symfony2 autoloader for specific details on how Symfony2 achieves autoloading.
