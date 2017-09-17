@@ -100,17 +100,16 @@ By default Symfony framework is switched to prod environment without toolbar.
 
 ### Tip
 > I you want to avoid starting project from `/web` directory and you batter want to use root of your project, put following .htaccess file to root of your project:
-
-`
-<IfModule mod_rewrite.c>
+<pre>
+&lt;IfModule mod_rewrite.c&gt;
         RewriteEngine On
         RewriteRule ^$ web/ [L]
         RewriteCond %{REQUEST_FILENAME} !-f
         RewriteCond %{REQUEST_FILENAME} !-d
         RewriteCond %{REQUEST_URI} !^web/
         RewriteRule ^(.*)$ web/$1
-</IfModule>
-`
+&lt;/IfModule&gt;
+</pre>
 
 ## Configuring Symfony: Web Interface
 The Symfony Installer checks if your system is ready to run Symfony applications. However, the PHP configuration for the command console can be different from the PHP web configuration. For that reason, Symfony provides a visual configuration checker. Access the following URL to check your configuration and fix any issue before moving on: 
