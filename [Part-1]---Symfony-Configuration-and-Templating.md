@@ -88,18 +88,20 @@ You should now be able to visit `http://symblog.dev/app_dev.php/` or `http://loc
 
 If this is your first visit to the Symfony welcome page, take some time to view the demo pages. Each demo page provides code snippets that demonstrate how each page works behind the scenes. [Demo pages](https://symfony.com/blog/introducing-the-symfony-demo-application) are no longer in standard Symfony bundle, but you can download it separatelly: https://symfony.com/blog/introducing-the-symfony-demo-application.
 
-### Note
-> You will also notice a toolbar at the bottom of the welcome screen. This is the developer toolbar and provides you will invaluable information about the state of the application. Information including the page execution time, memory usage, database queries, authentication state and much more can be viewed from this toolbar. By default the toolbar is only visible when running in the `dev` environment, as providing the toolbar in production would be a big security risk as it exposes a lot of the internals of your application. References to the toolbar will be made through this tutorial as we introduce new features.
-By default Symfony framework is switched to prod environment.
-
 ## Switch to DEV environment
 Inside .htaccess file in `/web` directory of your project replace all app.php declarations with app_dev.php. Use it only for development.
 
 ### Warning
 > Do not use .htaccess with app_dev.php on production!
 
+### Note
+> You will also notice a toolbar at the bottom of the welcome screen. This is the developer toolbar and provides you will invaluable information about the state of the application. Information including the page execution time, memory usage, database queries, authentication state and much more can be viewed from this toolbar. By default the toolbar is only visible when running in the `dev` environment, as providing the toolbar in production would be a big security risk as it exposes a lot of the internals of your application. References to the toolbar will be made through this tutorial as we introduce new features.
+By default Symfony framework is switched to prod environment without toolbar.
+
 ## Configuring Symfony: Web Interface
-_rewrite of this section in progress_
+The Symfony Installer checks if your system is ready to run Symfony applications. However, the PHP configuration for the command console can be different from the PHP web configuration. For that reason, Symfony provides a visual configuration checker. Access the following URL to check your configuration and fix any issue before moving on: 
+`http://localhost:8000/config.php`
+
 
 ## Bundles: Symfony Building Blocks
 Bundles are the basic building block of any Symfony application, in fact the Symfony framework is itself a bundle. Bundles allow us to separate functionality to provide reusable units of code. They encapsulate the entire needs to support the bundles purpose including the controllers, the model, the templates, and the various resources such as images and CSS. We will create a bundle for our website in the namespace Blogger. If you are not familiar with namespaces in PHP you should spend some time reading up on them as they are heavily used in Symfony2, everything is namespaced. See the Symfony2 autoloader for specific details on how Symfony2 achieves autoloading.
