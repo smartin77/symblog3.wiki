@@ -121,7 +121,7 @@ You can also set basic project settings in `app/config/parameters.yml` file.
 > Project parameters file must not be added to project GIT repository for security reasons. By default in Symfony framework this file is added to .gitignore.
 
 ## Default project cleanup
-These steps are not mandatory, but you can use this technique to reduce some files that will be overriden from bundle anyway.
+These steps are not mandatory, but you can use this technique to reduce some files that will be probably overriden from bundle anyway.
 _Following technique comes from tutorial on [itnetwork.cz](https://www.itnetwork.cz/php/symfony/zaklady/jednoduchy-redakcni-system-v-symfony-struktura-projektu) (Czech language)_
 
 Move folder `app/Resources/` to `src/AppBundle/` because we want to have all together.
@@ -160,6 +160,8 @@ and also `src/AppBundle/Re­sources/views/De­fault/index.html­.twig`
 {% extends 'AppBundle::base.html.twig' %}
 ...
 ```
+
+Now you should be able to see default Symfony welcome screen again.
 
 ## Bundles: Symfony Building Blocks
 Bundles are the basic building block of any Symfony application, in fact the Symfony framework is itself a bundle. Bundles allow us to separate functionality to provide reusable units of code. They encapsulate the entire needs to support the bundles purpose including the controllers, the model, the templates, and the various resources such as images and CSS. We will create a bundle for our website in the namespace Blogger. If you are not familiar with namespaces in PHP you should spend some time reading up on them as they are heavily used in Symfony2, everything is namespaced. See the Symfony2 autoloader for specific details on how Symfony2 achieves autoloading.
