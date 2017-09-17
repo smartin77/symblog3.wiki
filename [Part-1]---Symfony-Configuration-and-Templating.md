@@ -121,7 +121,38 @@ You can also set basic project settings in `app/config/parameters.yml` file.
 > Project parameters file must not be added to project GIT repository for security reasons. By default in Symfony framework this file is added to .gitignore.
 
 ## Default project cleanup
-These steps are not mandatory, but you can use this technique to reduce some files that will be overriden from bundle anyway. _This technique comes from tutorial on [itnetwork.cz](https://www.itnetwork.cz/php/symfony/zaklady/jednoduchy-redakcni-system-v-symfony-struktura-projektu) (Czech language)_
+These steps are not mandatory, but you can use this technique to reduce some files that will be overriden from bundle anyway.
+_Following technique comes from tutorial on [itnetwork.cz](https://www.itnetwork.cz/php/symfony/zaklady/jednoduchy-redakcni-system-v-symfony-struktura-projektu) (Czech language)_
+
+Move folder `app/Resources/` to `src/AppBundle/` because we want to have all together.
+Also you can rename folder `Resources/default` to `Resources/Defau­lt`. It allows us to use default folder casing.
+
+After that you need to modify following files:
+`src/AppBundle/Con­troller/Defau­ltController.php`
+
+```php
+<?php
+
+namespace AppBundle\Controller;
+
+use Sensio\Bundle\FrameworkExtraBundle\Configuration\Route;
+use Symfony\Bundle\FrameworkBundle\Controller\Controller;
+use Symfony\Component\HttpFoundation\Request;
+
+class DefaultController extends Controller
+{
+    /**
+     * @Route("/", name="homepage")
+     */
+    public function indexAction(Request $request)
+    {
+        // replace this example code with whatever you need
+        return $this->render('AppBundle:Default:index.html.twig', [
+            'base_dir' => realpath($this->getParameter('kernel.project_dir') . '/..').DIRECTORY_SEPARATOR,
+        ]);
+    }
+}
+```
 
 ## Bundles: Symfony Building Blocks
 Bundles are the basic building block of any Symfony application, in fact the Symfony framework is itself a bundle. Bundles allow us to separate functionality to provide reusable units of code. They encapsulate the entire needs to support the bundles purpose including the controllers, the model, the templates, and the various resources such as images and CSS. We will create a bundle for our website in the namespace Blogger. If you are not familiar with namespaces in PHP you should spend some time reading up on them as they are heavily used in Symfony2, everything is namespaced. See the Symfony2 autoloader for specific details on how Symfony2 achieves autoloading.
