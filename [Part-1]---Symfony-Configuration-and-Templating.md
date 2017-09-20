@@ -225,7 +225,7 @@ blogger_blog:
     prefix:   /
 ```
 
-The prefix option allows us to mount the entire BloggerBlogBundle routing with a prefix. In our case we have opted to mount at the default which is /. If for example you would like all routes to be prefixed with /blogger change the prefix to prefix: /blogger.
+The prefix option allows us to mount the entire `BloggerBlogBundle` routing with a prefix. In our case we have opted to mount at the default which is `/`. If for example you would like all routes to be prefixed with `/blogger` change the prefix to `prefix: /blogger`.
 
 #### Default structure
-Under the src directory the default bundle layout has been created. This starts at the top level with the Blogger folder which maps directly to the Blogger namespace we have created our bundle in. Under this we have the BlogBundle folder which contains the actual bundle. The contents of this folder will be examined as we work through the tutorial. If your familiar with MVC frameworks, some of the folders will be self explanatory.
+Under the src directory the default bundle layout has been created. This starts at the top level with the `Blogger` folder which maps directly to the `Blogger` namespace we have created our bundle in. Under this we have the `BlogBundle` folder which contains the actual bundle. The contents of this folder will be examined as we work through the tutorial. If your familiar with MVC frameworks, some of the folders will be self explanatory.
