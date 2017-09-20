@@ -170,3 +170,6 @@ Bundles are the basic building block of any Symfony application, in fact the Sym
 > A good understanding of namespaces can help eliminate common problems you may face when folder structures do not correctly map to namespace structures.
 
 ## Creating the bundle
+To encapsulate the functionality for the blog we will create a Blog bundle. This will house all the required files and so could easily be dropped into another Symfony2 application. Symfony2 provides a number of tasks to assist us when performing common operations. One such task is the bundle generator.
+
+To start the bundle generator run the following command. You will be presented with a number of prompts that allow you to configure the way the bundle is setup. The default for each prompt should be used.
