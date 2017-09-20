@@ -12,7 +12,7 @@ The following areas will be demonstrated in this chapter:
 ## Download and Setup
 As stated above we will be using the Symfony Standard Distribution (version 3.3). This distribution comes complete with the Symfony core libraries and the most common bundles required to create websites. You can [Download](http://symfony.com/download) the Symfony framework from the Symfony website. As I don’t want to repeat the excellent documentation provided by the Symfony book, please refer to the [Installing and Configuring Symfony](http://symfony.com/doc/current/setup.html) chapter for detailed requirements. This will guide you through the process of which package to download, how to install the required vendors, and how to correctly permission folders.
 
-### Warning
+#### Warning
 > It is important to pay special attention to the [Setting up Permissions](http://symfony.com/doc/current/setup/file_permissions.html) section in the [Installation chapter](http://symfony.com/doc/current/setup.html#configuration-and-setup). This explains the various ways you should permission the app/cache and app/logs (Symfony 2) or the var/cache and var/logs (Symfony 3) folders so the web server user and command line user have write access to them.
 
 ## Creating a Development Domain
@@ -185,7 +185,7 @@ $ php bin/console generate:bundle --namespace=Blogger/BlogBundle --format=yml --
 
 Read more about [bundle generation](https://symfony.com/doc/current/bundles/SensioGeneratorBundle/commands/generate_bundle.html) in Symfony Documentation.
 
-#### Notice
+#### Note
 > Commands under Symfony version 3 starts with `app/console`. From version 3 of Symfony a commands starts with `bin/console`
 
 Upon completion of the generator Symfony2 will have constructed the basic bundle layout. A few important changes need to be noted here.
@@ -193,3 +193,24 @@ Upon completion of the generator Symfony2 will have constructed the basic bundle
 #### Tip
 > You don’t have to use the generator tasks that Symfony2 provides, they are simply there to assist you. You could have manually created the Bundle folder structure and files. While it is not mandatory to use the generators, they do provide some benefits such as they are quick to use and perform all tasks required to get the bundle up and running. One such example is registering the bundle.
 
+###Registering the bundle
+Our new bundle BloggerBlogBundle has been registered in the Kernel located at app/AppKernel.php. Symfony2 requires us to register all bundles that the application needs to use. You will also notice that some bundles are only registered when in the dev or test environments. Loading these bundles in the prod (production) environment would introduce additional overhead for functionality that wouldn’t be used. The snippet below shows how the BloggerBlogBundle has been registered.
+
+```php
+// app/AppKernel.php
+class AppKernel extends Kernel
+{
+    public function registerBundles()
+    {
+        $bundles = array(
+        // ..
+            new Blogger\BlogBundle\BloggerBlogBundle(),
+        );
+        // ..
+
+        return $bundles;
+    }
+
+    // ..
+}
+```
