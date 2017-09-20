@@ -118,7 +118,7 @@ The Symfony Installer checks if your system is ready to run Symfony applications
 You can also set basic project settings in `app/config/parameters.yml` file.
 
 #### Warning
-> Project parameters file must not be added to project GIT repository for security reasons. By default in Symfony framework this file is added to .gitignore.
+> Project parameters file must not be added to project GIT repository for security reasons. By default in Symfony framework this file is already added to .gitignore.
 
 ### Default project cleanup
 These steps are not mandatory, but you can use this technique to reduce some files that will be probably overriden from bundle anyway.
@@ -213,4 +213,14 @@ class AppKernel extends Kernel
 
     // ..
 }
+```
+
+### Registering the bundle
+The bundle routing has been imported into the applications main routing file located at `app/config/routing.yml`.
+
+```yml
+# app/config/routing.yml
+BloggerBlogBundle:
+    resource: "@BloggerBlogBundle/Resources/config/routing.yml"
+    prefix:   /
 ```
