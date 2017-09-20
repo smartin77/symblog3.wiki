@@ -18,7 +18,7 @@ As stated above we will be using the Symfony Standard Distribution (version 3.3)
 ## Creating a Development Domain
 For the purpose of this tutorial we will be using the local domain `http://symblog.dev/`, however you can choose any domain you want. These instructions are specific to [Apache](http://httpd.apache.org/) and assume you already have Apache setup and running on your machine. If you are comfortable with setting up local domains, or use a different web server such as [nginx](http://nginx.org/) you can skip this section.
 
-### Note
+#### Note
 > These steps were performed on the Linux distribution Fedora so path names, etc, may differ depending on your Operating System.
 
 Lets begin by creating a virtual host with Apache. Locate the Apache configuration file and append the following settings, making sure to change the `DocumentRoot` and Directory paths accordingly. The location and name of the Apache configuration can vary a lot depending on your OS. In Fedora its located at `/etc/httpd/conf/httpd.conf`. You will need to edit this file with `sudo` privileges.
@@ -52,7 +52,7 @@ Lastly don’t forget to restart the Apache service. This will reload the update
 $ sudo service httpd restart
 </pre>
 
-### Tip
+#### Tip
 > If you find yourself creating virtual domains all the time, you can simplify this process by using Dynamic virtual hosts
 
 ### Windows users (UwAmp)
@@ -80,7 +80,7 @@ Allow Override: All
 
 After you confirm this setting apeche will be restarted. And you can check project on Server name and Port address in your browser.
 
-### Note
+#### Note
 > Please read UwAmp documentation how to setup php.ini (php_uwamp.ini) for UwAmp.
 
 You should now be able to visit `http://symblog.dev/app_dev.php/` or `http://localhost:8000` depending on your preferred setup of virtual server.
@@ -91,14 +91,14 @@ If this is your first visit to the Symfony welcome page, take some time to view 
 ## Switch to DEV environment
 Inside .htaccess file in `/web` directory of your project replace all app.php declarations with app_dev.php. Use it only for development.
 
-### Warning
+#### Warning
 > Do not use .htaccess with app_dev.php on production!
 
-### Note
+#### Note
 > You will also notice a toolbar at the bottom of the welcome screen. This is the developer toolbar and provides you will invaluable information about the state of the application. Information including the page execution time, memory usage, database queries, authentication state and much more can be viewed from this toolbar. By default the toolbar is only visible when running in the `dev` environment, as providing the toolbar in production would be a big security risk as it exposes a lot of the internals of your application. References to the toolbar will be made through this tutorial as we introduce new features.
 By default Symfony framework is switched to prod environment without toolbar.
 
-### Tip
+#### Tip
 > I you want to avoid starting project from `/web` directory and you batter want to use root of your project, put following .htaccess file to root of your project:
 <pre>
 &lt;IfModule mod_rewrite.c&gt;
@@ -117,10 +117,10 @@ The Symfony Installer checks if your system is ready to run Symfony applications
 
 You can also set basic project settings in `app/config/parameters.yml` file.
 
-### Warning
+#### Warning
 > Project parameters file must not be added to project GIT repository for security reasons. By default in Symfony framework this file is added to .gitignore.
 
-## Default project cleanup
+### Default project cleanup
 These steps are not mandatory, but you can use this technique to reduce some files that will be probably overriden from bundle anyway.
 _Following technique comes from tutorial on [itnetwork.cz](https://www.itnetwork.cz/php/symfony/zaklady/jednoduchy-redakcni-system-v-symfony-struktura-projektu) (Czech language)_
 
@@ -166,10 +166,10 @@ Now you should be able to see default Symfony welcome screen again.
 ## Bundles: Symfony Building Blocks
 Bundles are the basic building block of any Symfony application, in fact the Symfony framework is itself a bundle. Bundles allow us to separate functionality to provide reusable units of code. They encapsulate the entire needs to support the bundles purpose including the controllers, the model, the templates, and the various resources such as images and CSS. We will create a bundle for our website in the namespace Blogger. If you are not familiar with namespaces in PHP you should spend some time reading up on them as they are heavily used in Symfony2, everything is namespaced. See the Symfony2 autoloader for specific details on how Symfony2 achieves autoloading.
 
-### Tip
+#### Tip
 > A good understanding of namespaces can help eliminate common problems you may face when folder structures do not correctly map to namespace structures.
 
-## Creating the bundle
+### Creating the bundle
 To encapsulate the functionality for the blog we will create a Blog bundle. This will house all the required files and so could easily be dropped into another Symfony2 application. Symfony2 provides a number of tasks to assist us when performing common operations. One such task is the bundle generator.
 
 To start the bundle generator run the following command. You will be presented with a number of prompts that allow you to configure the way the bundle is setup. The default for each prompt should be used.
@@ -177,7 +177,7 @@ To start the bundle generator run the following command. You will be presented w
 ```shell
 $ php bin/console generate:bundle --namespace=Blogger/BlogBundle --format=yml
 ```
-On all questions respond by default (in square backets - just press ENTER) or use `--no-interaction` option.
+You can also use `--no-interaction` option to avoid prompts.
 
 ```shell
 $ php bin/console generate:bundle --namespace=Blogger/BlogBundle --format=yml --no-interaction
@@ -185,6 +185,11 @@ $ php bin/console generate:bundle --namespace=Blogger/BlogBundle --format=yml --
 
 Read more about [bundle generation](https://symfony.com/doc/current/bundles/SensioGeneratorBundle/commands/generate_bundle.html) in Symfony Documentation.
 
-### Notice
+#### Notice
 > Commands under Symfony version 3 starts with `app/console`. From version 3 of Symfony a commands starts with `bin/console`
+
+Upon completion of the generator Symfony2 will have constructed the basic bundle layout. A few important changes need to be noted here.
+
+#### Tip
+> You don’t have to use the generator tasks that Symfony2 provides, they are simply there to assist you. You could have manually created the Bundle folder structure and files. While it is not mandatory to use the generators, they do provide some benefits such as they are quick to use and perform all tasks required to get the bundle up and running. One such example is registering the bundle.
 
