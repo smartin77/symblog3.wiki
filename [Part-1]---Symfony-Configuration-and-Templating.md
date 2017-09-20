@@ -193,7 +193,7 @@ Upon completion of the generator Symfony2 will have constructed the basic bundle
 #### Tip
 > You don’t have to use the generator tasks that Symfony2 provides, they are simply there to assist you. You could have manually created the Bundle folder structure and files. While it is not mandatory to use the generators, they do provide some benefits such as they are quick to use and perform all tasks required to get the bundle up and running. One such example is registering the bundle.
 
-###Registering the bundle
+### Registering the bundle
 Our new bundle BloggerBlogBundle has been registered in the Kernel located at app/AppKernel.php. Symfony2 requires us to register all bundles that the application needs to use. You will also notice that some bundles are only registered when in the dev or test environments. Loading these bundles in the prod (production) environment would introduce additional overhead for functionality that wouldn’t be used. The snippet below shows how the BloggerBlogBundle has been registered.
 
 ```php
