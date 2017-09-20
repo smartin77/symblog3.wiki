@@ -175,5 +175,16 @@ To encapsulate the functionality for the blog we will create a Blog bundle. This
 To start the bundle generator run the following command. You will be presented with a number of prompts that allow you to configure the way the bundle is setup. The default for each prompt should be used.
 
 ```shell
-$ php app/console generate:bundle --namespace=Blogger/BlogBundle --format=yml
+$ php bin/console generate:bundle --namespace=Blogger/BlogBundle --format=yml
 ```
+On all questions respond by default (in square backets - just press ENTER) or use `--no-interaction` option.
+
+```shell
+$ php bin/console generate:bundle --namespace=Blogger/BlogBundle --format=yml --no-interaction
+```
+
+Read more about [bundle generation](https://symfony.com/doc/current/bundles/SensioGeneratorBundle/commands/generate_bundle.html) in Symfony Documentation.
+
+### Notice
+> Commands under Symfony version 3 starts with `app/console`. From version 3 of Symfony a commands starts with `bin/console`
+
