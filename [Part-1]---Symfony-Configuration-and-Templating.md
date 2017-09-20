@@ -220,7 +220,7 @@ The bundle routing has been imported into the applications main routing file loc
 
 ```yml
 # app/config/routing.yml
-BloggerBlogBundle:
+blogger_blog:
     resource: "@BloggerBlogBundle/Resources/config/routing.yml"
     prefix:   /
 ```
