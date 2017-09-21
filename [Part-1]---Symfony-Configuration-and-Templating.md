@@ -267,4 +267,7 @@ As we don’t need some of the default files created by the generator we can cle
 
 The controller file `src/Blogger/BlogBundle/Controller/DefaultController.php` can be deleted, along with the view folder and its content at `src/Blogger/BlogBundle/Resources/views/Default/`. Finally remove the route defined at `src/Blogger/BlogBundle/Resources/config/routing.yml`
 
-If you have default Symfony bundle called `AppBundle`, you can also delete this bundle from `src/` folder, next from `app/config/routing.yml`, from `app/AppKernel.php` (remove whole `new AppBundle\AppBundle(),` row) and finally from composer.json file (if you explicitly mentioned AppBundle under PSR-4 autoloader).
+If you have default Symfony bundle called `AppBundle`, you can also delete this bundle from `src/` folder, next from `app/config/routing.yml`, from `app/AppKernel.php` (remove whole `new AppBundle\AppBundle(),` row) and finally from `composer.json` file (if you explicitly mentioned AppBundle under PSR-4 autoloader).
+
+#### Tip
+> If you are using some [IDE](https://en.wikipedia.org/wiki/Integrated_development_environment) such as [PhpStorm](https://www.jetbrains.com/phpstorm/), [IntelliJ IDEA](https://www.jetbrains.com/idea/) (with [PHP](https://plugins.jetbrains.com/plugin/9662-php-latest) and [Symfony](https://plugins.jetbrains.com/plugin/7219-symfony-plugin) plugin), [Eclipse](https://www.eclipse.org/downloads/) or [NetBeans](https://netbeans.org/) development of your application can be easier, because such IDE can give you advice via various tooltips, makr misspelled namespaces and much more helpful actions.
