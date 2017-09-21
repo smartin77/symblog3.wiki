@@ -231,3 +231,25 @@ blogger_blog_homepage:
 The routing is composed of a `path` (`pattern` was deprecated since Symfony 2.2.0) and a some default options. The path is checked against the URL, and the default options specify the controller to execute if the route matches. In the path /hello/{name}, the {name} placeholder will match any value as no specific requirements have been set. The route also doesn’t specify any culture, format or HTTP methods. As no HTTP methods have been set, requests from GET, POST, PUT, etc will all be eligible for path matching.
 
 If the route meets all the specified criteria it will be executed by the `_controller` option in defaults. The _controller option specifies the Logical Name of the controller which allows Symfony to map this to a specific file. The above example will cause the `index` action in the `Default` controller located at `src/Blogger/BlogBundle/Controller/DefaultController.php` to be executed.
+
+#### The Controller
+The controller in this example is very simple. The `DefaultController` class extends the `Controller` class which provides some helpful methods such as the `render` method used below. As our route defines a placeholder it is passed into the action as the argument `$name`. The action does nothing more than call the `render` method specifying the `index.html.twig` template in the `BloggerBlogBundle` Default view folder to be rendered. The format of the template name is `bundle:controller:template`. In our example this is `BloggerBlogBundle:Default:index.html.twig` which maps to the `index.html.twig` template, in the `Default` views folder of the `BloggerBlogBundle`, or physically to the file `src/Blogger/BlogBundle/Resources/views/Default/index.html.twig`. Different variations of the template format can be used to render templates at different locations within the application and its bundles. We will see this later in the chapter.
+
+We also pass over the `$name` variable to the template via the `array` options.
+
+```php
+<?php
+// src/Blogger/BlogBundle/Controller/DefaultController.php
+
+namespace Blogger\BlogBundle\Controller;
+
+use Symfony\Bundle\FrameworkBundle\Controller\Controller;
+
+class DefaultController extends Controller
+{
+    public function indexAction($name)
+    {
+        return $this->render('BloggerBlogBundle:Default:index.html.twig', array('name' => $name));
+    }
+}
+```
