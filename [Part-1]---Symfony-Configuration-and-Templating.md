@@ -265,6 +265,6 @@ Hello {{ name }}!
 #### Cleaning up
 As we don’t need some of the default files created by the generator we can clean these up.
 
-The controller file `src/Blogger/BlogBundle/Controller/DefaultController.php` can be deleted, along with the view folder and its content at `src/Blogger/BlogBundle/Resources/views/Default/`. Finally remove the route defined at src/Blogger/BlogBundle/Resources/config/routing.yml
+The controller file `src/Blogger/BlogBundle/Controller/DefaultController.php` can be deleted, along with the view folder and its content at `src/Blogger/BlogBundle/Resources/views/Default/`. Finally remove the route defined at `src/Blogger/BlogBundle/Resources/config/routing.yml`
 
 If you have default Symfony bundle called `AppBundle`, you can also delete this bundle from `src/` folder, next from `app/config/routing.yml`, from `app/AppKernel.php` (remove whole `new AppBundle\AppBundle(),` row) and finally from composer.json file (if you explicitly mentioned AppBundle under PSR-4 autoloader).
