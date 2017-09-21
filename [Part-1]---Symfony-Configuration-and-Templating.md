@@ -271,3 +271,14 @@ If you have default Symfony bundle called `AppBundle`, you can also delete this 
 
 #### Tip
 > If you are using some [IDE](https://en.wikipedia.org/wiki/Integrated_development_environment) such as [PhpStorm](https://www.jetbrains.com/phpstorm/), [IntelliJ IDEA](https://www.jetbrains.com/idea/) (with [PHP](https://plugins.jetbrains.com/plugin/9662-php-latest) and [Symfony](https://plugins.jetbrains.com/plugin/7219-symfony-plugin) plugin), [Eclipse](https://www.eclipse.org/downloads/) or [NetBeans](https://netbeans.org/) a development of your application can be easier, because such IDE can give you advice via various tooltips, mark misspelled namespaces and much more helpful actions.
+
+### Templating
+We have 2 options by default when using Symfony for templating; [Twig](https://twig.symfony.com/) and PHP. You could of course use neither of these and opt for a different library. This is possible thanks to Symfony [Dependency Injection Container](http://symfony.com/doc/current/service_container.html). We will be using Twig as our templating engine for a number of reasons.
+
+1. Twig is fast - Twig templates compile down to PHP classes so there is very little overhead to use Twig templates.
+2. Twig is concise - Twig allows us to perform templating functionality in very little code. Compare this to PHP where some statements become very verbose.
+3. Twig supports template inheritance - This is one of my personal favorites. Templates have the ability to extend and override other templates allowing children templates to change the defaults provided by their parents.
+4. Twig is secure - Twig has output escaping enabled by default and even provides a sand boxed environment for imported templates.
+5. Twig is extensible - Twig comes will a lot of common core functionality that you’d expected from a templating engine, but for those occasions where you need some extra bespoke functionality, Twig can be easily extended.
+
+These are just some of the benefits of Twig. For more reasons why you should use Twig see the official [Twig](https://twig.symfony.com/) site.
