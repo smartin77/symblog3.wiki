@@ -346,3 +346,83 @@ Lets start by creating our basic block level template for symblog. We need 2 fil
     </body>
 </html>
 ```
+
+#### Note
+> There are 3 external files pulled into the template, 1 JavaScript and 2 CSS. The JavaScript file fixes the lack of HTML5 support in IE browsers pre version 9. The 2 CSS files import fonts from [Google Web font](https://fonts.google.com/).
+
+This template marks up the main structure of our blogging website. Most of the template consists of HTML, with the odd Twig directive. Its these Twig directives that we will examine now.
+
+We will start by focusing on the document HEAD. Lets look at the title:
+
+```twig
+<title>{% block title %}symblog{% endblock %} - symblog</title>
+```
+
+The first thing you’ll notice is the alien `{%` tag. Its not HTML, and its definitely not PHP. This is one of the 3 Twig tags. This tag is the Twig `Do something` tag. It is used to execute statements such as control statements and for defining block elements. A full list of [control structures](https://twig.symfony.com/doc/2.x/templates.html#control-structure) can be found in the Twig Documentation. The Twig block we have defined in the title does 2 things; It sets the block identifier to title, and provides a default output between the block and endblock directives. By defining a block we can take advantage of Twig’s inheritance model. For example, on a page to display a blog post we would want the page title to reflect the title of the blog. We can achieve this by extending the template and overriding the title block.
+
+```twig
+{% extends '::base.html.twig' %}
+
+{% block title %}The blog title goes here{% endblock %}
+```
+
+In the above example we have extended the applications base template that first defined the title block. You’ll notice the template format used with the `extends` directive is missing the `Bundle` and the `Controller` parts, remember the template format is `bundle:controller:template`. By excluding the `Bundle` and the `Controller` parts we are specifiying the use of the application level templates defined at `app/Resources/views/`.
+
+Next we have defined another title block and put in some content, in this case the blog title. As the parent template already contains a title block, it is overridden by our new one. The title would now output as ‘The blog title goes here - symblog’. This functionality provided by Twig will be used extensively when creating templates.
+
+In the stylesheets block we are introduced to the next Twig tag, the `{{` tag, or the `Say something` tag.
+
+```twig
+<link href="{{ asset('css/screen.css') }}" type="text/css" rel="stylesheet" />
+```
+
+This tag is used to print the value of variable or expression. In the above example it prints out the return value of the `asset` function, which provides us with a portable way to link to the application assets, such as CSS, JavaScript, and images.
+
+The `{{` tag can also be combined with filters to manipulate the output before printing.
+
+```twig
+{{ blog.created|date("d-m-Y") }}
+```
+
+For a full list of filters check the [Twig Documentation](https://twig.symfony.com/doc/2.x/templates.html#filters).
+
+The last Twig tag, which we have not seen in the templates is the comment tag `{#`. Its usage is as follows:
+
+```twig
+{# The quick brown fox jumps over the lazy dog #}
+```
+
+No other concepts are introduced in this template. It provides the main layout ready for us to customize it as we need.
+
+Next lets add some styles. Create a stylesheet at `web/css/screen.css` and add the following content. This will add styles for the main template.
+
+```css
+html,body,div,span,applet,object,iframe,h1,h2,h3,h4,h5,h6,p,blockquote,pre,a,abbr,acronym,address,big,cite,code,del,dfn,em,img,ins,kbd,q,s,samp,small,strike,strong,sub,sup,tt,var,b,u,i,center,dl,dt,dd,ol,ul,li,fieldset,form,label,legend,table,caption,tbody,tfoot,thead,tr,th,td,article,aside,canvas,details,embed,figure,figcaption,footer,header,hgroup,menu,nav,output,ruby,section,summary,time,mark,audio,video{border:0;font-size:100%;font:inherit;vertical-align:baseline;margin:0;padding:0}article,aside,details,figcaption,figure,footer,header,hgroup,menu,nav,section{display:block}body{line-height:1}ol,ul{list-style:none}blockquote,q{quotes:none}blockquote:before,blockquote:after,q:before,q:after{content:none}table{border-collapse:collapse;border-spacing:0}
+
+body { line-height: 1;font-family: Arial, Helvetica, sans-serif;font-size: 12px; width: 100%; height: 100%; color: #000; font-size: 14px; }
+.clear { clear: both; }
+
+#wrapper { margin: 10px auto; width: 1000px; }
+#wrapper a { text-decoration: none; color: #F48A00; }
+#wrapper span.highlight { color: #F48A00; }
+
+#header { border-bottom: 1px solid #ccc; margin-bottom: 20px; }
+#header .top { border-bottom: 1px solid #ccc; margin-bottom: 10px; }
+#header ul.navigation { list-style: none; text-align: right; }
+#header .navigation li { display: inline }
+#header .navigation li a { display: inline-block; padding: 10px 15px; border-left: 1px solid #ccc; }
+#header h2 { font-family: 'Irish Grover', cursive; font-size: 92px; text-align: center; line-height: 110px; }
+#header h2 a { color: #000; }
+#header h3 { text-align: center; font-family: 'La Belle Aurore', cursive; font-size: 24px; margin-bottom: 20px; font-weight: normal; }
+
+.main-col { width: 700px; display: inline-block; float: left; border-right: 1px solid #ccc; padding: 20px; margin-bottom: 20px; }
+.sidebar { width: 239px; padding: 10px; display: inline-block; }
+
+.main-col a { color: #F48A00; }
+.main-col h1,
+.main-col h2
+    { line-height: 1.2em; font-size: 32px; margin-bottom: 10px; font-weight: normal; color: #F48A00; }
+.main-col p { line-height: 1.5em; margin-bottom: 20px; }
+
+#footer { border-top: 1px solid #ccc; clear: both; text-align: center; padding: 10px; color: #aaa; }
+```
