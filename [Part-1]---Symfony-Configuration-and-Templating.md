@@ -121,47 +121,6 @@ You can also set basic project settings in `app/config/parameters.yml` file.
 #### Warning
 > Project parameters file must not be added to project GIT repository for security reasons. By default in Symfony framework this file is already added to .gitignore.
 
-### Default project cleanup
-These steps are not mandatory, but you can use this technique to reduce some files that will be probably overriden from bundle anyway.
-_Following technique comes from tutorial on [itnetwork.cz](https://www.itnetwork.cz/php/symfony/zaklady/jednoduchy-redakcni-system-v-symfony-struktura-projektu) (Czech language)_
-
-Move folder `app/Resources/` to `src/AppBundle/` because we want to have all together.
-Also you can rename folder `Resources/default` to `Resources/Defau­lt`. It allows us to use default folder casing.
-
-After that you need to modify following files:
-`src/AppBundle/Con­troller/Defau­ltController.php`
-
-```php
-<?php
-
-namespace AppBundle\Controller;
-
-use Sensio\Bundle\FrameworkExtraBundle\Configuration\Route;
-use Symfony\Bundle\FrameworkBundle\Controller\Controller;
-use Symfony\Component\HttpFoundation\Request;
-
-class DefaultController extends Controller
-{
-    /**
-     * @Route("/", name="homepage")
-     */
-    public function indexAction(Request $request)
-    {
-        // replace this example code with whatever you need
-        return $this->render('AppBundle:Default:index.html.twig', [
-            'base_dir' => realpath($this->getParameter('kernel.project_dir') . '/..').DIRECTORY_SEPARATOR,
-        ]);
-    }
-}
-```
-
-and also `src/AppBundle/Re­sources/views/De­fault/index.html­.twig`
-
-```php
-{% extends 'AppBundle::base.html.twig' %}
-...
-```
-
 Now you should be able to see default Symfony welcome screen again.
 
 ## Bundles: Symfony Building Blocks
@@ -268,3 +227,7 @@ blogger_blog_homepage:
     path:     /
     defaults: { _controller: BloggerBlogBundle:Default:index }
 ```
+
+The routing is composed of a `path` (`pattern` was deprecated since Symfony 2.2.0) and a some default options. The path is checked against the URL, and the default options specify the controller to execute if the route matches. In the path /hello/{name}, the {name} placeholder will match any value as no specific requirements have been set. The route also doesn’t specify any culture, format or HTTP methods. As no HTTP methods have been set, requests from GET, POST, PUT, etc will all be eligible for path matching.
+
+If the route meets all the specified criteria it will be executed by the `_controller` option in defaults. The _controller option specifies the Logical Name of the controller which allows Symfony to map this to a specific file. The above example will cause the `index` action in the `Default` controller located at `src/Blogger/BlogBundle/Controller/DefaultController.php` to be executed.
