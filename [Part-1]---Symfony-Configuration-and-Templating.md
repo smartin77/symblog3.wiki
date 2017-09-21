@@ -229,3 +229,21 @@ The prefix option allows us to mount the entire `BloggerBlogBundle` routing with
 
 #### Default structure
 Under the src directory the default bundle layout has been created. This starts at the top level with the `Blogger` folder which maps directly to the `Blogger` namespace we have created our bundle in. Under this we have the `BlogBundle` folder which contains the actual bundle. The contents of this folder will be examined as we work through the tutorial. If your familiar with MVC frameworks, some of the folders will be self explanatory.
+
+#### PERSONAL NOTE!!!
+> https://github.com/sensiolabs/SensioGeneratorBundle/issues/555
+
+"psr-4": {
+        "AppBundle\\": "src/AppBundle",
+        "NameBundle\\": "src/NameBundle"
+},
+
+And played this command on the server :
+composer dump-autoload
+
+To avoid to manipulate for each bundle.
+"psr-4": {
+        "": "src/"
+},
+
+https://stackoverflow.com/questions/44990181/fatal-error-class-not-found-in-appkernel-php
