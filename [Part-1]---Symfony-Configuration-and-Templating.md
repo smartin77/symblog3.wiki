@@ -240,7 +240,7 @@ class AppKernel extends Kernel
 }
 ```
 
-### Raouting
+### Routing
 The bundle routing has been imported into the applications main routing file located at `app/config/routing.yml`.
 
 ```yml
@@ -256,5 +256,14 @@ The prefix option allows us to mount the entire `BloggerBlogBundle` routing with
 Under the src directory the default bundle layout has been created. This starts at the top level with the `Blogger` folder which maps directly to the `Blogger` namespace we have created our bundle in. Under this we have the `BlogBundle` folder which contains the actual bundle. The contents of this folder will be examined as we work through the tutorial. If your familiar with MVC frameworks, some of the folders will be self explanatory.
 
 #### The Default Controller
-As part of the bundle generator, Symfony has created a default controller. We can run this controller by going to `http://symblog.dev/app_dev.php/hello/symblog` (or `http://localhost:8000/hello/symblog` if you modified `.htaccess` file previously).
-You should see a simple greeting page. Try changing the symblog part of the URL to your name. We can examine at a high level how this page was generated.
+As part of the bundle generator, Symfony has created a default controller. We can run this controller by going to `http://symblog.dev/app_dev.php/hello/symblog` (or `http://localhost:8000/hello/symblog` if you modified `.htaccess` file previously). You should see a simple greeting page. Try changing the symblog part of the URL to your name. We can examine at a high level how this page was generated.
+
+#### Routed
+The BloggerBlogBundle routing file located at src/Blogger/BlogBundle/Resources/config/routing.yml contains the following routing rule.
+
+```yml
+# src/Blogger/BlogBundle/Resources/config/routing.yml
+blogger_blog_homepage:
+    path:     /
+    defaults: { _controller: BloggerBlogBundle:Default:index }
+```
