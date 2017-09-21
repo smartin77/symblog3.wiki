@@ -289,7 +289,7 @@ As Twig supports template inheritance, we are going to use the [Three level inhe
 #### Main Template - Level 1
 Lets start by creating our basic block level template for symblog. We need 2 files here, the template and the CSS. As Symfony2 supports [HTML5](http://diveintohtml5.info/) we will also be using it.
 
-```twig
+```html
 <!-- app/Resources/views/base.html.twig -->
 <!DOCTYPE html>
 <html>
