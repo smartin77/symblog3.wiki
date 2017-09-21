@@ -191,7 +191,32 @@ Read more about [bundle generation](https://symfony.com/doc/current/bundles/Sens
 Upon completion of the generator Symfony2 will have constructed the basic bundle layout. A few important changes need to be noted here.
 
 #### Tip
-> You don’t have to use the generator tasks that Symfony2 provides, they are simply there to assist you. You could have manually created the Bundle folder structure and files. While it is not mandatory to use the generators, they do provide some benefits such as they are quick to use and perform all tasks required to get the bundle up and running. One such example is registering the bundle.
+> You don’t have to use the generator tasks that Symfony provides, they are simply there to assist you. You could have manually created the Bundle folder structure and files. While it is not mandatory to use the generators, they do provide some benefits such as they are quick to use and perform all tasks required to get the bundle up and running. One such example is registering the bundle.
+
+#### Notice
+> From version 3.3.3 Symfony Bundle generator can return notice "Edit composer.json file and register namespace in `autoload` section". This [Symfony issue](https://github.com/sensiolabs/SensioGeneratorBundle/issues/555) tou can fix:
+
+```json
+"autoload": {
+        "psr-4": {
+            "AppBundle\\": "src/AppBundle",
+            "BloggerBlogBundle\\": "src/Blogger/BlogBundle/"
+        },
+        
+    },
+```
+and run this command `composer dump-autoload` (or `php composer.phar dump-autoload` depending on setting of your systems commandline).
+
+If you want to avoid manipulate for each bundle use this:
+
+```json
+"autoload": {
+        "psr-4": {
+            "": "src/"
+        },
+        
+    },
+```
 
 ### Registering the bundle
 Our new bundle BloggerBlogBundle has been registered in the Kernel located at app/AppKernel.php. Symfony2 requires us to register all bundles that the application needs to use. You will also notice that some bundles are only registered when in the dev or test environments. Loading these bundles in the prod (production) environment would introduce additional overhead for functionality that wouldn’t be used. The snippet below shows how the BloggerBlogBundle has been registered.
@@ -215,7 +240,7 @@ class AppKernel extends Kernel
 }
 ```
 
-### Registering the bundle
+### Raouting
 The bundle routing has been imported into the applications main routing file located at `app/config/routing.yml`.
 
 ```yml
@@ -230,20 +255,5 @@ The prefix option allows us to mount the entire `BloggerBlogBundle` routing with
 #### Default structure
 Under the src directory the default bundle layout has been created. This starts at the top level with the `Blogger` folder which maps directly to the `Blogger` namespace we have created our bundle in. Under this we have the `BlogBundle` folder which contains the actual bundle. The contents of this folder will be examined as we work through the tutorial. If your familiar with MVC frameworks, some of the folders will be self explanatory.
 
-#### PERSONAL NOTE!!!
-> https://github.com/sensiolabs/SensioGeneratorBundle/issues/555
-
-"psr-4": {
-        "AppBundle\\": "src/AppBundle",
-        "NameBundle\\": "src/NameBundle"
-},
-
-And played this command on the server :
-composer dump-autoload
-
-To avoid to manipulate for each bundle.
-"psr-4": {
-        "": "src/"
-},
-
-https://stackoverflow.com/questions/44990181/fatal-error-class-not-found-in-appkernel-php
+#### The Default Controller
+As part of the bundle generator, Symfony has created a default controller. We can run this controller by going to `http://symblog.dev/app_dev.php/hello/symblog` (or `http://localhost:8000/hello/symblog` when you modified `.htaccess` file previously). You should see a simple greeting page. Try changing the symblog part of the URL to your name. We can examine at a high level how this page was generated.
