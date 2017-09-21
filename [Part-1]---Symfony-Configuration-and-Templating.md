@@ -200,7 +200,7 @@ Upon completion of the generator Symfony2 will have constructed the basic bundle
 "autoload": {
         "psr-4": {
             "AppBundle\\": "src/AppBundle",
-            "BloggerBlogBundle\\": "src/Blogger/BlogBundle/"
+            "Blogger\\BlogBundle\\": "src/Blogger/BlogBundle/"
         },
         
     },
