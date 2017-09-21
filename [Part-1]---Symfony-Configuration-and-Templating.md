@@ -224,7 +224,7 @@ The BloggerBlogBundle routing file located at src/Blogger/BlogBundle/Resources/c
 ```yml
 # src/Blogger/BlogBundle/Resources/config/routing.yml
 blogger_blog_homepage:
-    path:     /
+    path:     /hello/{name}
     defaults: { _controller: BloggerBlogBundle:Default:index }
 ```
 
