@@ -60,11 +60,9 @@ _This section is not part of original tutorial._
 
 On windows you can use any WAMP (Windows Apache MySQL Php) service. I ([smartin77](https://github.com/smartin77)) recommend to use [UwAmp](http://www.uwamp.com/en/). No need to install. Just unzip and run.
 
-![UwAmp](http://www.uwamp.com/en/images/screen_1.png)
+![UwAmp](https://i.imgur.com/6bgTNPC.jpg)
 
 Click on button "Apache config"...
-
-![UwAmp/Apache config](http://www.uwamp.com/en/images/screen_4.jpg)
 
 On opened view click to plus button beneath "Virtual Server" tab. There will be new virtual host added. Click on it and edit:
 Host IP: leave *
