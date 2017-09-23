@@ -492,4 +492,6 @@ Lastly we need to remove the default route for the Symfony welcome screen. Remov
 
 We are now ready to view our blogger template. Point your browser to `http://symblog.dev/` or `http://localhost:8000`.
 
+![Symblog3 default page](https://i.imgur.com/ZzOu4zh.jpg)
+
 You should see the basic layout of the blog, with the main content and sidebar reflecting the blocks we have overridden in the relevant templates.
