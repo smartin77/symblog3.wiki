@@ -508,3 +508,95 @@ BloggerBlogBundle_about:
     defaults: { _controller: BloggerBlogBundle:Page:about }
     methods:  [GET]
 ```
+
+### The Controller
+Next open the `Page` controller located at `src/Blogger/BlogBundle/Controller/PageController.php` and add the action to handle the about page.
+
+```php
+public function aboutAction()
+// src/Blogger/BlogBundle/Controller/PageController.php
+class PageController extends Controller
+{
+    //  ..
+
+    public function aboutAction()
+    {
+        return $this->render('BloggerBlogBundle:Page:about.html.twig');
+    }
+}
+```
+
+### The View
+For the view, create a new file located at `src/Blogger/BlogBundle/Resources/views/Page/about.html.twig` and copy in the following content.
+
+```twig
+{# src/Blogger/BlogBundle/Resources/views/Page/about.html.twig #}
+{% extends 'BloggerBlogBundle::layout.html.twig' %}
+
+{% block title %}About{% endblock%}
+
+{% block body %}
+    <header>
+        <h1>About symblog</h1>
+    </header>
+    <article>
+        <p>Donec imperdiet ante sed diam consequat et dictum erat faucibus. Aliquam sit
+        amet vehicula leo. Morbi urna dui, tempor ac posuere et, rutrum at dui.
+        Curabitur neque quam, ultricies ut imperdiet id, ornare varius arcu. Ut congue
+        urna sit amet tellus malesuada nec elementum risus molestie. Donec gravida
+        tellus sed tortor adipiscing fringilla. Donec nulla mauris, mollis egestas
+        condimentum laoreet, lacinia vel lorem. Morbi vitae justo sit amet felis
+        vehicula commodo a placerat lacus. Mauris at est elit, nec vehicula urna. Duis a
+        lacus nisl. Vestibulum ante ipsum primis in faucibus orci luctus et ultrices
+        posuere cubilia Curae.</p>
+    </article>
+{% endblock %}
+```
+
+The about page is nothing spectacular. Its only action is to render a template file with some dummy content. It does however bring us on to the next task.
+
+### Linking the pages
+We now have the about page ready to go. Have a look at `http://symblog.dev/about` or `http://localhost:8000/about` to see this. As it stands there is no way for a user of your blog to view the about page, short of typing in the full URL just like we did. As you’d expect Symfony2 provides both sides to the routing equation. It can match routes as we have seen, and can also generate URLs from these routes. You should always use the routing functions provided by Symfony. Never in your application should you be tempted to put the following.
+
+```php
+<a href="/contact">Contact</a>
+
+<?php $this->redirect("/contact"); ?>
+```
+
+You may be wondering what’s wrong with this approach, it may be the way you always link your pages together. However, there are a number of problems with this approach.
+
+1. It uses a hard link and ignores the Symfony routing system entirely. If you wanted to change the location of the contact page at any point you would have to find all references to the hard link and change them.
+2. It will ignore your environment controllers. Environments is something we haven’t really explained yet but you have been using them. The `app_dev.php` front controller provides us access to our application in the `dev` environment. If you were to replace the `app_dev.php` with `app.php` you will be running the application in the `prod` environment. The significance of these environments will be explained further in the tutorial but for now it’s important to note that the hard link defined above does not maintain the current environment we are in as the front controller is not prepended to the URL.
+
+The correct way to link pages together is with the `path` and `url` methods provided by Twig. They are both very similar, except the `url` method will provide us with absolute URLs. Lets update the main application template located at `app/Resources/views/base.html.twig` to link to the about page and homepage together.
+
+```twig
+<!-- app/Resources/views/base.html.twig -->
+{% block navigation %}
+    <nav>
+        <ul class="navigation">
+            <li><a href="{{ path('BloggerBlogBundle_homepage') }}">Home</a></li>
+            <li><a href="{{ path('BloggerBlogBundle_about') }}">About</a></li>
+            <li><a href="#">Contact</a></li>
+        </ul>
+    </nav>
+{% endblock %}
+```
+
+Now refresh your browser to see the `Home` and `About` page links working as expected. This is the front controller I was explaining above, and as you can see the use of path has maintained it.
+
+Finally lets update the logo links to redirect you back to the homepage. Update the template located at `app/Resources/views/base.html.twig`.
+
+```twig
+<!-- app/Resources/views/base.html.twig -->
+<hgroup>
+    <h2>{% block blog_title %}<a href="{{ path('BloggerBlogBundle_homepage') }}">symblog</a>{% endblock %}</h2>
+    <h3>{% block blog_tagline %}<a href="{{ path('BloggerBlogBundle_homepage') }}">creating a blog in Symfony2</a>{% endblock %}</h3>
+</hgroup>
+```
+
+## Conclusion
+We have covered the basic areas with regards to a Symfony (3.x) application including getting the application configured and up and running. We have started to explore the fundamental concepts behind a Symfony application, including Routing and the Twig templating engine.
+
+Next we will look at creating the Contact page. This page is slightly more involved than the About page as it allows users to interact with a web form to send us enquiries. The next chapter will introduce concpets including Validators and Forms.
