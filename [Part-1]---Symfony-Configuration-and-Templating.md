@@ -393,7 +393,7 @@ The last Twig tag, which we have not seen in the templates is the comment tag `{
 {# The quick brown fox jumps over the lazy dog #}
 ```
 
-No other concepts are introduced in this template. It provides the main layout ready for us to customize it as we need.
+No other concepts are introduced in this template. It provides the main layout ready for us to customise it as we need.
 
 Next lets add some styles. Create a stylesheet at `web/css/screen.css` and add the following content. This will add styles for the main template.
 
@@ -429,3 +429,67 @@ body { line-height: 1;font-family: Arial, Helvetica, sans-serif;font-size: 12px;
 ```
 
 #### Bundle Template - Level 2
+We now move onto creating the layout for the Blog bundle. Create a file located at `src/Blogger/BlogBundle/Resources/views/layout.html.twig` and add the following content.
+
+```twig
+{# src/Blogger/BlogBundle/Resources/views/layout.html.twig #}
+{% extends '::base.html.twig' %}
+
+{% block sidebar %}
+    Sidebar content
+{% endblock %}
+```
+
+At a first glance this template may seem a little simple, but its simplicity is the key. Firstly it extends the applications base template that we created earlier. Secondly it overrides the parent sidebar block with some dummy content. As the sidebar will be present on all pages of our blog it makes sense to perform the customisation at this level. You may ask why don’t we just put the customisation in the application template as it will be present on all pages. This is simple, the application knows nothing about the Bundle and shouldn’t. The Bundle should self contain all its functionality and rendering the sidebar is part of this functionality. OK, so why don’t we just place the sidebar in each of the page templates? Again this is simple, we would have to duplicate the sidebar each time we added a page. Further this level 2 template gives us the flexibility in the future to add other customisations that all children templates will inherit. For example, we may want to change the footer copy on all pages, this would be a great place to do this.
+
+#### Page Template - Level 3
+Finally we are ready for the controller layout. These layouts will commonly be related to a controller action, i.e., the blog show action will have a blog show template.
+
+Lets start by creating the controller for the homepage and its template. As this is the first page we are creating we need to create the controller. Create the controller at `src/Blogger/BlogBundle/Controller/PageController.php` and add the following:
+
+```php
+<?php
+// src/Blogger/BlogBundle/Controller/PageController.php
+
+namespace Blogger\BlogBundle\Controller;
+
+use Symfony\Bundle\FrameworkBundle\Controller\Controller;
+
+class PageController extends Controller
+{
+    public function indexAction()
+    {
+        return $this->render('BloggerBlogBundle:Page:index.html.twig');
+    }
+}
+```
+
+Now create the template for this action. As you can see in the controller action we are going to render the Page index template. Create the template at `src/Blogger/BlogBundle/Resources/views/Page/index.html.twig`.
+
+```twig
+{# src/Blogger/BlogBundle/Resources/views/Page/index.html.twig #}
+{% extends 'BloggerBlogBundle::layout.html.twig' %}
+
+{% block body %}
+    Blog homepage
+{% endblock %}
+```
+
+This introduces the final template format we can specify. In this example the template `BloggerBlogBundle::layout.html.twig` is extended where the `Controller` part of the template name is ommitted. By excluding the `Controller` part we are specifiying the use of the Bundle level template created at `src/Blogger/BlogBundle/Resources/views/layout.html.twig`.
+
+Now lets add a route for our homepage. Update the Bundle routing config located at `src/Blogger/BlogBundle/Resources/config/routing.yml`.
+
+```yml
+# src/Blogger/BlogBundle/Resources/config/routing.yml
+BloggerBlogBundle_homepage:
+    path:  /
+    defaults: { _controller: BloggerBlogBundle:Page:index }
+    requirements:
+        methods:  [GET]
+```
+
+Lastly we need to remove the default route for the Symfony welcome screen. Remove the `app` route at the bottom of the routing file located at `app/config/routing.yml`.
+
+We are now ready to view our blogger template. Point your browser to `http://symblog.dev/app_dev.php/` or `http://localhost:8000`.
+
+You should see the basic layout of the blog, with the main content and sidebar reflecting the blocks we have overridden in the relevant templates.
