@@ -1,4 +1,4 @@
-# Creating a blog (symblog) in Symfony 3
+# Creating a blog (Symblog) in Symfony 3
 This tutorial will guide you through the process of creating a full featured blogging website using Symfony. The Standard Distribution of the Symfony 3 framework will be used, which includes the main components you will need when building your own websites. The tutorial is split into a number of parts, each part covering different aspects of Symfony and its components.
 
 ## Tutorial Parts
