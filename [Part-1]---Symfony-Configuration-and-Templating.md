@@ -85,7 +85,7 @@ After you confirm this setting apeche will be restarted. And you can check proje
 
 You should now be able to visit `http://symblog.dev/app_dev.php` or `http://localhost:8000` depending on your preferred setup of virtual server.
 
-![Symfony 3 welcome page](https://www.itnetwork.cz/images/10733/symfony/symfony_first_page.png)
+![Symfony 3 welcome page](https://i.imgur.com/Vln5I61.jpg)
 
 If this is your first visit to the Symfony welcome page, take some time to view the demo pages. Each demo page provides code snippets that demonstrate how each page works behind the scenes. [Demo pages](https://symfony.com/blog/introducing-the-symfony-demo-application) are no longer in standard Symfony bundle, but you can download it separatelly: https://symfony.com/blog/introducing-the-symfony-demo-application.
 
