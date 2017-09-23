@@ -495,3 +495,9 @@ We are now ready to view our blogger template. Point your browser to `http://sym
 ![Symblog3 default page](https://i.imgur.com/ZzOu4zh.jpg)
 
 You should see the basic layout of the blog, with the main content and sidebar reflecting the blocks we have overridden in the relevant templates.
+
+## The About Page
+The final task in this part of the tutorial will be creating a static page for the about page. This will demonstrate how to link pages together, and further enforce the Three Level Inheritance approach we have adopted.
+
+### The Route
+When creating a new page, one of the first tasks should be creating the route for it. Open up the BloggerBlogBundle routing file located at src/Blogger/BlogBundle/Resources/config/routing.yml and append the following routing rule.
