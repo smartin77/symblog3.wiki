@@ -83,7 +83,7 @@ After you confirm this setting apeche will be restarted. And you can check proje
 #### Note
 > Please read UwAmp documentation how to setup php.ini (php_uwamp.ini) for UwAmp.
 
-You should now be able to visit `http://symblog.dev/app_dev.php/` or `http://localhost:8000` depending on your preferred setup of virtual server.
+You should now be able to visit `http://symblog.dev/` or `http://localhost:8000` depending on your preferred setup of virtual server.
 
 ![Symfony 3 welcome page](https://www.itnetwork.cz/images/10733/symfony/symfony_first_page.png)
 
@@ -216,7 +216,7 @@ The prefix option allows us to mount the entire `BloggerBlogBundle` routing with
 Under the src directory the default bundle layout has been created. This starts at the top level with the `Blogger` folder which maps directly to the `Blogger` namespace we have created our bundle in. Under this we have the `BlogBundle` folder which contains the actual bundle. The contents of this folder will be examined as we work through the tutorial. If your familiar with MVC frameworks, some of the folders will be self explanatory.
 
 #### The Default Controller
-As part of the bundle generator, Symfony has created a default controller. We can run this controller by going to `http://symblog.dev/app_dev.php/hello/symblog` (or `http://localhost:8000/hello/symblog` if you modified `.htaccess` file previously). You should see a simple greeting page. Try changing the symblog part of the URL to your name. We can examine at a high level how this page was generated.
+As part of the bundle generator, Symfony has created a default controller. We can run this controller by going to `http://symblog.dev/hello/symblog` (or `http://localhost:8000/hello/symblog` if you modified `.htaccess` file previously). You should see a simple greeting page. Try changing the symblog part of the URL to your name. We can examine at a high level how this page was generated.
 
 #### Routed
 The BloggerBlogBundle routing file located at src/Blogger/BlogBundle/Resources/config/routing.yml contains the following routing rule.
@@ -490,6 +490,6 @@ BloggerBlogBundle_homepage:
 
 Lastly we need to remove the default route for the Symfony welcome screen. Remove the `app` route at the bottom of the routing file located at `app/config/routing.yml`.
 
-We are now ready to view our blogger template. Point your browser to `http://symblog.dev/app_dev.php/` or `http://localhost:8000`.
+We are now ready to view our blogger template. Point your browser to `http://symblog.dev/` or `http://localhost:8000`.
 
 You should see the basic layout of the blog, with the main content and sidebar reflecting the blocks we have overridden in the relevant templates.
