@@ -195,3 +195,32 @@ The `EnquiryType` class introduces the `FormBuilderInterface` interface. This in
 
 #### Note
 > One key point to mention here is that the getName method should return a unique identifier.
+
+### Creating the form in the controller
+Now we have defined the `Enquiry` entity and `EnquiryType`, we can update the contact action to use them. Replace the content of the contact action located at `src/Blogger/BlogBundle/Controller/PageController.php` with the following.
+
+```php
+// src/Blogger/BlogBundle/Controller/PageController.php
+public function contactAction()
+{
+    $enquiry = new Enquiry();
+    $form = $this->createForm(new EnquiryType(), $enquiry);
+
+    $request = $this->getRequest();
+    if ($request->getMethod() == 'POST') {
+        $form->bindRequest($request);
+
+        if ($form->isValid()) {
+            // Perform some action, such as sending an email
+
+            // Redirect - This is important to prevent users re-posting
+            // the form if they refresh the page
+            return $this->redirect($this->generateUrl('BloggerBlogBundle_contact'));
+        }
+    }
+
+    return $this->render('BloggerBlogBundle:Page:contact.html.twig', array(
+        'form' => $form->createView()
+    ));
+}
+```
