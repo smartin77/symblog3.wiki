@@ -190,3 +190,8 @@ class EnquiryType extends AbstractType
     }
 }
 ```
+
+The `EnquiryType` class introduces the `FormBuilderInterface` interface. This interface is used by the `FormBuilder` class. The `FormBuilder` class is your best friend when it comes to creating forms. It is able to simplify the process of defining fields based on the metadata the field has. As our Enquiry entity is so simple we haven’t defined any metadata yet so the `FormBuilder` will default the field type to text input. This is suitable for most of the fields except body where we want a `textarea`, and email where we want to take advantage of the new email input type in HTML5.
+
+#### Note
+> One key point to mention here is that the getName method should return a unique identifier.
