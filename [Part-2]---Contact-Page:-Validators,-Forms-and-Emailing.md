@@ -249,3 +249,16 @@ use Blogger\BlogBundle\Form\EnquiryType;
 class PageController extends Controller
 // ..
 ```
+
+### Rendering the form
+Thanks to Twig’s methods rendering forms is very simple. Twig provides a layered system for form rendering that allows you to render the form as one entire entity, or as individual errors and elements, depending on the level of customisation you require.
+
+To demonstrate the power of Twig’s methods we can use the following snippet to render the entire form.
+
+```twig
+<form action="{{ path('BloggerBlogBundle_contact') }}" method="post" {{ form_enctype(form) }}>
+    {{ form_widget(form) }}
+
+    <input type="submit" />
+</form>
+```
