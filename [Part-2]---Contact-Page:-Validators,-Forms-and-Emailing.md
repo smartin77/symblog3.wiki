@@ -325,3 +325,26 @@ form.blogger input[type="submit"] { margin-left: 110px; width: 508px; line-heigh
 form.blogger ul li { color: #ff0000; margin-bottom: 5px; }
 ```
 
+We need to let the application know we want to use this stylesheet. We could import the stylesheet into the contact template but as other templates will also use this stylesheet later, it makes sense to import it into the `BloggerBlogBundle` layout we created in chapter 1. Open up the `BloggerBlogBundle` layout located at `src/Blogger/BlogBundle/Resources/views/layout.html.twig` and replace with the following content.
+
+```twig
+{# src/Blogger/BlogBundle/Resources/views/layout.html.twig #}
+{% extends '::base.html.twig' %}
+
+{% block stylesheets %}
+    {{ parent() }}
+    <link href="{{ asset('bundles/bloggerblog/css/blog.css') }}" type="text/css" rel="stylesheet" />
+{% endblock %}
+
+{% block sidebar %}
+    Sidebar content
+{% endblock %}
+```
+
+You can see we have defined a stylesheet block to override the stylesheet block defined in the `parent` template. However, its important to notice the call to the parent method. This will import the content from the stylesheets block in the parent template located at `app/Resources/base.html.twig`, allowing us to append our new stylesheet. After all, we don’t want to replace the existing stylesheets.
+
+In order for the asset function to correctly link up the the resource we need to copy over or link the bundle resources into the applications web folder. This can be done with the following
+
+```shell
+$ php app/console assets:install web --symlink
+```
