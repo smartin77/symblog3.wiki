@@ -137,17 +137,23 @@ class Enquiry
 As you can see this class just defines some protected members and the accessors for them. There is nothing here that defines how we validate the members, or how the members relate to form elements. We will come back to that later.
 
 #### Note
-> Lets take a quick aside to talk about the use of namespaces in Symfony2. The entity class we have created sets the namespace to Blogger\BlogBundle\Entity. As Symfony2 autoloading supports the PSR-0 standard the namespace directly maps to the Bundle folder structure. The Enquiry entity class is located at src/Blogger/BlogBundle/Entity/Enquiry.php which ensures Symfony2 is able to correctly autoload the class.
+> Lets take a quick aside to talk about the use of namespaces in Symfony2. The entity class we have created sets the namespace to `Blogger\BlogBundle\Entity`. As Symfony autoloading supports the [PSR-4](http://www.php-fig.org/psr/psr-4/) standard the namespace directly maps to the Bundle folder structure. The `Enquiry` entity class is located at `src/Blogger/BlogBundle/Entity/Enquiry.php` which ensures Symfony is able to correctly autoload the class.
 
-> How does the Symfony2 autoloader know the Blogger namespace can be found in the src directory? This is thanks to the configurations in the autoloader at app/autoloader.php
+> How does the Symfony autoloader know the `Blogger` namespace can be found in the `src` directory? This is thanks to the configurations in the autoloader in `composer.json`.
 
 ```php
-// app/autoloader.php
-$loader->registerNamespaceFallbacks(array(
-    __DIR__.'/../src',
-));
+// ..
+        "autoload": {
+            "psr-4": {
+                 "Composer\\CaBundle\\": "src"
+            }
+        },
+// ..
 ```
 
-> This statement registers a fallback for any namespaces not already registered. As the Blogger namespace is not registered, the Symfony2 autoloader will look for the required files in the src directory.
+> This statement registers a fallback for any namespaces not already registered. As the `Blogger` namespace is not registered, the Symfony autoloader will look for the required files in the `src` directory.
 
-> Autoloading and namespaces are a very powerful concept in Symfony2. If you are getting errors where PHP is unable to find classes, its likely you have a mistake in your namespace or folder structure. Also check the namespace has been registered with the autoloader as shown above. You should not be tempted to fix this by using the PHP require or include directives.
+> Autoloading and namespaces are a very powerful concept in Symfony framework. If you are getting errors where PHP is unable to find classes, its likely you have a mistake in your namespace or folder structure. Also check the namespace has been registered with the autoloader as shown above. You should not be tempted to `fix` this by using the PHP `require` or `include` directives.
+
+### Important
+> The ClassLoader component was deprecated in Symfony 3.3 and it will be removed in 4.0. As an alternative, use any of the class loading optimizations provided by Composer.
