@@ -141,7 +141,7 @@ As you can see this class just defines some protected members and the accessors 
 
 > How does the Symfony2 autoloader know the Blogger namespace can be found in the src directory? This is thanks to the configurations in the autoloader at app/autoloader.php
 
-> ```php
+```php
 // app/autoloader.php
 $loader->registerNamespaceFallbacks(array(
     __DIR__.'/../src',
