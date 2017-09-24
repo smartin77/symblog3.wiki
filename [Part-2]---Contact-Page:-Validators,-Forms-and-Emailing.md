@@ -224,3 +224,28 @@ public function contactAction()
     ));
 }
 ```
+
+We begin by creating an instance of the `Enquiry` entity. This entity represent the data of a contact enquiry. Next we create the actual form. We specify the `EnquiryType` we created earlier, and pass in our enquiry entity object. The `createForm` method is able to use these 2 blueprints to create a form representation.
+
+As this controller action will deal with displaying and processing the submitted form, we need to check the HTTP method. Submitted forms are usually sent via `POST`, and our form will be no exception. If the request method is `POST`, a call to `bindRequest` will transform the submitted data back to the members of our `$enquiry` object. At this point the `$enquiry` object now holds a representation of what the user submitted.
+
+Next we make a check to see if the form is valid. As we have specified no validators at the point, the form will always be valid.
+
+Finally we specify the template to render. Note that we are now also passing over a view representation of the form to the template. This object allow us to render the form in the view.
+
+As we have used 2 new classes in our controller we need to import the namespaces. Update the controller file located at `src/Blogger/BlogBundle/Controller/PageController.php` with the following. The statements should be placed under the existing `use` statement.
+
+```php
+<?php
+// src/Blogger/BlogBundle/Controller/PageController.php
+
+namespace Blogger\BlogBundle\Controller;
+
+use Symfony\Bundle\FrameworkBundle\Controller\Controller;
+// Import new namespaces
+use Blogger\BlogBundle\Entity\Enquiry;
+use Blogger\BlogBundle\Form\EnquiryType;
+
+class PageController extends Controller
+// ..
+```
