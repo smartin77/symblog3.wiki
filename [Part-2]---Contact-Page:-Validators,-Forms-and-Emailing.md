@@ -262,3 +262,35 @@ To demonstrate the power of Twig’s methods we can use the following snippet to
     <input type="submit" />
 </form>
 ```
+
+While this is very useful for prototyping and simple forms it has its limitations when extended customisations are needed, which is often the case with forms.
+
+For our contact form, we will opt for the middle ground. Replace the template code located at `src/Blogger/BlogBundle/Resources/views/Page/contact.html.twig` with the following.
+
+```twig
+{# src/Blogger/BlogBundle/Resources/views/Page/contact.html.twig #}
+{% extends 'BloggerBlogBundle::layout.html.twig' %}
+
+{% block title %}Contact{% endblock%}
+
+{% block body %}
+    <header>
+        <h1>Contact symblog</h1>
+    </header>
+
+    <p>Want to contact symblog?</p>
+
+    <form action="{{ path('BloggerBlogBundle_contact') }}" method="post" {{ form_enctype(form) }} class="blogger">
+        {{ form_errors(form) }}
+
+        {{ form_row(form.name) }}
+        {{ form_row(form.email) }}
+        {{ form_row(form.subject) }}
+        {{ form_row(form.body) }}
+
+        {{ form_rest(form) }}
+
+        <input type="submit" value="Submit" />
+    </form>
+{% endblock %}
+```
