@@ -45,7 +45,7 @@ Symfony is highly customisable and provides a number of different ways to perfor
 * [Russian (Symfony 2.8)](https://habrahabr.ru/post/301760/)
 
 ## Author
-This tutorial is being created by [dsyph3r](https://github.com/dsyph3r).
+Original tutorial is being created by [dsyph3r](https://github.com/dsyph3r), modified be @user
 
 ## Contributing
 The [source](https://github.com/dsyph3r/symblog-docs) for this tutorial is available on Github. If you would like to improve and extend this tutorial simply fork the project and send over the pull requests. You can also raise issues using the [GitHub Issue Tracker](https://github.com/dsyph3r/symblog-docs/issues). If any one is interested in creating a much more visually pleasing design please get in [touch](https://twitter.com/dsyph3r)!
