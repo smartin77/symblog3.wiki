@@ -18,3 +18,57 @@ BloggerBlogBundle_contact:
     methods:  [GET]
 ```
 
+There is nothing new here, the rule matches on the pattern `/contact`, for the HTTP `GET` method and executes the `contact` action of the `Page` controller in the `BloggerBlogBundle`.
+
+### Controller
+Next lets add the action for the contact page to the `Page` Controller in the `BloggerBlogBundle` located at `src/Blogger/BlogBundle/Controller/PageController.php`.
+
+```php
+// src/Blogger/BlogBundle/Controller/PageController.php
+// ..
+public function contactAction()
+{
+    return $this->render('BloggerBlogBundle:Page:contact.html.twig');
+}
+// ..
+```
+
+For now the action is very simple, it just renders the contact page view. We will come back to the controller later.
+
+### View
+Create the contact page view at `src/Blogger/BlogBundle/Resources/views/Page/contact.html.twig` and add the following content.
+
+```twig
+{# src/Blogger/BlogBundle/Resources/views/Page/contact.html.twig #}
+{% extends 'BloggerBlogBundle::layout.html.twig' %}
+
+{% block title %}Contact{% endblock%}
+
+{% block body %}
+    <header>
+        <h1>Contact symblog</h1>
+    </header>
+
+    <p>Want to contact symblog?</p>
+{% endblock %}
+```
+
+This template is also quite simple. It extends the BloggerBlogBundle layout template, overrides the title block to set a custom title and defines some content for the body block.
+
+### Linking to the page
+Lastly we need to update the link in the application template located at `app/Resources/views/base.html.twig` to link to the contact page.
+
+```twig
+<!-- app/Resources/views/base.html.twig -->
+{% block navigation %}
+    <nav>
+        <ul class="navigation">
+            <li><a href="{{ path('BloggerBlogBundle_homepage') }}">Home</a></li>
+            <li><a href="{{ path('BloggerBlogBundle_about') }}">About</a></li>
+            <li><a href="{{ path('BloggerBlogBundle_contact') }}">Contact</a></li>
+        </ul>
+    </nav>
+{% endblock %}
+```
+
+If you point your browser to our symblog page and click the contact link in the navigation bar, you should see a very basic contact page displayed. Now we have the page correctly setup, its time to start working on the Contact form. This is split into 2 distinct parts; The Validators and The Form. Before we can address the concept of Validators and the Form we need to think about how we will handle the data of the contact enquiry.
