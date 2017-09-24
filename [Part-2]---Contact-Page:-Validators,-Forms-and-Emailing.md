@@ -143,11 +143,12 @@ As you can see this class just defines some protected members and the accessors 
 
 ```php
 // ..
-        "autoload": {
-            "psr-4": {
-                 "Composer\\CaBundle\\": "src"
-            }
+    "autoload": {
+        "psr-4": {
+            "": "src/"
         },
+        "classmap": [ "app/AppKernel.php", "app/AppCache.php" ]
+    },
 // ..
 ```
 
@@ -156,4 +157,4 @@ As you can see this class just defines some protected members and the accessors 
 > Autoloading and namespaces are a very powerful concept in Symfony framework. If you are getting errors where PHP is unable to find classes, its likely you have a mistake in your namespace or folder structure. Also check the namespace has been registered with the autoloader as shown above. You should not be tempted to `fix` this by using the PHP `require` or `include` directives.
 
 ### Important
-> The ClassLoader component was deprecated in Symfony 3.3 and it will be removed in 4.0. As an alternative, use any of the class loading optimizations provided by Composer.
+> The [ClassLoader](https://symfony.com/doc/current/components/class_loader.html) component was deprecated in Symfony 3.3 and it will be removed in 4.0. As an alternative, use any of the [class loading optimizations](https://getcomposer.org/doc/articles/autoloader-optimization.md) provided by Composer.
