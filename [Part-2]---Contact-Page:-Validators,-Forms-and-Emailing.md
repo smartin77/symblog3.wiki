@@ -294,3 +294,16 @@ For our contact form, we will opt for the middle ground. Replace the template co
     </form>
 {% endblock %}
 ```
+
+As you can see, we use 4 new Twig methods to render the form.
+
+The first method `form_enctype` sets the form content type. This must be set when your form deals with file uploads. Our form doesn’t have any use for this method but its always good practice to use this on all forms in the event that you may add file uploads in the future. Debugging a form that handles file uploads that has no content type set can be a real head scratcher!
+
+The second method `form_errors` will render any errors the form has in the event that validation failed.
+
+The third method `form_row `outputs the entire elements related to each form field. This include any errors for the field, the field label and the actual field element.
+
+Finally we use the `form_rest` method. Its always a safe bet to use the method at the end of the form to render any fields you may have forgotten, including hidden fields and the Symfony Form CSRF token.
+
+#### Note
+> Cross-site request forgery ([CSRF](http://symfony.com/doc/current/components/form.html#csrf-protection)) is explained in details in the Forms chapter of the Symfony book.
