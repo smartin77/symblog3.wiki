@@ -307,3 +307,21 @@ Finally we use the `form_rest` method. Its always a safe bet to use the method a
 
 #### Note
 > Cross-site request forgery ([CSRF](http://symfony.com/doc/current/components/form.html#csrf-protection)) is explained in details in the Forms chapter of the Symfony book.
+
+### Styling the form
+
+If you view the contact page in browser, you will notice it doesn’t look that appealing. Lets add some styles to improve this look. As the styles are specific to the form within our Blog bundle we will create the styles in a new stylesheet within the bundle itself. Create a new file located at `src/Blogger/BlogBundle/Resources/public/css/blog.css` and paste in the following content.
+
+```css
+.blogger-notice { text-align: center; padding: 10px; background: #DFF2BF; border: 1px solid; color: #4F8A10; margin-bottom: 10px; }
+form.blogger { font-size: 16px; }
+form.blogger div { clear: left; margin-bottom: 10px; }
+form.blogger label { float: left; margin-right: 10px; text-align: right; width: 100px; font-weight: bold; vertical-align: top; padding-top: 10px; }
+form.blogger input[type="text"],
+form.blogger input[type="email"]
+    { width: 500px; line-height: 26px; font-size: 20px; min-height: 26px; }
+form.blogger textarea { width: 500px; height: 150px; line-height: 26px; font-size: 20px; }
+form.blogger input[type="submit"] { margin-left: 110px; width: 508px; line-height: 26px; font-size: 20px; min-height: 26px; }
+form.blogger ul li { color: #ff0000; margin-bottom: 5px; }
+```
+
