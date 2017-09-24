@@ -156,5 +156,37 @@ As you can see this class just defines some protected members and the accessors 
 
 > Autoloading and namespaces are a very powerful concept in Symfony framework. If you are getting errors where PHP is unable to find classes, its likely you have a mistake in your namespace or folder structure. Also check the namespace has been registered with the autoloader as shown above. You should not be tempted to `fix` this by using the PHP `require` or `include` directives.
 
-### Important
+#### Important
 > The [ClassLoader](https://symfony.com/doc/current/components/class_loader.html) component was deprecated in Symfony 3.3 and it will be removed in 4.0. As an alternative, use any of the [class loading optimizations](https://getcomposer.org/doc/articles/autoloader-optimization.md) provided by Composer.
+
+## Forms
+Next we will create the form. Symfony comes bundled with a very powerful form framework that makes the tedious task of dealing with forms easy. As with all Symfony components, it can be used outside of Symfony in your own projects. The [Form Component Source](https://github.com/symfony/Form) is available on Github. We will begin by creating an `AbstractType` class that represents the enquiry form. We could have created the form directly in the controller and not bothered with this class, however separating the form into its own class allows us to reuse the form throughout the application. It also prevents us cluttering up the controller. After all, the controller is supposed to be simple. It purpose is to provide the glue between the Model and the View.
+
+### EnquiryType
+reate a new file located at `src/Blogger/BlogBundle/Form/EnquiryType.php` and paste in the following content.
+
+```php
+<?php
+// src/Blogger/BlogBundle/Form/EnquiryType.php
+
+namespace Blogger\BlogBundle\Form;
+
+use Symfony\Component\Form\AbstractType;
+use Symfony\Component\Form\FormBuilderInterface;
+
+class EnquiryType extends AbstractType
+{
+    public function buildForm(FormBuilderInterface $builder, array $options)
+    {
+        $builder->add('name');
+        $builder->add('email', 'email');
+        $builder->add('subject');
+        $builder->add('body', 'textarea');
+    }
+
+    public function getName()
+    {
+        return 'contact';
+    }
+}
+```
