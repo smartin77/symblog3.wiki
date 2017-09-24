@@ -8,7 +8,7 @@ The following areas will be demonstrated in this chapter:
 
 ## Contact Page
 
-###Routing
+### Routing
 As with the about page we created in the last chapter, we will start by defining the contact page route. Open up the `BloggerBlogBundle` routing file located at `src/Blogger/BlogBundle/Resources/config/routing.yml` and append the following routing rule.
 
 ```yml
