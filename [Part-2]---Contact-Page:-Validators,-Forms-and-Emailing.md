@@ -173,15 +173,30 @@ namespace Blogger\BlogBundle\Form;
 
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\FormBuilderInterface;
+use Symfony\Component\Form\Extension\Core\Type\TextType;
+use Symfony\Component\Form\Extension\Core\Type\EmailType;
+use Symfony\Component\Form\Extension\Core\Type\SubmitType;
 
 class EnquiryType extends AbstractType
 {
     public function buildForm(FormBuilderInterface $builder, array $options)
     {
-        $builder->add('name');
-        $builder->add('email', 'email');
-        $builder->add('subject');
-        $builder->add('body', 'textarea');
+        $builder->add(
+            'name', TextType::class
+        );
+        $builder->add(
+            'email', EmailType::class
+        );
+        $builder->add(
+            'subject', TextType::class
+        );
+        $builder->add(
+            'body', TextType::class
+        );
+
+        $builder->add(
+            'submit', SubmitType::class
+        );
     }
 
     public function getName()
@@ -201,12 +216,14 @@ Now we have defined the `Enquiry` entity and `EnquiryType`, we can update the co
 
 ```php
 // src/Blogger/BlogBundle/Controller/PageController.php
-public function contactAction()
+
+public function contactAction(Request $request)
 {
     $enquiry = new Enquiry();
-    $form = $this->createForm(new EnquiryType(), $enquiry);
+    $form = $this->createForm(EnquiryType::class, $enquiry);
 
-    $request = $this->getRequest();
+    $form->handleRequest($request);
+
     if ($request->getMethod() == 'POST') {
         $form->bindRequest($request);
 
@@ -246,6 +263,9 @@ use Symfony\Bundle\FrameworkBundle\Controller\Controller;
 use Blogger\BlogBundle\Entity\Enquiry;
 use Blogger\BlogBundle\Form\EnquiryType;
 
+// Http Request
+use Symfony\Component\HttpFoundation\Request;
+
 class PageController extends Controller
 // ..
 ```
@@ -256,11 +276,9 @@ Thanks to Twig’s methods rendering forms is very simple. Twig provides a layer
 To demonstrate the power of Twig’s methods we can use the following snippet to render the entire form.
 
 ```twig
-<form action="{{ path('BloggerBlogBundle_contact') }}" method="post" {{ form_enctype(form) }}>
-    {{ form_widget(form) }}
-
-    <input type="submit" />
-</form>
+{{ form_start(form) }}
+{{ form_widget(form) }}
+{{ form_end(form) }}
 ```
 
 While this is very useful for prototyping and simple forms it has its limitations when extended customisations are needed, which is often the case with forms.
@@ -280,18 +298,18 @@ For our contact form, we will opt for the middle ground. Replace the template co
 
     <p>Want to contact symblog?</p>
 
-    <form action="{{ path('BloggerBlogBundle_contact') }}" method="post" {{ form_enctype(form) }} class="blogger">
-        {{ form_errors(form) }}
+    {{ form_start(form, { 'attr': {'class': 'blogger'} }) }}
+    {{ form_errors(form) }}
 
-        {{ form_row(form.name) }}
-        {{ form_row(form.email) }}
-        {{ form_row(form.subject) }}
-        {{ form_row(form.body) }}
+    {{ form_row(form.name) }}
+    {{ form_row(form.email) }}
+    {{ form_row(form.subject) }}
+    {{ form_row(form.body) }}
 
-        {{ form_rest(form) }}
+    {{ form_row(form.submit, { 'label': 'Submit me' }) }}
 
-        <input type="submit" value="Submit" />
-    </form>
+    {{ form_end(form) }}
+
 {% endblock %}
 ```
 
@@ -319,9 +337,9 @@ form.blogger div { clear: left; margin-bottom: 10px; }
 form.blogger label { float: left; margin-right: 10px; text-align: right; width: 100px; font-weight: bold; vertical-align: top; padding-top: 10px; }
 form.blogger input[type="text"],
 form.blogger input[type="email"]
-    { width: 500px; line-height: 26px; font-size: 20px; min-height: 26px; }
+{ width: 500px; line-height: 26px; font-size: 20px; min-height: 26px; }
 form.blogger textarea { width: 500px; height: 150px; line-height: 26px; font-size: 20px; }
-form.blogger input[type="submit"] { margin-left: 110px; width: 508px; line-height: 26px; font-size: 20px; min-height: 26px; }
+form.blogger button[type="submit"] { margin-left: 110px; width: 508px; line-height: 26px; font-size: 20px; min-height: 26px; }
 form.blogger ul li { color: #ff0000; margin-bottom: 5px; }
 ```
 
