@@ -364,5 +364,11 @@ You can see we have defined a stylesheet block to override the stylesheet block 
 In order for the asset function to correctly link up the the resource we need to copy over or link the bundle resources into the applications web folder. This can be done with the following
 
 ```shell
-$ php app/console assets:install web --symlink
+$ php bin/console assets:install web --symlink
 ```
+
+#### Note
+> If you are using an Operating System that doesn’t support symlinks such as Windows you will need to drop the symlink option as follows.
+`php bin/console assets:install web`
+This method will actually copy the resources from the bundles public folder into the applications web folder. As the files are actually copied, you will need to run this task every time you make a change to a bundles public resource.
+Starting Symfony version 3 console comands starts on path bin/console - previous versions of symfony used app/console.
