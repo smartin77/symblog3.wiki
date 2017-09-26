@@ -544,3 +544,51 @@ To display the `flash` message we need to update the contact template located at
 
 {# rest of template ... #}
 ```
+
+This checks to see if a `flash` message with the identifier ‘blogger-notice’ is set and outputs it.
+
+### Register webmaster email
+Symfony provides a configuration system that we can use to define our own settings. We will use this system to set the webmaster email address rather than hard coding the address in the controller above. That way we can easily reuse this value in other places without code duplication. Further, when your blog has generated so much traffic the enquiries become too much for you to deal with, you can easily update the email address to pass the emails onto your assistant. Create a new file at `src/Blogger/BlogBundle/Resources/config/config.yml` and paste in the following.
+
+```yml
+# src/Blogger/BlogBundle/Resources/config/config.yml
+parameters:
+    # Blogger contact email address
+    blogger_blog.emails.contact_email: contact@email.com
+```
+
+When defining parameters it is good practice to break the parameter name into a number of components. The first part should be a lower cased version of the bundle name using underscores to separate words. In our example we have transformed the bundle `BloggerBlogBundle` into `blogger_blog`. The remaining part of the parameter name can contain any number of parts separated by the . (period) character. This allows us to logically group parameters together.
+
+In order for the Symfony application to use the new parameters, we need to import the config into the main application config file located at `app/config/config.yml`. To achieve this, update the imports directive at the top of the file to the following.
+
+```yml
+# app/config/config.yml
+imports:
+    # .. existing import here
+    - { resource: @BloggerBlogBundle/Resources/config/config.yml }
+```
+
+The import path is the physical location of the file on disk. The `@BloggerBlogBundle` directive will resolve to the path of the `BloggerBlogBundle` which is `src/Blogger/BlogBundle`.
+
+Finally let’s update the contact action to use the parameter.
+
+```php
+// src/Blogger/BlogBundle/Controller/PageController.php
+
+public function contactAction()
+{
+    // ..
+    if ($form->isValid()) {
+
+        $message = \Swift_Message::newInstance()
+            ->setSubject('Contact enquiry from symblog')
+            ->setFrom('enquiries@symblog.co.uk')
+            ->setTo($this->container->getParameter('blogger_blog.emails.contact_email'))
+            ->setBody($this->renderView('BloggerBlogBundle:Page:contactEmail.txt.twig', array('enquiry' => $enquiry)));
+        $this->get('mailer')->send($message);
+
+        // ..
+    }
+    // ..
+}
+```
