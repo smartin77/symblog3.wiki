@@ -384,3 +384,25 @@ Now if you refresh the contact page the form will be beautifully styled.
 
 #### Tip
 > While the `asset` function provides the functionality we require to use resources, there is a better alternative for this. The [Assetic](https://github.com/kriswallsmith/assetic) library by [Kris Wallsmith](https://github.com/kriswallsmith) is bundled with the Symfony standard distribution by default. This library provides asset management far beyond the standard Symfony capabilities. Assetic allows us to run filters on assets to automatically combine, minify and gzip them. It can also run compression filters on images. Assetic further allows us to reference resources directly within the bundles public folder without having to run the `assets:install` task. We will explore the use of Assetic in later chapters.
+
+## Failure to submit
+The eager ones among you may have already tried to submit the form to be greeted with a Symfony error
+
+![Symfony 3 error screen](https://i.imgur.com/VfKtRun.jpg)
+
+This error is telling us that there is no route to match /contact for the HTTP method POST. The route only accepts GET and HEAD requests. This is because we configured our route with the method requirement of GET.
+
+Lets update the contact route located at `src/Blogger/BlogBundle/Resources/config/routing.yml` to also allow POST requests.
+
+```yml
+# src/Blogger/BlogBundle/Resources/config/routing.yml
+BloggerBlogBundle_contact:
+    path:  /contact
+    defaults: { _controller: BloggerBlogBundle:Page:contact }
+    methods:  [GET, POST]
+```
+
+#### Tip
+> You maybe wondering why the route would allow the HEAD method when only GET was specified. This is because HEAD is a GET request but only the HTTP Headers are returned.
+
+Now when you submit the form it should function as expected, although expected doesn’t actually do much yet. The page will just redirect you back to the contact form.
