@@ -536,11 +536,9 @@ To display the `flash` message we need to update the contact template located at
     <h1>Contact symblog</h1>
 </header>
 
-{% if app.session.hasFlash('blogger-notice') %}
-    <div class="blogger-notice">
-        {{ app.session.flash('blogger-notice') }}
-    </div>
-{% endif %}
+{% for flashMessage in app.session.flashbag.get('blogger-notice') %}
+    {{ flashMessage }}
+{% endfor %}
 
 <p>Want to contact symblog?</p>
 
