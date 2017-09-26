@@ -592,3 +592,43 @@ public function contactAction()
     // ..
 }
 ```
+
+#### Tip
+> As the config file is imported at the top of the application configuration file we can easily override any of the imported parameters in the application. For example, adding the following to the bottom of `app/config/config.yml` would override the bundle set value for the parameter.
+
+```yml
+# app/config/config.yml
+parameters:
+    # Blogger contact email address
+    blogger_blog.emails.contact_email: assistant@email.com
+```
+
+> These customisation allow for the bundle to provide sensible defaults for values where the application can override them.
+
+#### Note
+>While its easy to create bundle configuration parameters using this method Symfony also provides a method where you expose a Semantic Configuration for a bundle. We will explore this method later in the tutorial.
+
+### Create the Email template
+The body of the email is set to render a template. Create this template at `src/Blogger/BlogBundle/Resources/views/Page/contactEmail.txt.twig` and add the following.
+
+```twig
+{# src/Blogger/BlogBundle/Resources/views/Page/contactEmail.txt.twig #}
+A contact enquiry was made by {{ enquiry.name }} at {{ "now" | date("Y-m-d H:i") }}.
+
+Reply-To: {{ enquiry.email }}
+Subject: {{ enquiry.subject }}
+Body:
+{{ enquiry.body }}
+```
+
+The content of the email is just the enquiry the user submitted.
+
+You may have also noticed the extension of this template is different to the other templates we have created. It uses the extension `.txt.twig`. The first part of the extension, `.txt` specifies the format of the file to generate. Common formats here include, .txt, .html, .css, .js, .xml and .json. The last part of the extension specifies which templating engine to use, in this case Twig. An extension of `.php` would use PHP to render the template instead.
+
+When you now submit an enquiry, an email will be sent to the address set in the blogger_blog.emails.contact_email parameter.
+
+## Conclusion
+We have demonstrated the concepts behind creating one of the most fundamental part of any website: forms. Symfony framework comes complete with an excellent Validator and Form library that allows us to separate validation logic out of the form so it can be used by other parts of the application (such as the Model). We were also introduced to setting custom configuration settings that can be read into our application.
+
+Next we will look at a big part of this tutorial, The Model. We will introduce Doctrine 2 and use it to define the blog Model. We will also build the show blog page and explore the concept of Data fixtures .
+
