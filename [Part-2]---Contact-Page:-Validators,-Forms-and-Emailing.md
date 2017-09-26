@@ -225,8 +225,6 @@ public function contactAction(Request $request)
     $form->handleRequest($request);
 
     if ($request->getMethod() == 'POST') {
-        $form->bindRequest($request);
-
         if ($form->isValid()) {
             // Perform some action, such as sending an email
 
