@@ -509,7 +509,7 @@ public function contactAction()
             ->setBody($this->renderView('BloggerBlogBundle:Page:contactEmail.txt.twig', array('enquiry' => $enquiry)));
         $this->get('mailer')->send($message);
 
-        $this->get('session')->setFlash('blogger-notice', 'Your contact enquiry was successfully sent. Thank you!');
+        $this->addFlash('blogger-notice', 'Your contact enquiry was successfully sent. Thank you!');
 
         // Redirect - This is important to prevent users re-posting
         // the form if they refresh the page
