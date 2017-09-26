@@ -518,3 +518,31 @@ public function contactAction()
     // ..
 }
 ```
+
+When you have used the Swift Mailer library to create a `Swift_Message` instance, that can be sent as an email.
+
+#### Note
+> As the Swift Mailer library does not use namespaces, we need to prefix the Swift Mailer class with a `\`. This tells PHP to escape back to the [global space](http://php.net/manual/en/language.namespaces.global.php). You will need to prefix all classes and functions that are not namespaced with a `\`. If you did not place this prefix before the `Swift_Message` class PHP would look for the class in the current namespace, which in this example is `Blogger\BlogBundle\Controller`, causing an error to be thrown.
+
+We have also set a `flash` message on the session. Flash messages are messages that persist for exactly one request. After that they are automatically cleaned up by Symfony. The `flash` message will be displayed in the contact template to inform the user the enquiry has been sent. As `flash` message only persist for exactly one request, they are perfect for notifying the user of the success of the previous actions.
+
+To display the `flash` message we need to update the contact template located at `src/Blogger/BlogBundle/Resources/views/Page/contact.html.twig`. Update the content of the template with the following.
+
+```twig
+{# src/Blogger/BlogBundle/Resources/views/Page/contact.html.twig #}
+
+{# rest of template ... #}
+<header>
+    <h1>Contact symblog</h1>
+</header>
+
+{% if app.session.hasFlash('blogger-notice') %}
+    <div class="blogger-notice">
+        {{ app.session.flash('blogger-notice') }}
+    </div>
+{% endif %}
+
+<p>Want to contact symblog?</p>
+
+{# rest of template ... #}
+```
