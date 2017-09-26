@@ -462,3 +462,59 @@ $metadata->addPropertyConstraint('email', new Email(array(
 ```
 
 > It has used one of the new HTML5 Input type fields, email and has set the required attribute. Client side validation is great in that it doesn’t require a round trip to the server to validate the form. However, client side validation should not be used alone. You should always validate submitted data server side as it’s quite easy for a user to by-pass the client side validation.
+
+## Sending the email
+> While our contact form will allow users to submit enquiries, nothing actually happens with them yet. Let’s update the controller to send an email to the blog webmaster. Symfony comes complete with the Swift Mailer library for sending emails. [Swift Mailer](https://swiftmailer.symfony.com/) is a very powerful library, we will only scratch the surface of what this library can perform.
+
+### Configure Swift Mailer settings
+Swift Mailer is already configured out of the box to work in the Symfony2 Standard Distribution, however we need to configure some settings regarding sending methods, and credentials. Open up the parameters file located at `app/config/parameters.yml` and find the settings prefixed with `mailer_`.
+
+```yml
+    mailer_transport: smtp
+    mailer_host: 127.0.0.1
+    mailer_user: null
+    mailer_password: null
+    secret: symblog
+```
+
+Swift Mailer provides a number of methods for sending emails, including using an SMTP server, using a local install of sendmail, or even using a GMail account. For simplicity we will use a GMail account. Update the parameters with the following, substituting your username and password where necessary.
+
+```yml
+mailer_transport: gmail
+mailer_encryption: ssl
+mailer_auth_mode: login
+mailer_host: smtp.gmail.com
+mailer_user: YOUR_USERNAME
+mailer_password: YOUR_PASSWORD
+```
+
+#### Warning
+> Be careful if you are using a Version Control System (VCS) like Git for your project, especially if your repository is publicly accessible as your GMail username and password will be committed to the repository and will be available for anybody to see. You should make sure the file `app/config/parameters.yml` is added to the ignore list of your VCS. A common approach to this problem is to suffix the file name of the file that has sensitive information such as `app/config/parameters.yml` with `.dist`. You then provide sensible defaults for the settings in this file and add the actual file, i.e. `app/config/parameters.yml` to you VCS ignore list. You can then deploy the `*.dist` file with your project and allow the developer to remove the `.dist` extension and fill in the required settings.
+
+### Update the controller
+Update the `Page` controller located at `src/Blogger/BlogBundle/Controller/PageController.php` with the content below.
+
+```php
+// src/Blogger/BlogBundle/Controller/PageController.php
+
+public function contactAction()
+{
+    // ..
+    if ($form->isValid()) {
+
+        $message = \Swift_Message::newInstance()
+            ->setSubject('Contact enquiry from symblog')
+            ->setFrom('enquiries@symblog.co.uk')
+            ->setTo('email@email.com')
+            ->setBody($this->renderView('BloggerBlogBundle:Page:contactEmail.txt.twig', array('enquiry' => $enquiry)));
+        $this->get('mailer')->send($message);
+
+        $this->get('session')->setFlash('blogger-notice', 'Your contact enquiry was successfully sent. Thank you!');
+
+        // Redirect - This is important to prevent users re-posting
+        // the form if they refresh the page
+        return $this->redirect($this->generateUrl('BloggerBlogBundle_contact'));
+    }
+    // ..
+}
+```
