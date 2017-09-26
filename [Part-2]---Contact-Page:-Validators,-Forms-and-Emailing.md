@@ -377,3 +377,10 @@ php bin/console assets:install web`
 > This method will actually copy the resources from the bundles public folder into the applications web folder. As the files are actually copied, you will need to run this task every time you make a change to a bundles public resource.
 
 > Starting Symfony version 3 console comands starts on path `bin/console` - previous versions of symfony used `app/console`.
+
+Now if you refresh the contact page the form will be beautifully styled.
+
+![Symblog 3 contact page](https://i.imgur.com/4V54TyR.jpg)
+
+#### Tip
+> While the asset function provides the functionality we require to use resources, there is a better alternative for this. The Assetic library by Kris Wallsmith is bundled with the Symfony2 standard distribution by default. This library provides asset management far beyond the standard Symfony2 capabilities. Assetic allows us to run filters on assets to automatically combine, minify and gzip them. It can also run compression filters on images. Assetic further allows us to reference resources directly within the bundles public folder without having to run the assets:install task. We will explore the use of Assetic in later chapters.
