@@ -404,3 +404,61 @@ BloggerBlogBundle_contact:
 > You maybe wondering why the route would allow the HEAD method when only GET was specified. This is because HEAD is a GET request but only the HTTP Headers are returned.
 
 Now when you submit the form it should function as expected, although expected doesn’t actually do much yet. The page will just redirect you back to the contact form.
+
+## Validators
+The Symfony validator allows us to perform the task of data validation. Validation is a common task when dealing with data from forms. Validation also needs to be performed on data before it is submitted to a database. The Symfony validator allows us to separate our validation logic away from the components that may use it, such as the Form component or the Database component. This approach means we have one set of validation rules for an object.
+
+Let’s begin by updating the Enquiry entity located at `src/Blogger/BlogBundle/Entity/Enquiry.php` to specify some Validators. Ensure you add the 5 new `use` statements at the top of the file.
+
+```php
+<?php
+// src/Blogger/BlogBundle/Entity/Enquiry.php
+
+namespace Blogger\BlogBundle\Entity;
+
+use Symfony\Component\Validator\Mapping\ClassMetadata;
+use Symfony\Component\Validator\Constraints\NotBlank;
+use Symfony\Component\Validator\Constraints\Email;
+use Symfony\Component\Validator\Constraints\Length;
+
+class Enquiry
+{
+    // ..
+
+    public static function loadValidatorMetadata(ClassMetadata $metadata)
+    {
+        $metadata->addPropertyConstraint('name', new NotBlank());
+
+        $metadata->addPropertyConstraint('email', new Email());
+
+        $metadata->addPropertyConstraint('subject', new NotBlank());
+        $metadata->addPropertyConstraint('subject', new Length(['max' => 50]));
+
+        $metadata->addPropertyConstraint('body', new Length(['min' => 10]));
+    }
+
+    // ..
+
+}
+```
+
+To define the validators we must implement the static method `loadValidatorMetadata`. This provides us with an object of `ClassMetadata`. We can use this object to set property constraints on our entity members. The first statement applies the `NotBlank` constraint to the `name` member. The `NotBlank` validator is as simple as it sounds, it will only return `true` if the value it is validating is not empty. Next we setup validation for the `email` member. The Symfony Validator service provides a validator for [emails](https://symfony.com/doc/current/reference/constraints/Email.html) that will even check MX records to ensure the domain is valid. On the `subject` member we want to set a `NotBlank` and a `Length` constraint. You can apply as many validators to a member as you wish.
+
+A full list of [validator constrains](http://symfony.com/doc/current/reference/constraints.html) is available in the Symfony reference documents. It is also possible to [create custom validators](http://symfony.com/doc/current/validation/custom_constraint.html).
+
+Now when you submit the contact form, your submitted data will be passed through the validation constraints. Try typing in an invalid email address. You should see an error message informing you that the email address is invalid. Each validator provides a default message that can be overridden if required. To change the message output by the email validator you would do the following.
+
+```php
+$metadata->addPropertyConstraint('email', new Email(array(
+    'message' => 'symblog does not like invalid emails. Give me a real one!'
+)));
+```
+
+#### Tip
+> If you are using a browser that supports HTML5 (it is likely you are) you will be prompted with HTML5 messages enforcing certain constraints. This is client side validation and Symfony will set suitable HTML5 constraints based on your `Entity` metadata. You can see this on the email element. The output HTML is
+
+```html
+<input type="email" value="" required="required" name="contact[email]" id="contact_email">
+```
+
+> It has used one of the new HTML5 Input type fields, email and has set the required attribute. Client side validation is great in that it doesn’t require a round trip to the server to validate the form. However, client side validation should not be used alone. You should always validate submitted data server side as it’s quite easy for a user to by-pass the client side validation.
