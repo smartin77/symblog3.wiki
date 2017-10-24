@@ -164,5 +164,16 @@ As you can see the `$comments` member is just a list of `Comment` objects. Doctr
 Now that we have told Doctrine 2 how to map the entity members, we can generate the accessor methods using the following.
 
 ```shell
-$ php app/console doctrine:generate:entities Blogger
+$ php bin/console doctrine:generate:entities Blogger
 ```
+
+#### Tip
+> If you have got exceptions or other error when run above command check your `app/config/parameters.yml` file (git idnored one).
+
+> While we have used `annotations` in our entity, it is possible to convert the mapping information into the other supported mapping formats using the `doctrine:mapping:convert` task. For example, the following command will convert the mappings in the above entity into the `yaml` format.
+
+```shell
+$ php app/console doctrine:mapping:convert --namespace="Blogger\BlogBundle\Entity\Blog" yaml src/Blogger/BlogBundle/Resources/config/doctrine
+```
+
+> This will create a file located at `src/Blogger/BlogBundle/Resources/config/doctrine/Blogger.BlogBundle.Entity.Blog.orm.yml` that will contain the `blog` entity mappings in `yaml` format.
