@@ -179,3 +179,12 @@ $ php app/console doctrine:mapping:convert --namespace="Blogger\BlogBundle\Entit
 > This will create a file located at `src/Blogger/BlogBundle/Resources/config/doctrine/Blogger.BlogBundle.Entity.Blog.orm.yml` that will contain the `blog` entity mappings in `yaml` format.
 
 ### The database
+
+#### Creating the database
+If you followed along in chapter 1 of the tutorial, you should have used the web configurator to set the database settings. If you didn’t, update the `database_*` options in the parameters file located at `app/config/parameters.yml`.
+
+It’s now time to create the database using another Doctrine 2 task. This task only creates the database, it does not create any tables inside the database. If a database with the same name already exists the task will throw an error and the existing database will be left intact.
+
+```shell
+$ php app/console doctrine:database:create
+```
