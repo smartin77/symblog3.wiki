@@ -188,3 +188,22 @@ It’s now time to create the database using another Doctrine 2 task. This task 
 ```shell
 $ php bin/console doctrine:database:create
 ```
+
+We are now ready to create the `Blog` entity representation in the database. There are 2 ways we can achieve this. We can use the Doctrine 2 schema tasks to update the database or we can use the more powerful Doctrine 2 migrations. For now we will use the schema task. Doctrine Migrations will be introduced in the following chapter.
+
+#### Creating the blog table
+To create the blog table in our database we can run the following doctrine task.
+
+```shell
+$ php bin/console doctrine:schema:create
+```
+
+This will execute the SQL needed to generate the database schema for the `blog` entity. You can also pass in the `--dump-sql` option for the task to dump out the SQL instead of executing it against the database. If you view your database you will see the blog table has been created, with the fields we setup mapping information for.
+
+#### Tip
+> We have used a number of the Symfony command line task now, and in true command line task format they all provide help by specifying the `--help` option. To see the help details for the `doctrine:schema:create` task, run the following
+
+```shell
+$ php bin/console doctrine:schema:create --help
+```
+> The help information will be output showing the usage, and available options. Most tasks come with a number of options that can be set to customise the running of the task.
