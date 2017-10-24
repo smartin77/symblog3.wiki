@@ -14,4 +14,104 @@ For our blog to function we need a way to persist data. Doctrine 2 provides an O
 #### Note
 > While this tutorial will use the Doctrine 2 ORM library, you could opt to use the Doctrine 2 Object Document Mapper (ODM) library. There are a number of variations of this library including implementations for [MongoDB](https://www.mongodb.com/) and [CouchDB](http://couchdb.apache.org/). See the [Doctrine Projects](http://www.doctrine-project.org/projects.html) page for more information.
 
-> There is also a cookbook article that explains how to setup [ODM with Symfony2](http://symfony.com/doc/master/bundles/DoctrineMongoDBBundle/index.html).
+> There is also a cookbook article that explains how to setup [ODM with Symfony](http://symfony.com/doc/master/bundles/DoctrineMongoDBBundle/index.html).
+
+### The Blog Entity
+We will begin by creating the `Blog` entity class. We have already been introduced to entities in the previous chapter when we created the `Enquiry` entity. As the purpose of an entity is to hold data, it makes perfect sense to use one to represent a blog entry. By defining an entity we are not automatically saying the data will be mapped to the database. We saw this with our `Enquiry` entity where the data held in the entity was just emailed to the webmaster.
+
+Create a new file located at `src/Blogger/BlogBundle/Entity/Blog.php` and paste in the following.
+
+```php
+<?php
+// src/Blogger/BlogBundle/Entity/Blog.php
+
+namespace Blogger\BlogBundle\Entity;
+
+class Blog
+{
+    protected $title;
+
+    protected $author;
+
+    protected $blog;
+
+    protected $image;
+
+    protected $tags;
+
+    protected $comments;
+
+    protected $created;
+
+    protected $updated;
+}
+```
+
+As you can see this is simple PHP class. It extends no parent and has no accessors. Each of the members is declared as protected so we are unable to access them when operating on an object of this class. We could declare the getters and setters for these attributes ourself, but Doctrine 2 provides a task to do this. After all, writing accessors is not the most exhilarating of coding tasks.
+
+Before we can run this task, we need to inform Doctrine 2 how the `Blog` entity should be mapped to the database. The information is specified as metadata using Doctrine 2 mappings. The metadata can be specified in and number of formats including `YAML`, `PHP`, `XML` and `Annotations`. We will use `Annotations` in this tutorial. It is important to note that not all members in the entity need to be persisted, so we won’t provide metadata for these. This gives us the flexibility to choose only the members we require Doctrine 2 to map to the database. Replace the content of the `Blog` entity class located at `src/Blogger/BlogBundle/Entity/Blog.php` with the following.
+
+```php
+<?php
+// src/Blogger/BlogBundle/Entity/Blog.php
+
+namespace Blogger\BlogBundle\Entity;
+
+use Doctrine\ORM\Mapping as ORM;
+
+/**
+ * @ORM\Entity
+ * @ORM\Table(name="blog")
+ */
+class Blog
+{
+    /**
+     * @ORM\Id
+     * @ORM\Column(type="integer")
+     * @ORM\GeneratedValue(strategy="AUTO")
+     */
+    protected $id;
+
+    /**
+     * @ORM\Column(type="string")
+     */
+    protected $title;
+
+    /**
+     * @ORM\Column(type="string", length=100)
+     */
+    protected $author;
+
+    /**
+     * @ORM\Column(type="text")
+     */
+    protected $blog;
+
+    /**
+     * @ORM\Column(type="string", length=20)
+     */
+    protected $image;
+
+    /**
+     * @ORM\Column(type="text")
+     */
+    protected $tags;
+
+    protected $comments;
+
+    /**
+     * @ORM\Column(type="datetime")
+     */
+    protected $created;
+
+    /**
+     * @ORM\Column(type="datetime")
+     */
+    protected $updated;
+}
+```
+
+First we import and alias the Doctrine 2 ORM Mappings namespace. This allows us to use annotations to describe the metadata for the entity. The metadata provides information on how the members should be mapped to the database.
+
+#### Tip
+We have only used a small subset of the provided Doctrine 2 [mapping types](http://docs.doctrine-project.org/projects/doctrine-orm/en/latest/reference/basic-mapping.html#doctrine-mapping-types). A full list of mapping types can be found on the Doctrine 2 website. Other mapping types will be introduced later in the tutorial.
