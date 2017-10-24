@@ -114,4 +114,55 @@ class Blog
 First we import and alias the Doctrine 2 ORM Mappings namespace. This allows us to use annotations to describe the metadata for the entity. The metadata provides information on how the members should be mapped to the database.
 
 #### Tip
-We have only used a small subset of the provided Doctrine 2 [mapping types](http://docs.doctrine-project.org/projects/doctrine-orm/en/latest/reference/basic-mapping.html#doctrine-mapping-types). A full list of mapping types can be found on the Doctrine 2 website. Other mapping types will be introduced later in the tutorial.
+> We have only used a small subset of the provided Doctrine 2 [mapping types](http://docs.doctrine-project.org/projects/doctrine-orm/en/latest/reference/basic-mapping.html#doctrine-mapping-types). A full list of mapping types can be found on the Doctrine 2 website. Other mapping types will be introduced later in the tutorial.
+
+The keen eyed among you may have noticed that the `$comments` member has no metadata attached. This is because we don’t need this persisted, it will just provide a collection of comments related to a blog post. If you think of this without the database in mind it makes sense. The following code snippets will demonstrate this.
+
+```php
+// Create a blog object.
+$blog = new Blog();
+$blog->setTitle("symblog - A Symfony2 Tutorial");
+$blog->setAuthor("dsyph3r");
+$blog->setBlog("symblog is a fully featured blogging website ...");
+
+// Create a comment and add it to our blog
+$comment = new Comment();
+$comment->setComment("Symfony2 rocks!");
+$blog->addComment($comment);
+```
+
+The above snippet demonstrates the normal behavior you’d want from a blog and comment class. Internally the `$blog->addComment()` method could be implemented as follows.
+
+```php
+class Blog
+{
+    protected $comments = array();
+
+    public function addComment(Comment $comment)
+    {
+        $this->comments[] = $comment;
+    }
+}
+```
+
+The addComment method just adds a new comment object to the blog’s $comments member. Retrieving the comments would also be simple.
+
+```php
+class Blog
+{
+    protected $comments = array();
+
+    public function getComments()
+    {
+        return $this->comments;
+    }
+}
+```
+
+As you can see the `$comments` member is just a list of `Comment` objects. Doctrine 2 doesn’t change how this works. Doctrine 2 will be able to automatically populate this `$comments` member with objects related to the `blog` object.
+
+Now that we have told Doctrine 2 how to map the entity members, we can generate the accessor methods using the following.
+
+```shell
+$ php app/console doctrine:generate:entities Blogger
+```
