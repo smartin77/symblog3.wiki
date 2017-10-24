@@ -207,3 +207,6 @@ This will execute the SQL needed to generate the database schema for the `blog` 
 $ php bin/console doctrine:schema:create --help
 ```
 > The help information will be output showing the usage, and available options. Most tasks come with a number of options that can be set to customise the running of the task.
+
+## Integrating the Model with the View. Showing a blog entry
+Now we have the `Blog` entity created, and the database updated to reflect this, we can start integrating the model into the view. We will start by building the show page of our blog.
