@@ -168,7 +168,7 @@ $ php bin/console doctrine:generate:entities Blogger
 ```
 
 #### Tip
-> If you have got exceptions or other error when run above command check your `app/config/parameters.yml` file (git idnored one).
+> If you have got exceptions or other errors, when run above command, check your `app/config/parameters.yml` file (git idnored one).
 
 > While we have used `annotations` in our entity, it is possible to convert the mapping information into the other supported mapping formats using the `doctrine:mapping:convert` task. For example, the following command will convert the mappings in the above entity into the `yaml` format.
 
@@ -177,3 +177,5 @@ $ php app/console doctrine:mapping:convert --namespace="Blogger\BlogBundle\Entit
 ```
 
 > This will create a file located at `src/Blogger/BlogBundle/Resources/config/doctrine/Blogger.BlogBundle.Entity.Blog.orm.yml` that will contain the `blog` entity mappings in `yaml` format.
+
+### The database
