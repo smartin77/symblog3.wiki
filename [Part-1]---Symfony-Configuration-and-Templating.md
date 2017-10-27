@@ -144,7 +144,7 @@ $ php bin/console generate:bundle --namespace=Blogger/BlogBundle --format=yml --
 Read more about [bundle generation](https://symfony.com/doc/current/bundles/SensioGeneratorBundle/commands/generate_bundle.html) in Symfony Documentation.
 
 #### Note
-> Commands under Symfony version 3 starts with `app/console`. From version 3 of Symfony a commands starts with `bin/console`
+> Commands of Symfony lower than version 3 starts with `app/console`. From version 3 of Symfony commands are starting with `bin/console`
 
 Upon completion of the generator Symfony2 will have constructed the basic bundle layout. A few important changes need to be noted here.
 
