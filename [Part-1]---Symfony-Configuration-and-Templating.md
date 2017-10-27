@@ -122,13 +122,13 @@ You can also set basic project settings in `app/config/parameters.yml` file.
 Now you should be able to see default Symfony welcome screen again.
 
 ## Bundles: Symfony Building Blocks
-Bundles are the basic building block of any Symfony application, in fact the Symfony framework is itself a bundle. Bundles allow us to separate functionality to provide reusable units of code. They encapsulate the entire needs to support the bundles purpose including the controllers, the model, the templates, and the various resources such as images and CSS. We will create a bundle for our website in the namespace Blogger. If you are not familiar with namespaces in PHP you should spend some time reading up on them as they are heavily used in Symfony2, everything is namespaced. See the Symfony2 autoloader for specific details on how Symfony2 achieves autoloading.
+Bundles are the basic building block of any Symfony application, in fact the Symfony framework is itself a bundle. Bundles allow us to separate functionality to provide reusable units of code. They encapsulate the entire needs to support the bundles purpose including the controllers, the model, the templates, and the various resources such as images and CSS. We will create a bundle for our website in the namespace Blogger. If you are not familiar with namespaces in PHP you should spend some time reading up on them as they are heavily used in Symfony, everything is namespaced. See the Symfony autoloader for specific details on how Symfony achieves autoloading.
 
 #### Tip
 > A good understanding of namespaces can help eliminate common problems you may face when folder structures do not correctly map to namespace structures.
 
 ### Creating the bundle
-To encapsulate the functionality for the blog we will create a Blog bundle. This will house all the required files and so could easily be dropped into another Symfony2 application. Symfony2 provides a number of tasks to assist us when performing common operations. One such task is the bundle generator.
+To encapsulate the functionality for the blog we will create a Blog bundle. This will house all the required files and so could easily be dropped into another Symfony application. Symfony provides a number of tasks to assist us when performing common operations. One such task is the bundle generator.
 
 To start the bundle generator run the following command. You will be presented with a number of prompts that allow you to configure the way the bundle is setup. The default for each prompt should be used.
 
@@ -146,7 +146,7 @@ Read more about [bundle generation](https://symfony.com/doc/current/bundles/Sens
 #### Note
 > Commands of Symfony lower than version 3 starts with `app/console`. From version 3 of Symfony commands are starting with `bin/console`
 
-Upon completion of the generator Symfony2 will have constructed the basic bundle layout. A few important changes need to be noted here.
+Upon completion of the generator Symfony will have constructed the basic bundle layout. A few important changes need to be noted here.
 
 #### Tip
 > You don’t have to use the generator tasks that Symfony provides, they are simply there to assist you. You could have manually created the Bundle folder structure and files. While it is not mandatory to use the generators, they do provide some benefits such as they are quick to use and perform all tasks required to get the bundle up and running. One such example is registering the bundle.
@@ -177,7 +177,7 @@ If you want to avoid manipulate for each bundle use this:
 ```
 
 ### Registering the bundle
-Our new bundle BloggerBlogBundle has been registered in the Kernel located at app/AppKernel.php. Symfony2 requires us to register all bundles that the application needs to use. You will also notice that some bundles are only registered when in the dev or test environments. Loading these bundles in the prod (production) environment would introduce additional overhead for functionality that wouldn’t be used. The snippet below shows how the BloggerBlogBundle has been registered.
+Our new bundle BloggerBlogBundle has been registered in the Kernel located at app/AppKernel.php. Symfony requires us to register all bundles that the application needs to use. You will also notice that some bundles are only registered when in the dev or test environments. Loading these bundles in the prod (production) environment would introduce additional overhead for functionality that wouldn’t be used. The snippet below shows how the BloggerBlogBundle has been registered.
 
 ```php
 // app/AppKernel.php
@@ -286,7 +286,7 @@ These are just some of the benefits of Twig. For more reasons why you should use
 As Twig supports template inheritance, we are going to use the [Three level inheritance](https://symfony.com/doc/current/templating/inheritance.html) approach. This approach allows us to modify the view at 3 distinct levels within the application, giving us plenty of room for customisations.
 
 #### Main Template - Level 1
-Lets start by creating our basic block level template for symblog. We need 2 files here, the template and the CSS. As Symfony2 supports [HTML5](http://diveintohtml5.info/) we will also be using it.
+Lets start by creating our basic block level template for symblog. We need 2 files here, the template and the CSS. As Symfony supports [HTML5](http://diveintohtml5.info/) we will also be using it.
 
 ```twig
 <!-- app/Resources/views/base.html.twig -->
@@ -554,7 +554,7 @@ For the view, create a new file located at `src/Blogger/BlogBundle/Resources/vie
 The about page is nothing spectacular. Its only action is to render a template file with some dummy content. It does however bring us on to the next task.
 
 ### Linking the pages
-We now have the about page ready to go. Have a look at `http://symblog.dev/about` or `http://localhost:8000/about` to see this. As it stands there is no way for a user of your blog to view the about page, short of typing in the full URL just like we did. As you’d expect Symfony2 provides both sides to the routing equation. It can match routes as we have seen, and can also generate URLs from these routes. You should always use the routing functions provided by Symfony. Never in your application should you be tempted to put the following.
+We now have the about page ready to go. Have a look at `http://symblog.dev/about` or `http://localhost:8000/about` to see this. As it stands there is no way for a user of your blog to view the about page, short of typing in the full URL just like we did. As you’d expect Symfony provides both sides to the routing equation. It can match routes as we have seen, and can also generate URLs from these routes. You should always use the routing functions provided by Symfony. Never in your application should you be tempted to put the following.
 
 ```php
 <a href="/contact">Contact</a>
