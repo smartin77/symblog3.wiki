@@ -260,3 +260,47 @@ class BlogController extends Controller
     }
 }
 ```
+
+We have created a new Controller for the `Blog` entity and defined the `show` action. As we specified a `id` parameter in the `BloggerBlogBundle_blog_show` routing rule, it will be passed in as an argument to the `showAction` method. If we had specified more parameters in the routing rule, they would also be passed in as separate arguments.
+
+Next we need to retrieve the `Blog` entity from the database. We first use another helper method of the `Symfony\Bundle\FrameworkBundle\Controller\Controller` class to get the Doctrine2 Entity Manager. The job of the [Entity Manager](http://docs.doctrine-project.org/projects/doctrine-orm/en/latest/reference/working-with-objects.html) is to handle the retrieval and persistence of objects to and from the database. We then use the `Manager` object to get the Doctrine2 `Repository` for the `BloggerBlogBundle:Blog` entity. The syntax specified here is simply a short cut that can be used with Doctrine 2 instead of specifying the full entity name, i.e. `Blogger\BlogBundle\Entity\Blog`. With the repository object we call the `find()` method passing in the `$id` argument. This method will retrieve the object by its primary key.
+
+Finally we check that an entity was found, and pass this entity over to the view. If no entity was found a `createNotFoundException` is thrown. This will ultimately generate a `404 Not Found` response.
+
+#### Tip
+> The repository object gives you access to a number of useful helper methods including
+
+```php
+// Return entities where 'author' matches 'dsyph3r'
+$em->getRepository('BloggerBlogBundle:Blog')->findBy(array('author' => 'dsyph3r'));
+
+// Return one entity where 'slug' matches 'symblog-tutorial'
+$em->getRepository('BloggerBlogBundle:Blog')->findOneBySlug('symblog-tutorial');
+```
+
+> We will create our own custom Repository classes in the next chapter when we require more complex queries.
+
+### The View
+Now we have built the `show` action for the `Blog` controller we can focus on displaying the `Blog` entity. As specified in the show action the template `BloggerBlogBundle:Blog:show.html.twig` will be rendered. Let’s create this template located at `src/Blogger/BlogBundle/Resouces/views/Blog/show.html.twig` and paste in the following.
+
+```php
+{# src/Blogger/BlogBundle/Resouces/views/Blog/show.html.twig #}
+{% extends 'BloggerBlogBundle::layout.html.twig' %}
+
+{% block title %}{{ blog.title }}{% endblock %}
+
+{% block body %}
+    <article class="blog">
+        <header>
+            <div class="date"><time datetime="{{ blog.created|date('c') }}">{{ blog.created|date('l, F j, Y') }}</time></div>
+            <h2>{{ blog.title }}</h2>
+        </header>
+        <img src="{{ asset(['images/', blog.image]|join) }}" alt="{{ blog.title }} image not found" class="large" />
+        <div>
+            <p>{{ blog.blog }}</p>
+        </div>
+    </article>
+{% endblock %}
+```
+
+As you’d expect we begin by extending the `BloggerBlogBundle` main layout. Next we override the page title with the title of the blog. This will be useful for SEO as the page title of the blog is more descriptive than the default title that is set. Lastly we override the body block to output the `Blog` entity conent. We use the asset function again here to render the blog image. The blog images should be placed in the `web/images` folder.
