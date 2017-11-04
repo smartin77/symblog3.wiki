@@ -336,3 +336,37 @@ You could simply insert a row into the blog table of your database, but we will 
 
 ## Data Fixtures
 We can use fixtures to populate the database with some sample/test data. To do this we use the Doctrine Fixtures extension and bundle. The Doctrine Fixtures extension and bundle do not come with the Symfony Standard Distribution, we need to manually install them. Fortunately this is an easy task. Open up the `composer.json` file located in the project root and add the Doctrine fixtures extension and bundle to it as follows.
+
+```json
+"require": {
+    // ...
+    "doctrine/doctrine-fixtures-bundle": "dev-master",
+    "doctrine/data-fixtures" : "dev-master"
+}
+```
+
+Next update the vendors to reflect these changes.
+
+```shell
+$ php composer.phar update
+```
+
+This will pull down the latest version of each of the repositories from Github and install them to the required location.
+
+#### Note
+Using `dev-master` is [not good idea](https://getcomposer.org/doc/faqs/why-are-unbound-version-constraints-a-bad-idea.md). Better when you visit [packagist.org](https://packagist.org), search for required package and select version which better suits to your project needs.
+
+Now let’s register the `DoctrineFixturesBundle` in the kernel located at `app/AppKernel.php`
+
+```php
+// app/AppKernel.php
+public function registerBundles()
+{
+    $bundles = array(
+        // ...
+        new Doctrine\Bundle\FixturesBundle\DoctrineFixturesBundle(),
+        // ...
+    );
+    // ...
+}
+```
