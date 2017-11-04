@@ -219,7 +219,7 @@ We begin by creating a route for the blog `show` action. A blog will be identifi
 BloggerBlogBundle_blog_show:
     path:  /{id}
     defaults: { _controller: BloggerBlogBundle:Blog:show }
-    methods: [POST]
+    methods: [GET]
     requirements:
         id: \d+
 ```
@@ -325,3 +325,5 @@ In order to ensure the blog show page looks beautiful, we need to add some styli
 ```shell
 $ php app/console assets:install web
 ```
+
+As we have now built the controller and the view for the `show` actions lets have a look at the show page. Point your browser to `http://symblog.dev/app_dev.php/1` or `http://localhost:8000/1`. Not the page you were expecting?
