@@ -304,3 +304,24 @@ Now we have built the `show` action for the `Blog` controller we can focus on di
 ```
 
 As you’d expect we begin by extending the `BloggerBlogBundle` main layout. Next we override the page title with the title of the blog. This will be useful for SEO as the page title of the blog is more descriptive than the default title that is set. Lastly we override the body block to output the `Blog` entity conent. We use the asset function again here to render the blog image. The blog images should be placed in the `web/images` folder.
+
+### CSS
+In order to ensure the blog show page looks beautiful, we need to add some styling. Update the stylesheet located at `src/Blogger/BlogBundle/Resouces/public/css/blog.css` with the following.
+
+```css
+.date { margin-bottom: 20px; border-bottom: 1px solid #CCC; font-size: 24px; color: #666; line-height: 30px }
+.blog { margin-bottom: 20px; }
+.blog img { width: 190px; float: left; padding: 5px; border: 1px solid #CCC; margin: 0 10px 10px 0; }
+.blog .meta { clear: left; margin-bottom: 20px; }
+.blog .snippet p.continue { margin-bottom: 0; text-align: right; }
+.blog .meta { font-style: italic; font-size: 12px; color: #666; }
+.blog .meta p { margin-bottom: 5px; line-height: 1.2em; }
+.blog img.large { width: 300px; min-height: 165px; }
+```
+
+#### Note
+> If you are not using the symlink method for referencing bundle assets into the web folder you must re-run the assets install task now to copy over the changes to your CSS.
+
+```shell
+$ php app/console assets:install web
+```
