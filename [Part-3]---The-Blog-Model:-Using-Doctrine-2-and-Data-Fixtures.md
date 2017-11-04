@@ -539,3 +539,13 @@ class Blog
 ```
 
 We register the `Blog` entity to be notified on the `preUpdate` event to set the `updated` member value. Now when you re-run the load fixtures task you will notice the `created` and `updated` members are set automatically.
+
+#### Tip
+> As timestampable members are such a common requirement for entities, there is a bundle available that supports them. The [StofDoctrineExtensionsBundle](https://github.com/stof/StofDoctrineExtensionsBundle) provides a number of useful Doctrine 2 extensions including Timestampable, Sluggable, and Sortable.
+
+> We will look at integrating this bundle later in the tutorial. The eager ones among you can check the [cookbook](http://symfony.com/doc/current/doctrine/common_extensions.html) for a chapter on this topic.
+
+## Conclusion
+We have covered a number of concepts for dealing with models in Doctrine 2. We also looked at defining Data fixtures to provide us will an easy way to get suitable test data into our application duration development and testing.
+
+Next we will look at extending the model further by adding the comment entity. We will start to construct the homepage and create a custom Repository to do this. We will also introduce the concept of Doctrine Migrations and how forms interact with Doctrine 2 to allow comments to be posted for a blog.
