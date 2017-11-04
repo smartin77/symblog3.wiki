@@ -327,3 +327,5 @@ $ php app/console assets:install web
 ```
 
 As we have now built the controller and the view for the `show` actions lets have a look at the show page. Point your browser to `http://symblog.dev/app_dev.php/1` or `http://localhost:8000/1`. Not the page you were expecting?
+
+![Blog Not Found](https://i.imgur.com/8AqaUer.jpg)
