@@ -210,3 +210,16 @@ $ php bin/console doctrine:schema:create --help
 
 ## Integrating the Model with the View. Showing a blog entry
 Now we have the `Blog` entity created, and the database updated to reflect this, we can start integrating the model into the view. We will start by building the show page of our blog.
+
+### The Show Blog Route
+We begin by creating a route for the blog `show` action. A blog will be identified by its unique ID, so this ID will need to be present in the URL. Update the `BloggerBlogBundle` routing located at `src/Blogger/BlogBundle/Resources/config/routing.yml` with the following
+
+```yml
+# src/Blogger/BlogBundle/Resources/config/routing.yml
+BloggerBlogBundle_blog_show:
+    path:  /{id}
+    defaults: { _controller: BloggerBlogBundle:Blog:show }
+    methods: [POST]
+    requirements:
+        id: \d+
+```
