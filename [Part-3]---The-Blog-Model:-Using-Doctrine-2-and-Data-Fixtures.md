@@ -326,6 +326,8 @@ In order to ensure the blog show page looks beautiful, we need to add some styli
 $ php bin/console assets:install web
 ```
 
+> Sometime when you have updated your assets, especially CSS and JavaScript, the browser can cache previous version of such asset. In this case you can look inside source code of page (CTRL+U), search link for required asset (in our case `/bundles/bloggerblog/css/blog.css`), open it in new browser window and then refresh page (F5).
+
 As we have now built the controller and the view for the `show` actions lets have a look at the show page. Point your browser to `http://symblog.dev/app_dev.php/1` or `http://localhost:8000/1`. Not the page you were expecting?
 
 ![Blog Not Found](https://i.imgur.com/8AqaUer.jpg)
