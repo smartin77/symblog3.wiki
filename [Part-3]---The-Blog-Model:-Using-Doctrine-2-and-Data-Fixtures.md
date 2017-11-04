@@ -223,3 +223,40 @@ BloggerBlogBundle_blog_show:
     requirements:
         id: \d+
 ```
+
+As the blog ID must be present in the URL, we have specified an `id` placeholder. This means URLs like `http://symblog.co.uk/1` and `http://symblog.co.uk/my-blog` will match this route. However, we know the blog ID must be a integer (it’s defined this way in the entity mappings) so we can add a constraint that specifies this route only matches when the `id` parameter contains an integer. This is achieved with the id: `\d+` route requirement. Now only the first URL example of the previous would match, `http://symblog.co.uk/my-blog` would no longer match this route. You can also see a matching route will execute the `show` action of the `BloggerBlogBundle` `Blog` controller. This controller is yet to be created.
+
+Create a new file located at `src/Blogger/BlogBundle/Controller/BlogController.php` and paste in the following.
+
+```php
+<?php
+// src/Blogger/BlogBundle/Controller/BlogController.php
+
+namespace Blogger\BlogBundle\Controller;
+
+use Symfony\Bundle\FrameworkBundle\Controller\Controller;
+
+/**
+ * Blog controller.
+ */
+class BlogController extends Controller
+{
+    /**
+     * Show a blog entry
+     */
+    public function showAction($id)
+    {
+        $em = $this->getDoctrine()->getManager();
+
+        $blog = $em->getRepository('BloggerBlogBundle:Blog')->find($id);
+
+        if (!$blog) {
+            throw $this->createNotFoundException('Unable to find Blog post.');
+        }
+
+        return $this->render('BloggerBlogBundle:Blog:show.html.twig', array(
+            'blog'      => $blog,
+        ));
+    }
+}
+```
