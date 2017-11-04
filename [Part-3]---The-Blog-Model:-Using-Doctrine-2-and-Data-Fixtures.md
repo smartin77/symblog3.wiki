@@ -329,3 +329,10 @@ $ php app/console assets:install web
 As we have now built the controller and the view for the `show` actions lets have a look at the show page. Point your browser to `http://symblog.dev/app_dev.php/1` or `http://localhost:8000/1`. Not the page you were expecting?
 
 ![Blog Not Found](https://i.imgur.com/8AqaUer.jpg)
+
+Symfony has generated a 404 Not Found response. This is because we have no data in our database, so no entity with `id` equal to 1 could be found.
+
+You could simply insert a row into the blog table of your database, but we will use a much better method; Data Fixtures.
+
+## Data Fixtures
+We can use fixtures to populate the database with some sample/test data. To do this we use the Doctrine Fixtures extension and bundle. The Doctrine Fixtures extension and bundle do not come with the Symfony Standard Distribution, we need to manually install them. Fortunately this is an easy task. Open up the `composer.json` file located in the project root and add the Doctrine fixtures extension and bundle to it as follows.
