@@ -474,3 +474,5 @@ $ php bin/console doctrine:fixtures:load
 ```
 
 If we have a look at the show page at `http://symblog.dev/app_dev.php/1` (or `http://localhost:8000/1`) you should see a blog the blog entry.
+
+![Blog Entry](https://i.imgur.com/cqm5ett.jpg)
