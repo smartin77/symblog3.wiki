@@ -475,4 +475,67 @@ $ php bin/console doctrine:fixtures:load
 
 If we have a look at the show page at `http://symblog.dev/app_dev.php/1` (or `http://localhost:8000/1`) you should see a blog the blog entry.
 
-![Blog Entry](https://i.imgur.com/cqm5ett.jpg)
+![Blog Entry](https://i.imgur.com/mRE1Hwg.jpg)
+
+Try changing the `id` parameter in the URL to 2. You should see the next blog entry being shown.
+
+If you use `id` parameter 100 you should see a `404 Not Found` exception being thrown. You’d expect this as there is no Blog entity with an ID of `100`. Now try the URL `http://symblog.dev/app_dev.php/symfony2-blog` (or http://localhost:8000/symfony2-blog). Why don’t we get a 404 Not Found exception? This is because the show action is never executed. The URL fails to match any route in the application because of the `\d+` requirement we set on the `BloggerBlogBundle_blog_show` route. This is why you see a `No route found for "GET /symfony2-blog" exception`.
+
+## Timestamps
+Finally in this chapter we will look at the 2 timestamp members on the `Blog` entity; `created` and `updated`. The functionality for these 2 members is commonly referred to as the `Timestampable` behavior. These members hold the time the blog was created and the time the blog was last updated. As we don’t want to have to manually set these fields each time we create or update a blog, we can use Doctrine 2 to help us.
+
+Doctrine 2 comes with an [Event System](http://docs.doctrine-project.org/projects/doctrine-orm/en/latest/reference/events.html) that provides [Lifecycle Callbacks](http://docs.doctrine-project.org/projects/doctrine-orm/en/latest/reference/events.html#lifecycle-callbacks). We can use these callback events to register our entities to be notified of events during the entity lifetime. Some example of events we can be notified about include before an update happens, after a persist happens and after a remove happens. In order to use Lifecycle Callbacks on our entity we need to register the entity for them. This is done using metadata on the entity. Update the `Blog` entity located at `src/Blogger/BlogBundle/Entity/Blog.php` with the following.
+
+```php
+<?php
+// src/Blogger/BlogBundle/Entity/Blog.php
+
+// ..
+
+/**
+ * @ORM\Entity
+ * @ORM\Table(name="blog")
+ * @ORM\HasLifecycleCallbacks
+ */
+class Blog
+{
+    // ..
+}
+```
+
+Now let’s add a method in the `Blog` entity that registers for the `PreUpdate` event. We also add a constructor to set default values for the `created` and `updated` members.
+
+```php
+<?php
+// src/Blogger/BlogBundle/Entity/Blog.php
+
+// ..
+
+/**
+ * @ORM\Entity
+ * @ORM\Table(name="blog")
+ * @ORM\HasLifecycleCallbacks
+ */
+class Blog
+{
+    // ..
+
+    public function __construct()
+    {
+        $this->setCreated(new \DateTime());
+        $this->setUpdated(new \DateTime());
+    }
+
+    /**
+     * @ORM\PreUpdate
+     */
+    public function setUpdatedValue()
+    {
+       $this->setUpdated(new \DateTime());
+    }
+
+    // ..
+}
+```
+
+We register the `Blog` entity to be notified on the `preUpdate` event to set the `updated` member value. Now when you re-run the load fixtures task you will notice the `created` and `updated` members are set automatically.
