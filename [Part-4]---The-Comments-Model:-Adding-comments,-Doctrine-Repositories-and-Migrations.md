@@ -66,3 +66,39 @@ Now we have a collection of `Blog` entities we need to display them. Replace the
     {% endfor %}
 {% endblock %}
 ```
+
+We introduce one of the Twig control structures here, the `for..else..endfor` structure. If you have not used a templating engine before you are probably familiar with the following PHP snippet.
+
+```php
+<?php if (count($blogs)): ?>
+    <?php foreach ($blogs as $blog): ?>
+        <h1><?php echo $blog->getTitle() ?><?h1>
+        <!-- rest of content -->
+    <?php endforeach ?>
+<?php else: ?>
+    <p>There are no blog entries</p>
+<?php endif ?>
+```
+
+The Twig `for..else..endfor` control structure is a much cleaner way of achieving this task. Most of the code within the homepage template is concerned with outputting the blog information in HTML. However, there are a few things we need to note. Firstly, we make use of the Twig `path` function to generate the routes for the blog show page. As the blog show page requires a blog `ID` to be present in the URL, we need to pass this as an argument into the `path` function. This can be seen with the following.
+
+```twig
+<h2><a href="{{ path('BloggerBlogBundle_blog_show', { 'id': blog.id }) }}">{{ blog.title }}</a></h2>
+```
+
+Secondly we output the blog content using `<p>{{ blog.blog(500) }}</p>`. The `500` argument we pass in, is the max length of the blog post we want to receive back from the function. For this to work we need to update the `getBlog` method that Doctrine 2 generated for us previously. Update the `getBlog` method in the `Blog` entity located at `src/Blogger/BlogBundle/Entity/Blog.php`.
+
+```php
+// src/Blogger/BlogBundle/Entity/Blog.php
+public function getBlog($length = null)
+{
+    if (false === is_null($length) && $length > 0)
+        return substr($this->blog, 0, $length);
+    else
+        return $this->blog;
+}
+```
+
+As the usual behavior of the `getBlog` method should be to return the entire blog post, we set the `$length` parameter to have a default of `null`. If `null` is passed in, the entire blog post is returned.
+
+Now if you point your browser to http://symblog.dev/app_dev.php/ you should see the homepage displaying the latest blog post entries. You should also be able to navigate to the full blog post for each entry by clicking the blog title or the ‘continue reading...’ link.
