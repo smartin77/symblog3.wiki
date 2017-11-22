@@ -101,4 +101,4 @@ public function getBlog($length = null)
 
 As the usual behavior of the `getBlog` method should be to return the entire blog post, we set the `$length` parameter to have a default of `null`. If `null` is passed in, the entire blog post is returned.
 
-Now if you point your browser to http://symblog.dev/app_dev.php/ you should see the homepage displaying the latest blog post entries. You should also be able to navigate to the full blog post for each entry by clicking the blog title or the ‘continue reading...’ link.
+Now if you point your browser to `http://symblog.dev/app_dev.php` or `http://localhost:8000` you should see the homepage displaying the latest blog post entries. You should also be able to navigate to the full blog post for each entry by clicking the blog title or the ‘continue reading...’ link.
