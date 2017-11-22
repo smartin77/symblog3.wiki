@@ -31,3 +31,38 @@ class PageController extends Controller
     // ..
 }
 ```
+
+We begin by getting an instance of the `QueryBuilder` from the `EntityManager`. This allows us to start constructing the query using the many methods the `QueryBuilder` provides. The full list of available methods is available via the `QueryBuilder` documentation. A good place to start is with the [helper methods](http://docs.doctrine-project.org/projects/doctrine-orm/en/latest/reference/query-builder.html#high-level-api-methods). These are the methods we use, such as `select()`, `from()` and `addOrderBy()`. As with previous interactions with Doctrine 2, we can use the short hand notation to reference the `Blog` entity via `BloggerBlogBundle:Blog` (remember this is the same as doing `Blogger\BlogBundle\Entity\Blog`). When we have finished specifying the criteria for the query, we call the `getQuery()` method which returns a `DQL` instance. We are not able to get results from the `QueryBuilder` object, we must always convert this to a `DQL` instance first. The `DQL` instance provides the `getResult()` method that returns a collection of `Blog` entities. We will see later that the `DQL` instance has a number of methods for returning results including `getSingleResult()` and `getArrayResult()`.
+
+### The View
+Now we have a collection of `Blog` entities we need to display them. Replace the content of the homepage template located at `src/Blogger/BlogBundle/Resources/views/Page/index.html.twig` with the following.
+
+```twig
+{# src/Blogger/BlogBundle/Resources/views/Page/index.html.twig #}
+{% extends 'BloggerBlogBundle::layout.html.twig' %}
+
+{% block body %}
+    {% for blog in blogs %}
+        <article class="blog">
+            <div class="date"><time datetime="{{ blog.created|date('c') }}">{{ blog.created|date('l, F j, Y') }}</time></div>
+            <header>
+                <h2><a href="{{ path('BloggerBlogBundle_blog_show', { 'id': blog.id }) }}">{{ blog.title }}</a></h2>
+            </header>
+
+            <img src="{{ asset(['images/', blog.image]|join) }}" />
+            <div class="snippet">
+                <p>{{ blog.blog(500) }}</p>
+                <p class="continue"><a href="{{ path('BloggerBlogBundle_blog_show', { 'id': blog.id }) }}">Continue reading...</a></p>
+            </div>
+
+            <footer class="meta">
+                <p>Comments: -</p>
+                <p>Posted by <span class="highlight">{{blog.author}}</span> at {{ blog.created|date('h:iA') }}</p>
+                <p>Tags: <span class="highlight">{{ blog.tags }}</span></p>
+            </footer>
+        </article>
+    {% else %}
+        <p>There are no blog entries for symblog</p>
+    {% endfor %}
+{% endblock %}
+```
