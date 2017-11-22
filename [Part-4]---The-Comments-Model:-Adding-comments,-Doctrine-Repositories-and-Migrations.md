@@ -102,3 +102,15 @@ public function getBlog($length = null)
 As the usual behavior of the `getBlog` method should be to return the entire blog post, we set the `$length` parameter to have a default of `null`. If `null` is passed in, the entire blog post is returned.
 
 Now if you point your browser to `http://symblog.dev/app_dev.php` or `http://localhost:8000` you should see the homepage displaying the latest blog post entries. You should also be able to navigate to the full blog post for each entry by clicking the blog title or the ‘continue reading...’ link.
+
+![Symblog3 homepage - posts](https://i.imgur.com/wKiGbBK.jpg)
+
+While we can query for entities in the controller, it is not the best place to. The querying would be better placed outside of the controller for a number of reasons:
+
+1. We would be unable to reuse the query elsewhere in the application, without duplicating the `QueryBuilder` code.
+2. If we did duplicate the `QueryBuilder` code, we would have to make multiple modifications in the future if the query needed changing.
+3. Separating the query and the controller would allow us to test the query independently of the controller.
+
+Doctrine 2 provides the Repository classes to facilitate this.
+
+## Doctrine 2 Repositories
