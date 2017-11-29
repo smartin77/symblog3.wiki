@@ -344,3 +344,13 @@ As we have now created the `Comment` entity, and updated the `Blog` entity, letâ
 ```shell
 $ php bin/console doctrine:generate:entities Blogger\BlogBundle
 ```
+
+Both entities should now be up-to-date with the correct accessor methods. You will also notice the `CommentRepository` class has been created at `src/Blogger/BlogBundle/Entity/Repository/CommentRepository.php` as we specified this in the metadata.
+
+Finally we need to update the database to reflect the changes to our entities. We could use the `doctrine:schema:update` task as follows to do this, but instead we will introduce Doctrine 2 Migrations.
+
+```shell
+$ php bin/console doctrine:schema:update --force
+```
+
+## Doctrine 2 Migrations
