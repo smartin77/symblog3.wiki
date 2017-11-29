@@ -354,3 +354,22 @@ $ php bin/console doctrine:schema:update --force
 ```
 
 ## Doctrine 2 Migrations
+The Doctrine 2 Migrations extension and bundle do not come with the Symfony Standard Distribution, we need to manually install them as we did with the Data Fixtures extension and bundle. Open up the `composer.json` file located in the project root and add the Doctrine 2 Migrations extension and bundle to it as follows.
+
+```php
+"require": {
+    // ...
+    "doctrine/doctrine-migrations-bundle": "~1.3",
+    "doctrine/migrations": "~1.6"
+}
+```
+
+Next update the vendors to reflect these changes.
+
+```shell
+$ php composer.phar update
+```
+
+This will pull down the latest version of each of the repositories from GitHub and install them to the required locations.
+
+Now let’s register the bundle in the kernel located at `app/AppKernel.php`.
