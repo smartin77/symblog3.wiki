@@ -223,3 +223,124 @@ class PageController extends Controller
 Now when you refresh the homepage it should display exactly the same as before. All we have done is refactored our code so the correct classes are performing the correct tasks.
 
 ### More on the Model: Creating the Comment Entity
+Blogs are only half the story when it comes to blogging. We also need to allow readers the ability to comment on blog posts. These comments also need to be persisted, and linked to the `Blog` entity as a blog can contain many comments.
+
+We will start by defining the basics of the `Comment` Entity class. Create a new file located at `src/Blogger/BlogBundle/Entity/Comment.php` and paste in the following.
+
+```php
+<?php
+// src/Blogger/BlogBundle/Entity/Comment.php
+
+namespace Blogger\BlogBundle\Entity;
+
+use Doctrine\ORM\Mapping as ORM;
+
+/**
+ * @ORM\Entity(repositoryClass="Blogger\BlogBundle\Entity\Repository\CommentRepository")
+ * @ORM\Table(name="comment")
+ * @ORM\HasLifecycleCallbacks
+ */
+class Comment
+{
+    /**
+     * @ORM\Id
+     * @ORM\Column(type="integer")
+     * @ORM\GeneratedValue(strategy="AUTO")
+     */
+    protected $id;
+
+    /**
+     * @ORM\Column(type="string")
+     */
+    protected $user;
+
+    /**
+     * @ORM\Column(type="text")
+     */
+    protected $comment;
+
+    /**
+     * @ORM\Column(type="boolean")
+     */
+    protected $approved;
+
+    /**
+     * @ORM\ManyToOne(targetEntity="Blog", inversedBy="comments")
+     * @ORM\JoinColumn(name="blog_id", referencedColumnName="id")
+     */
+    protected $blog;
+
+    /**
+     * @ORM\Column(type="datetime")
+     */
+    protected $created;
+
+    /**
+     * @ORM\Column(type="datetime")
+     */
+    protected $updated;
+
+    public function __construct()
+    {
+        $this->setCreated(new \DateTime());
+        $this->setUpdated(new \DateTime());
+
+        $this->setApproved(true);
+    }
+
+    /**
+     * @ORM\preUpdate
+     */
+    public function setUpdatedValue()
+    {
+       $this->setUpdated(new \DateTime());
+    }
+}
+```
+
+Most of what you see here, we have already covered in the previous chapter, however we have used metadata to set up a link to the `Blog` entity. As a comment is for a blog, we have setup a link in the `Comment` entity to the `Blog` entity it belongs to. We do this by specify a `ManyToOne` link targeting the `Blog` entity. We also specify that the inverse of this link will be available via `comments`. To create this inverse, we need to update the `Blog` entity so Doctrine 2 knows that a blog can contain many comments. Update the `Blog` entity located at `src/Blogger/BlogBundle/Entity/Blog.php` to add this mapping.
+
+```php
+<?php
+// src/Blogger/BlogBundle/Entity/Blog.php
+
+namespace Blogger\BlogBundle\Entity;
+
+use Doctrine\ORM\Mapping as ORM;
+use Doctrine\Common\Collections\ArrayCollection;
+
+/**
+ * @ORM\Entity(repositoryClass="Blogger\BlogBundle\Entity\Repository\BlogRepository")
+ * @ORM\Table(name="blog")
+ * @ORM\HasLifecycleCallbacks
+ */
+class Blog
+{
+    // ..
+
+    /**
+     * @ORM\OneToMany(targetEntity="Comment", mappedBy="blog")
+     */
+    protected $comments;
+
+    // ..
+
+    public function __construct()
+    {
+        $this->comments = new ArrayCollection();
+
+        $this->setCreated(new \DateTime());
+        $this->setUpdated(new \DateTime());
+    }
+
+    // ..
+}
+```
+
+There are a few changes to point out here. First we add metadata to the `$comments` member. Remember in the previous chapter we didn’t add any metadata for this member because we didn’t want Doctrine 2 to persist it. This is still true, however, we do want Doctrine 2 to be able to populate this member with the relevant `Comment` entities. That is what the metadata achieves. Secondly, Doctrine 2 requires that we default the `$comments` member to an `ArrayCollection` object. We do this in the `constructor`. Also, note the `use` statement to import the `ArrayCollection` class.
+
+As we have now created the `Comment` entity, and updated the `Blog` entity, let’s get Doctrine 2 to generate the accessors. Run the following Doctrine 2 task as before to achieve this.
+
+```shell
+$ php bin/console doctrine:generate:entities Blogger\BlogBundle
+```
