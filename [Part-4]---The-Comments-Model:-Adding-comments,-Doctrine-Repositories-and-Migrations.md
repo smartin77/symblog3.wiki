@@ -360,7 +360,7 @@ The Doctrine 2 Migrations extension and bundle do not come with the Symfony Stan
 "require": {
     // ...
     "doctrine/doctrine-migrations-bundle": "~1.3",
-    "doctrine/migrations": "~1.6"
+    "doctrine/migrations": "~1.5"
 }
 ```
 
