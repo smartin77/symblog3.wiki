@@ -373,3 +373,73 @@ $ php composer.phar update
 This will pull down the latest version of each of the repositories from GitHub and install them to the required locations.
 
 Now let’s register the bundle in the kernel located at `app/AppKernel.php`.
+
+```php
+// app/AppKernel.php
+public function registerBundles()
+{
+    $bundles = array(
+        // ...
+        new Doctrine\Bundle\MigrationsBundle\DoctrineMigrationsBundle(),
+        // ...
+    );
+    // ...
+}
+```
+
+We are now ready to update the database to reflect the entity changes. This is a 2 step process. First we need to get Doctrine 2 Migrations to work out the differences between the entities and the current database schema. This is done with the `doctrine:migrations:diff` task. Secondly we need to actually perform the migration based on the previously created diff. This is done with the `doctrine:migrations:migrate` task.
+
+Run the following 2 commands to update the database schema.
+
+```php
+$ php bin/console doctrine:migrations:diff
+$ php bin/console doctrine:migrations:migrate
+```
+
+#### Note
+> You will also notice a new table in the database called `migration_versions`. This stores the migration version numbers so the migration task is able to see what the current version of the database is.
+
+#### Tip
+> Doctrine 2 Migrations are a great way to update the production database as the changes can be done programatically. This means we can integrate this task into a deployment script so the database is updated automatically when we deploy a new release of the application. Doctrine 2 Migrations also allow us to roll back the changes as every created Migration has a `up` and `down` method. To roll back to a previous version you need to specify the version number you would like to roll back to using the following task.
+
+```shell
+$ php bin/console doctrine:migrations:migrate 20110806183439
+```
+
+## Data Fixtures: Revisited
+Now we have the `Comment` entity created, let’s add some fixtures for it. It is always a good idea to add some fixtures each time you create an entity. We know that a comment must have a related `Blog` entity set as it is setup this way in the metadata, therefore when creating fixtures for `Comment` entities we will need to specify the `Blog` entity. We have already created the fixtures for the `Blog` entity so we could simply update this file to add the `Comment` entities. This may be manageable for now, but what happens when we later add users, blog categories, and a whole load of other entities to our bundle? A better way would be to create a new file for the `Comment` entity fixtures. The problem with this approach is how do we access the `Blog` entities from the blog fixtures.
+
+Fortunately this can be achieved easily by setting references to objects in one fixture file that other fixtures can access. Update the `Blog` entity DataFixtures located at `src/Blogger/BlogBundle/DataFixtures/ORM/BlogFixtures.php` with the following. The changes to note here are the extension of the `AbstractFixture` class and the implementation of the `OrderedFixtureInterface`. Also note the 2 new use statements to import these classes.
+
+```php
+<?php
+// src/Blogger/BlogBundle/DataFixtures/ORM/BlogFixtures.php
+
+namespace Blogger\BlogBundle\DataFixtures\ORM;
+
+use Doctrine\Common\DataFixtures\AbstractFixture;
+use Doctrine\Common\DataFixtures\OrderedFixtureInterface;
+use Doctrine\Common\Persistence\ObjectManager;
+use Blogger\BlogBundle\Entity\Blog;
+
+class BlogFixtures extends AbstractFixture implements OrderedFixtureInterface
+{
+    public function load(ObjectManager $manager)
+    {
+        // ..
+
+        $manager->flush();
+
+        $this->addReference('blog-1', $blog1);
+        $this->addReference('blog-2', $blog2);
+        $this->addReference('blog-3', $blog3);
+        $this->addReference('blog-4', $blog4);
+        $this->addReference('blog-5', $blog5);
+    }
+
+    public function getOrder()
+    {
+        return 1;
+    }
+}
+```
