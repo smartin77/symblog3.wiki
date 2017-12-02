@@ -887,3 +887,92 @@ class CommentController extends Controller
 We create 2 actions in the `Comment` controller, one for `new` and one for `create`. The `new` action is concerned with displaying the comment form, the `create` action is concerned with processing the submission of the comment form. While this may seem like a big chuck of code, there is nothing new here, everything was covered in chapter 2 when we created the contact form. However, before moving on make sure you fully understand what is happening in the `Comment` controller.
 
 ### Form Validation
+We don’t want users to be able to submit blog comments with blank `user` or `comment` values. To achieve this we look back to the validators we were introduced to in part 2 when creating the enquiry form. Update the `Comment` entity located at `src/Blogger/BlogBundle/Entity/Comment.php` with the following.
+
+```php
+<?php
+// src/Blogger/BlogBundle/Entity/Comment.php
+
+// ..
+
+use Symfony\Component\Validator\Mapping\ClassMetadata;
+use Symfony\Component\Validator\Constraints\NotBlank;
+
+// ..
+class Comment
+{
+    // ..
+
+    /**
+     * loadValidatorMetadata
+     * 
+     * @param ClassMetadata $metadata
+     */
+    public static function loadValidatorMetadata(ClassMetadata $metadata)
+    {
+        $metadata->addPropertyConstraint('user', new NotBlank(array(
+            'message' => 'You must enter your name'
+        )));
+        $metadata->addPropertyConstraint('comment', new NotBlank(array(
+            'message' => 'You must enter a comment'
+        )));
+    }
+
+    // ..
+}
+```
+
+The constraints ensure that both the user and comment members must not be blank. We have also set the `message` option for both constraints to override the default ones. Remember to add the namespace for `ClassMetadata` and `NotBlank` as shown above.
+
+### The view
+Next we need to create the 2 templates for the `new` and `create` controller actions. First create a new file located at `src/Blogger/BlogBundle/Resources/views/Comment/form.html.twig` and paste in the following.
+
+```twig
+{# src/Blogger/BlogBundle/Resources/views/Comment/form.html.twig #}
+
+<form action="{{ path('BloggerBlogBundle_comment_create', { 'blog_id' : comment.blog.id } ) }}" method="post" {{ form_enctype(form) }} class="blogger">
+    {{ form_widget(form) }}
+    <p>
+        <input type="submit" value="Submit">
+    </p>
+</form>
+```
+
+The purpose of this template is simple, it just renders the comment form. You’ll also notice the `action` of the form is to `POST` to the new route we created `BloggerBlogBundle_comment_create`.
+
+Next let’s add the template for the `create` view. Create a new file located at `src/Blogger/BlogBundle/Resources/views/Comment/create.html.twig` and paste in the following.
+
+```twig
+{% extends 'BloggerBlogBundle::layout.html.twig' %}
+
+{% block title %}Add Comment{% endblock%}
+
+{% block body %}
+    <h1>Add comment for blog post "{{ comment.blog.title }}"</h1>
+    {% include 'BloggerBlogBundle:Comment:form.html.twig' with { 'form': form } %}
+{% endblock %}
+```
+
+As the `create` action of the `Comment` controller deals with processing the form, it also needs to be able to display it, as there could be errors in the form. We reuse the `BloggerBlogBundle:Comment:form.html.twig` to render the actual form to prevent code duplication.
+
+Now let’s update the blog show template to render the add blog form. Update the template located at src/Blogger/BlogBundle/Resources/views/Blog/show.html.twig with the following.
+
+```twig
+{# src/Blogger/BlogBundle/Resources/views/Blog/show.html.twig #}
+
+{# .. #}
+
+{% block body %}
+
+    {# .. #}
+
+    <section class="comments" id="comments">
+        {# .. #}
+
+        <h3>Add Comment</h3>
+        {% render 'BloggerBlogBundle:Comment:new' with { 'blog_id': blog.id } %}
+    </section>
+{% endblock %}
+```
+
+We use another new Twig tag here, the `render` tag. This tag will render the contents of a controller into the template. In our case we render the contents of the `BloggerBlogBundle:Comment:new` controller action.
