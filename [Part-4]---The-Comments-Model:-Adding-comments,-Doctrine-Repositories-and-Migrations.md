@@ -640,3 +640,51 @@ The method we have created will retrieve comments for a blog post. To do this we
 ```
 
 In this example the value of `$blogId` will not be sanitized and could leave the query open to an [SQL injection](https://en.wikipedia.org/wiki/SQL_injection) attack.
+
+## Blog Controller
+Next we need to update the `show` action of the `Blog` controller to retrieve the comments for the blog. Update the `Blog` controller located at `src/Blogger/BlogBundle/Controller/BlogController.php` with the following.
+
+```php
+// src/Blogger/BlogBundle/Controller/BlogController.php
+
+public function showAction($id)
+{
+    // ..
+
+    if (!$blog) {
+        throw $this->createNotFoundException('Unable to find Blog post.');
+    }
+
+    $comments = $em->getRepository('BloggerBlogBundle:Comment')
+                   ->getCommentsForBlog($blog->getId());
+
+    return $this->render('BloggerBlogBundle:Blog:show.html.twig', array(
+        'blog'      => $blog,
+        'comments'  => $comments
+    ));
+}
+```
+
+We use the new method on the `CommentRepository` to retrieve the approved comments for the blog. The `$comments` collection is also passed into the template.
+
+### Blog show template
+Now we have a list of comments for the blog we can update the blog show template to display the comments. We could simply place the rendering of the comments directly in the blog show template, but as comments are their own entity, it would be better to separate the rendering into another template, and include that template. This would allow us to reuse the comment rendering template elsewhere in the application. Update the blog show template located at `src/Blogger/BlogBundle/Resources/views/Blog/show.html.twig` with the following.
+
+```twig
+{# src/Blogger/BlogBundle/Resources/views/Blog/show.html.twig #}
+
+{# .. #}
+
+{% block body %}
+    {# .. #}
+
+    <section class="comments" id="comments">
+        <section class="previous-comments">
+            <h3>Comments</h3>
+            {% include 'BloggerBlogBundle:Comment:index.html.twig' with { 'comments': comments } %}
+        </section>
+    </section>
+{% endblock %}
+```
+
+You can see the use of a new Twig tag, the `include` tag. This will include the content of the template specified by `BloggerBlogBundle:Comment:index.html.twig`. We can also pass over any number of arguments to the template. In this case, we need to pass over a collection of `Comment` entities to render.
