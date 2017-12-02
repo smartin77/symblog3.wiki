@@ -732,3 +732,80 @@ php bin/console assets:install web
 If you now have a look at one of the blog show pages, e.g. `http://symblog.dev/app_dev.php/2` or `http://localhost:8000/2` you should see the blog comments output.
 
 ![Symblog3 comments](https://i.imgur.com/Zx2REQz.jpg)
+
+## Adding Comments
+The last part of this chapter will add the functionality for users to add comments to a blog post. This will be possible via a form on the blog show page. We have already been introduced to creating forms in Symfony2 when we created the contact form. Rather than creating the comment form manually, we can use Symfony2 to do this for us. Run the following task to generate the `CommentType` class for the `Comment` entity.
+
+```shell
+$ php bin/console generate:doctrine:form BloggerBlogBundle:Comment
+```
+
+You’ll notice again here, the use of the short hand version to specify the `Comment` entity.
+
+#### Tip
+> You may have noticed the task `doctrine:generate:form` is also available. This is the same task just namespaced differently.
+
+The generate form task has created the `CommentType` class located at `src/Blogger/BlogBundle/Form/CommentType.php`.
+
+```php
+<?php
+
+namespace Blogger\BlogBundle\Form;
+
+use Symfony\Component\Form\AbstractType;
+use Symfony\Component\Form\FormBuilderInterface;
+use Symfony\Component\OptionsResolver\OptionsResolver;
+
+class CommentType extends AbstractType
+{
+    /**
+     * {@inheritdoc}
+     */
+    public function buildForm(FormBuilderInterface $builder, array $options)
+    {
+        $builder
+            ->add('user')
+            ->add('comment')
+            ->add('approved')
+            ->add('created')
+            ->add('updated')
+            ->add('blog');
+    }
+    
+    /**
+     * {@inheritdoc}
+     */
+    public function configureOptions(OptionsResolver $resolver)
+    {
+        $resolver->setDefaults(array(
+            'data_class' => 'Blogger\BlogBundle\Entity\Comment'
+        ));
+    }
+
+    /**
+     * {@inheritdoc}
+     */
+    public function getBlockPrefix()
+    {
+        return 'blogger_blogbundle_comment';
+    }
+
+}
+```
+
+We have already explored what is happening here in the previous `EnquiryType` class. We could begin by customising this class now, but let’s move onto displaying the form first.
+
+### Displaying the Comment Form
+As we want the user to add comments from the show blog page, we could create the form in the `show` action of the `Blog` controller and render the form directly in the `show` template. However, it would be better to separate this code as we did with displaying the comments. The difference between showing the comments and displaying the comment form is the comment form needs processing, so this time a controller is required. This introduces a method slightly different to the above where we just included a template.
+
+### Routing
+We need to create a new route to handle the processing of submitted forms. Add a new route to the routing file located at `src/Blogger/BlogBundle/Resources/config/routing.yml`.
+
+```yml
+BloggerBlogBundle_comment_create:
+    path:  /comment/{blog_id}
+    defaults: { _controller: BloggerBlogBundle:Comment:create }
+    methods: [POST]
+    requirements:
+        blog_id: \d+
+```
