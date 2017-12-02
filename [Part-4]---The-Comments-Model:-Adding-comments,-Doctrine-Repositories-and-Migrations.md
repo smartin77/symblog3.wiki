@@ -976,3 +976,6 @@ Now let’s update the blog show template to render the add blog form. Update th
 ```
 
 We use another new Twig tag here, the `render` tag. This tag will render the contents of a controller into the template. In our case we render the contents of the `BloggerBlogBundle:Comment:new` controller action.
+
+If you now have a look at one of the blog show pages, such as `http://symblog.dev/app_dev.php/2` or `http://localhost:8000/2` you’ll notice a Symfony2 exception is thrown.
+
