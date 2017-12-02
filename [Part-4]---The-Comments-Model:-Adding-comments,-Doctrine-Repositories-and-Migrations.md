@@ -729,4 +729,6 @@ Finally let’s add some CSS to keep the comments looking stylish. Update the st
 php bin/console assets:install web
 ```
 
-If you now have a look at one of the blog show pages, e.g. `http://symblog.dev/app_dev.php/2` you should see the blog comments output.
+If you now have a look at one of the blog show pages, e.g. `http://symblog.dev/app_dev.php/2` or `http://localhost:8000/2` you should see the blog comments output.
+
+![Symblog3 comments](https://i.imgur.com/Zx2REQz.jpg)
