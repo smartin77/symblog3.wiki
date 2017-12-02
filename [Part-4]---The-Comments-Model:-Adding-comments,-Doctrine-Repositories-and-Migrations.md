@@ -688,3 +688,45 @@ Now we have a list of comments for the blog we can update the blog show template
 ```
 
 You can see the use of a new Twig tag, the `include` tag. This will include the content of the template specified by `BloggerBlogBundle:Comment:index.html.twig`. We can also pass over any number of arguments to the template. In this case, we need to pass over a collection of `Comment` entities to render.
+
+### Comment show template
+The `BloggerBlogBundle:Comment:index.html.twig` we are including above does not exist yet so we need to create it. As this is just a template, we don’t need to create a route or a controller for this, we only need the template file. Create a new file located at `src/Blogger/BlogBundle/Resources/views/Comment/index.html.twig` and paste in the following.
+
+```twig
+{# src/Blogger/BlogBundle/Resources/views/Comment/index.html.twig #}
+
+{% for comment in comments %}
+    <article class="comment {{ cycle(['odd', 'even'], loop.index0) }}" id="comment-{{ comment.id }}">
+        <header>
+            <p><span class="highlight">{{ comment.user }}</span> commented <time datetime="{{ comment.created|date('c') }}">{{ comment.created|date('l, F j, Y') }}</time></p>
+        </header>
+        <p>{{ comment.comment }}</p>
+    </article>
+{% else %}
+    <p>There are no comments for this post. Be the first to comment...</p>
+{% endfor %}
+```
+
+As you can see we iterate over a collection of `Comment` entities and display the comments. We also introduce one of the other nice Twig functions, the `cycle` function. This function will cycle through the values in the array you pass it as each iteration of the loop progresses. The current loop iteration value is obtained via the special `loop.index0` variable. This keeps a count of the loop iterations, starting at 0. There are a number of other [special variables](https://twig.symfony.com/doc/2.x/tags/for.html) available when we are within a loop code block. You may also notice the setting of an HTML ID to the `article` element. This will allow us to later create permalinks to created comments.
+
+### Comment show CSS
+Finally let’s add some CSS to keep the comments looking stylish. Update the stylesheet located at `src/Blogger/BlogBundle/Resorces/public/css/blog.css` with the following.
+
+```css
+/** src/Blogger/BlogBundle/Resorces/public/css/blog.css **/
+.comments { clear: both; }
+.comments .odd { background: #EEE; }
+.comments .comment { padding: 20px; }
+.comments .comment p { margin-bottom: 0; }
+.comments h3 { padding: 10px; font-size: 20px; margin-bottom: 20px; clear: both; border-bottom: 1px solid #EEE; }
+.comments .previous-comments { margin-bottom: 20px; }
+```
+
+#### Note
+> If you are not using the symlink method for referencing bundle assets into the `web` folder you must re-run the assets install task now to copy over the changes to your CSS.
+
+```shell
+php bin/console assets:install web
+```
+
+If you now have a look at one of the blog show pages, e.g. `http://symblog.dev/app_dev.php/2` you should see the blog comments output.
