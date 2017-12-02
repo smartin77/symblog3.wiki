@@ -447,7 +447,7 @@ class BlogFixtures extends AbstractFixture implements OrderedFixtureInterface
 We add references to the blog entities using the `addReference()` method. This first parameter is a reference identifier we can use the retrieve the object later. Finally we must implement the `getOrder()` method to specify the loading order of the fixtures. Blogs must be loaded before comments so we return 1.
 
 ### Comment Fixtures
-We are now ready to define some fixtures for our Comment entity. Create a fixtures file at `src/Blogger/BlogBundle/DataFixtures/ORM/CommentFixtures.php` and add the following content:
+We are now ready to define some fixtures for our `Comment` entity. Create a fixtures file at `src/Blogger/BlogBundle/DataFixtures/ORM/CommentFixtures.php` and add the following content:
 
 ```php
 <?php
@@ -578,4 +578,18 @@ class CommentFixtures extends AbstractFixture implements OrderedFixtureInterface
         return 2;
     }
 }
+```
+
+As with the modifications we made the `BlogFixtures` class, the `CommentFixtures` class also extends the `AbstractFixture` class and implements the `OrderedFixtureInterface`. This means we must also implement the `getOrder()` method. This time we set the return value to 2, ensuring these fixtures will be loaded after the blog fixtures.
+
+We can also see how the references to the `Blog` entities we created earlier are being used.
+
+```php
+$comment->setBlog($manager->merge($this->getReference('blog-2')));
+```
+
+We are now ready to load the fixtures into the database.
+
+```shell
+$ php bin/console doctrine:fixtures:load
 ```
