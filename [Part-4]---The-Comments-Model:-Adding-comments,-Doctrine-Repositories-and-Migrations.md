@@ -753,6 +753,7 @@ namespace Blogger\BlogBundle\Form;
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
+use Blogger\BlogBundle\Entity\Comment;
 
 class CommentType extends AbstractType
 {
@@ -776,7 +777,7 @@ class CommentType extends AbstractType
     public function configureOptions(OptionsResolver $resolver)
     {
         $resolver->setDefaults(array(
-            'data_class' => 'Blogger\BlogBundle\Entity\Comment'
+            'data_class' => Comment::class
         ));
     }
 
@@ -930,10 +931,24 @@ Next we need to create the 2 templates for the `new` and `create` controller act
 
 <form action="{{ path('BloggerBlogBundle_comment_create', { 'blog_id' : comment.blog.id } ) }}" method="post" {{ form_enctype(form) }} class="blogger">
     {{ form_widget(form) }}
-    <p>
+    <div>
         <input type="submit" value="Submit">
-    </p>
+    </div>
 </form>
+```
+
+#### Tip
+> Is is better when you get use to use Symfonys form mechanism and its form widget. And now we can simly use:
+
+```twig
+{# src/Blogger/BlogBundle/Resources/views/Comment/form.html.twig #}
+
+{{ form_start(form, {'action' : path('BloggerBlogBundle_comment_create', {'blog_id' : comment.blog.id}), 'attr' : {'class' : 'blogger'}, 'method' : 'POST' }) }}
+{{ form_widget(form) }}
+<div>
+    <input type="submit" value="Submit">
+</div>
+{{ form_end(form) }}
 ```
 
 The purpose of this template is simple, it just renders the comment form. You’ll also notice the `action` of the form is to `POST` to the new route we created `BloggerBlogBundle_comment_create`.
