@@ -679,10 +679,8 @@ Now we have a list of comments for the blog we can update the blog show template
     {# .. #}
 
     <section class="comments" id="comments">
-        <section class="previous-comments">
-            <h3>Comments</h3>
-            {% include 'BloggerBlogBundle:Comment:index.html.twig' with { 'comments': comments } %}
-        </section>
+        <h3>Comments</h3>
+        {% include 'BloggerBlogBundle:Comment:index.html.twig' with { 'comments': comments } %}
     </section>
 {% endblock %}
 ```
@@ -970,7 +968,7 @@ Now let’s update the blog show template to render the add blog form. Update th
         {# .. #}
 
         <h3>Add Comment</h3>
-        {% render 'BloggerBlogBundle:Comment:new' with { 'blog_id': blog.id } %}
+        {{ render(controller('BloggerBlogBundle:Comment:new', { 'blog_id': blog.id })) }}
     </section>
 {% endblock %}
 ```
