@@ -732,7 +732,7 @@ If you now have a look at one of the blog show pages, e.g. `http://symblog.dev/a
 ![Symblog3 comments](https://i.imgur.com/Zx2REQz.jpg)
 
 ## Adding Comments
-The last part of this chapter will add the functionality for users to add comments to a blog post. This will be possible via a form on the blog show page. We have already been introduced to creating forms in Symfony2 when we created the contact form. Rather than creating the comment form manually, we can use Symfony2 to do this for us. Run the following task to generate the `CommentType` class for the `Comment` entity.
+The last part of this chapter will add the functionality for users to add comments to a blog post. This will be possible via a form on the blog show page. We have already been introduced to creating forms in Symfony when we created the contact form. Rather than creating the comment form manually, we can use Symfony to do this for us. Run the following task to generate the `CommentType` class for the `Comment` entity.
 
 ```shell
 $ php bin/console generate:doctrine:form BloggerBlogBundle:Comment
@@ -990,5 +990,5 @@ Now let’s update the blog show template to render the add blog form. Update th
 
 We use here the `render` function. This function will render the contents of a controller into the template. In our case we render the contents of the `BloggerBlogBundle:Comment:new` controller action.
 
-If you now have a look at one of the blog show pages, such as `http://symblog.dev/app_dev.php/2` or `http://localhost:8000/2` you’ll notice a Symfony2 exception is thrown.
+If you now have a look at one of the blog show pages, such as `http://symblog.dev/app_dev.php/2` or `http://localhost:8000/2` you’ll notice a Symfony exception is thrown.
 
