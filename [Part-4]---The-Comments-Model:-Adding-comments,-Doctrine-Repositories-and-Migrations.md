@@ -1071,5 +1071,37 @@ class CommentType extends AbstractType
 }
 ```
 
-If you were to submit the form now, the comment would not actually be saved to the database. That’s because the form controller does nothing with the Comment entity if the form passes validation. So how do we persist the Comment entity to the database? You have already seen how to do this when creating DataFixtures. Update the create action of the Comment controller to persist the Comment entity to the database.
+If you were to submit the form now, the comment would not actually be saved to the database. That’s because the form controller does nothing with the `Comment` entity if the form passes validation. So how do we persist the `Comment` entity to the database? You have already seen how to do this when creating `DataFixtures`. Update the `create` action of the `Comment` controller to persist the `Comment` entity to the database.
 
+```php
+<?php
+// src/Blogger/BlogBundle/Controller/CommentController.php
+
+// ..
+class CommentController extends Controller
+{
+    public function createAction($blog_id)
+    {
+        // ..
+
+        if ($form->isValid()) {
+            $em = $this->getDoctrine()
+                       ->getManager();
+            $em->persist($comment);
+            $em->flush();
+
+            return $this->redirect($this->generateUrl('BloggerBlogBundle_blog_show', array(
+                'id' => $comment->getBlog()->getId())) . '#comment-' . $comment->getId()
+            );
+        }
+
+        // ..
+    }
+}
+```
+
+Persisting the `Comment` entity is as simple as a call to `persist()` and `flush()`. Remember, the form just deals with PHP objects, and Doctrine 2 manages and persists these objects. There is no direct connection between submitting a form, and the submitted data being persisted to the database.
+
+You should now be able to add comments to the blog posts.
+
+![Final comment form](https://i.imgur.com/q6Zb8gp.jpg)
