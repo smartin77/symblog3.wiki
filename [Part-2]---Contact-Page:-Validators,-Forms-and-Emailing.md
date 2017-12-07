@@ -337,7 +337,7 @@ form.blogger input[type="text"],
 form.blogger input[type="email"]
 { width: 500px; line-height: 26px; font-size: 20px; min-height: 26px; }
 form.blogger textarea { width: 500px; height: 150px; line-height: 26px; font-size: 20px; }
-form.blogger button[type="submit"] { margin-left: 110px; width: 508px; line-height: 26px; font-size: 20px; min-height: 26px; }
+form.blogger input[type="submit"] { margin-left: 110px; width: 508px; line-height: 26px; font-size: 20px; min-height: 26px; }
 form.blogger ul li { color: #ff0000; margin-bottom: 5px; }
 ```
 
