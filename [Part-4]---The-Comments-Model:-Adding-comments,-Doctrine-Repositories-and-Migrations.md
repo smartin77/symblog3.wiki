@@ -1105,3 +1105,8 @@ Persisting the `Comment` entity is as simple as a call to `persist()` and `flush
 You should now be able to add comments to the blog posts.
 
 ![Final comment form](https://i.imgur.com/q6Zb8gp.jpg)
+
+## Conclusion
+We have made good progress in this chapter. Our blogging website is starting to function more like you’d expect. We now have the basics of the homepage created and the comment entity. Users can now post comments on blogs and read comments left by other user. We saw how to create fixtures that could be referenced across multiple fixture files and used Doctrine 2 Migrations to keep the database schema inline with the entity changes.
+
+Next we will look at building the sidebar to include The Tag Cloud and Recent Comments. We will also extend Twig by creating our own custom filters. Finally we will look at using the Assetic asset library to assist us in managing our assets.
