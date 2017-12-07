@@ -992,3 +992,84 @@ We use here the `render` function. This function will render the contents of a c
 
 If you now have a look at one of the blog show pages, such as `http://symblog.dev/app_dev.php/2` or `http://localhost:8000/2` you’ll notice a Symfony exception is thrown.
 
+![Symfony3 string exception](https://i.imgur.com/BNSHUqt.jpg)
+
+This exception is being thrown by the BloggerBlogBundle:Blog:show.html.twig template. If we look at line 23 of the BloggerBlogBundle:Blog:show.html.twig template we can see it’s the following line showing that the problem actually exists in the process of embedding the BloggerBlogBundle:Comment:new controller.
+
+```twig
+{{ render(controller('BloggerBlogBundle:Comment:new', { 'blog_id': blog.id })) }}
+```
+
+Older versions of Symfony used to give us some more information about the nature of why the exception was caused.
+> Entities passed to the choice field must have a “__toString()” method defined
+
+It used to tell us that a choice field that we are trying to render doesn’t have a `__toString()` method set for the entity the choice field is associated with. A choice field is a form element that gives the user a number of choices, such as a `select` (drop down) element. You may be wondering where are we rendering a choice field in the comment form? If you look at the comment form template again you will notice we render the form using the `{{ form_widget(form) }}` Twig function. This function outputs the entire form in its basic form. So let’s go back to the class the form is created from, the `CommentType` class. We can see that a number of fields are being added to the form via the `FormBuilder` object. In particular we are adding a `blog` field.
+
+If you remember from [chapter 2](https://github.com/smartin77/symblog3/wiki/%5BPart-2%5D---Contact-Page:-Validators,-Forms-and-Emailing), we spoke about how the `FormBuilder` will try to guess the field type to output based on metadata related to the field. As we setup a relationship between `Comment` and `Blog` entities, the `FormBuilder` has guessed the comment should be a `choice` field, which would allow the user to specify the blog post to attach the comment to. That is why we have a `choice` field in the form, and why the Symfony exception is being thrown. We can fix this problem by implementing the `__toString()` method in the `Blog` entity.
+
+```php
+// src/Blogger/BlogBundle/Entity/Blog.php
+public function __toString()
+{
+    return $this->getTitle();
+}
+```
+
+Now when you refresh the page you should see the comment form output. You will also notice that some undesirable fields have been output such as `approved`, `created`, `updated` and `blog`. This is because we did not customise the generated `CommentType` class earlier.
+
+#### Tip
+> The fields being rendered all seem to be output as the correct type of fields. The `user` fields is an `text` field, the `comment` field is a `textarea`, the 2 `DateTime` fields are a number of select fields allowing us to specify the time, etc.
+> This is because of the ability of `FormBuilder` to guess the type of field the member it is rendering requires. It is able to do this based on the metadata you provide. As we have specified quite specific metadata for the `Comment` entity, the `FormBuilder` is able to make accurate guesses of the field types.
+
+Let’s now update this class located at `src/Blogger/BlogBundle/Form/CommentType.php` to output only the fields we need.
+
+```php
+<?php
+// src/Blogger/BlogBundle/Form/CommentType.php
+
+// ..
+class CommentType extends AbstractType
+{
+    public function buildForm(FormBuilder $builder, array $options)
+    {
+        $builder
+            ->add('user')
+            ->add('comment')
+        ;
+    }
+
+    // ..
+}
+```
+
+Now when you refresh the page only the `user` and `comment` fields are output.
+
+#### Note
+> From version 2.8: To denote the form type, you have to use the fully qualified class name - like TextType::class in PHP 5.5+ or Symfony\Component\Form\Extension\Core\Type\TextType. Before Symfony 2.8, you could use an alias for each type like text or date. The old alias syntax used to work until Symfony 3.0.
+
+So let's update class located at `src/Blogger/BlogBundle/Form/CommentType.php` again.
+
+```php
+<?php
+// src/Blogger/BlogBundle/Form/CommentType.php
+
+// ..
+use Symfony\Component\Form\Extension\Core\Type\TextType;
+use Symfony\Component\Form\Extension\Core\Type\TextareaType;
+
+class CommentType extends AbstractType
+{
+    public function buildForm(FormBuilder $builder, array $options)
+    {
+        $builder
+            ->add('user',TextType::class)
+            ->add('comment',TextareaType::class)
+        ;
+    }
+
+    // ..
+}
+```
+
+If you were to submit the form now, the comment would not actually be saved to the database. That’s because the form controller does nothing with the Comment entity if the form passes validation. So how do we persist the Comment entity to the database? You have already seen how to do this when creating DataFixtures. Update the create action of the Comment controller to persist the Comment entity to the database.
+
