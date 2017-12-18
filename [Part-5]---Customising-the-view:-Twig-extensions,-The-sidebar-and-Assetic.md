@@ -30,3 +30,5 @@ As explained above, we already informed Doctrine 2 that the `$comments` member o
  */
 protected $comments;
 ```
+
+So we know Doctrine 2 is aware of the relationship between blogs and comments, but how did it populate the `$comments` member with the related Comment entities? If you remember back to the `BlogRepository` method we created (shown below) to get the homepage blogs we made no selection to retrieve the related `Comment` entities.
