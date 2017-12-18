@@ -78,3 +78,23 @@ public function getLatestBlogs($limit = null)
               ->getResult();
 }
 ```
+
+If you now refresh the homepage and examine the Doctrine 2 output in the developer toolbar you will notice the number of queries has dropped. You can also see the comment table has been joined to the blog table.
+
+Lazy loading and joining related entities are both very powerful concepts but they need to be used correctly. The correct balance between the 2 needs to be found to ensure your application is running as efficiently as possible. At first it might seem great to join on every related entity so you never need to lazy load and your database query count will always remain low. However, it’s important to remember that the more information you retrieve from the database, the more processing needs to be done by Doctrine 2 to hydrate this into the entity objects. More data also means more memory is used by the server to store the entity objects.
+
+Before moving on let’s make one minor addition to the homepage template for the number of comments we have just added. Update the homepage template located at `src/Blogger/BlogBundle/Resources/views/Page/index.html.twig` to add a link to show the blog comments.
+
+```twig
+{# src/Blogger/BlogBundle/Resources/views/Page/index.html.twig #}
+
+{# .. #}
+
+<footer class="meta">
+    <p>Comments: <a href="{{ path('BloggerBlogBundle_blog_show', { 'id': blog.id }) }}#comments">{{ blog.comments|length }}</a></p>
+    <p>Posted by <span class="highlight">{{ blog.author }}</span> at {{ blog.created|date('h:iA') }}</p>
+    <p>Tags: <span class="highlight">{{ blog.tags }}</span></p>
+</footer>
+
+{# .. #}
+```
