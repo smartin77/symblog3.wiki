@@ -17,3 +17,16 @@ So far the homepage lists the latest blog entries but it doesn’t give any info
 
 {# .. #}
 ```
+
+We have used the `comments` getter to retrieve the blog comments and then passed the collection through the Twig length filter. If you have a look at the homepage now via `http://symblog.dev/app_dev.php/` or `http://localhost:8000` you will see the number of comments for each blog being displayed.
+
+As explained above, we already informed Doctrine 2 that the `$comments` member of the `Blog` entity is mapped to the `Comment` entity. We achieved this in the previous chapter with the following metadata in the `Blog` entity located at `src/Blogger/BlogBundle/Entity/Blog.php`.
+
+```php
+// src/Blogger/BlogBundle/Entity/Blog.php
+
+/**
+ * @ORM\OneToMany(targetEntity="Comment", mappedBy="blog")
+ */
+protected $comments;
+```
