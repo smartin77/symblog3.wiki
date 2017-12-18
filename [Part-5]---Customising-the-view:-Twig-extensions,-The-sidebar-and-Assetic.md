@@ -51,3 +51,30 @@ public function getLatestBlogs($limit = null)
 ```
 
 However, Doctrine 2 uses a process called lazy loading where the `Comment` entities are retrieved from the database as and when required, in our case when the call to `{{ blog.comments|length }}` is made. We can demonstrate this process using the developer toolbar. We have already started to explore the basics of the developer toolbar and it’s now time to introduce one of its most useful features, the Doctrine 2 profiler. The Doctrine 2 profiler can be accessed by clicking the last icon in the developer toolbar. The number next to this icon shows the number of queries executed on the database for the current HTTP request.
+
+![Symfony3 developer toolbar](https://i.imgur.com/1jPSHX9.jpg)
+
+If you click the Doctrine 2 icon you will be presented with information regarding the queries that were executed by Doctrine 2 on the database for the current HTTP request.
+
+![Symfony3 profiller](https://i.imgur.com/fIOtQ1w.jpg)
+As you can see in the above screen shot, there are a number of queries executed for a request to the homepage. The second query executed retrieves the blog entities from the database and is executed as a result of the `getLatestBlogs()` method on the `BlogRepository` class. Following this query you will notice a number of queries that pull comments from the database, one blog at a time. We can see this because of the `WHERE t0.blog_id = ?` in each of the queries, where the `?` is replaced by the Parameter value (the blog Id) on the following line. Each of these queries are as a result of the calls to `{{ blog.comments }}` in the homepage template. Each time this function is executed, Doctrine 2 has to lazily load the `Comment` entities that relate to the `Blog` entity.
+
+While lazy loading is very effective at retrieving related entities from the database, it’s not always the most efficient way to perform this task. Doctrine 2 provides the ability to `join` related entities together when querying the database. This way we can pull the `Blog` and related `Comment` entities out from the database in one query. Update the `QueryBuilder` code in the `BlogRepository` located at `src/Blogger/BlogBundle/Repository/BlogRepository.php` to join on the comments.
+
+```php
+// src/Blogger/BlogBundle/Repository/BlogRepository.php
+
+public function getLatestBlogs($limit = null)
+{
+    $qb = $this->createQueryBuilder('b')
+               ->select('b, c')
+               ->leftJoin('b.comments', 'c')
+               ->addOrderBy('b.created', 'DESC');
+
+    if (false === is_null($limit))
+        $qb->setMaxResults($limit);
+
+    return $qb->getQuery()
+              ->getResult();
+}
+```
