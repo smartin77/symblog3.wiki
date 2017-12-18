@@ -32,3 +32,22 @@ protected $comments;
 ```
 
 So we know Doctrine 2 is aware of the relationship between blogs and comments, but how did it populate the `$comments` member with the related Comment entities? If you remember back to the `BlogRepository` method we created (shown below) to get the homepage blogs we made no selection to retrieve the related `Comment` entities.
+
+```php
+// src/Blogger/BlogBundle/Repository/BlogRepository.php
+
+public function getLatestBlogs($limit = null)
+{
+    $qb = $this->createQueryBuilder('b')
+               ->select('b')
+               ->addOrderBy('b.created', 'DESC');
+
+    if (false === is_null($limit))
+        $qb->setMaxResults($limit);
+
+    return $qb->getQuery()
+              ->getResult();
+}
+```
+
+However, Doctrine 2 uses a process called lazy loading where the `Comment` entities are retrieved from the database as and when required, in our case when the call to `{{ blog.comments|length }}` is made. We can demonstrate this process using the developer toolbar. We have already started to explore the basics of the developer toolbar and it’s now time to introduce one of its most useful features, the Doctrine 2 profiler. The Doctrine 2 profiler can be accessed by clicking the last icon in the developer toolbar. The number next to this icon shows the number of queries executed on the database for the current HTTP request.
