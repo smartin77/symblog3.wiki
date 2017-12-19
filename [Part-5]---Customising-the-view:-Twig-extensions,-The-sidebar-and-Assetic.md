@@ -364,3 +364,62 @@ This would return the comment created date in a format such as _posted 2 days ag
 
 ### The Extension
 Create a file for the Twig extension located at `src/Blogger/BlogBundle/Twig/Extensions/BloggerBlogExtension.php` and updated with the following content.
+
+```php
+<?php
+// src/Blogger/BlogBundle/Twig/Extensions/BloggerBlogExtension.php
+
+namespace Blogger\BlogBundle\Twig\Extensions;
+
+class BloggerBlogExtension extends \Twig_Extension
+{
+    public function getFilters()
+    {
+        return array(
+            'created_ago' => new \Twig_Filter_Method($this, 'createdAgo'),
+        );
+    }
+
+    public function createdAgo(\DateTime $dateTime)
+    {
+        $delta = time() - $dateTime->getTimestamp();
+        if ($delta < 0)
+            throw new \InvalidArgumentException("createdAgo is unable to handle dates in the future");
+
+        $duration = "";
+        if ($delta < 60)
+        {
+            // Seconds
+            $time = $delta;
+            $duration = $time . " second" . (($time > 1) ? "s" : "") . " ago";
+        }
+        else if ($delta <= 3600)
+        {
+            // Mins
+            $time = floor($delta / 60);
+            $duration = $time . " minute" . (($time > 1) ? "s" : "") . " ago";
+        }
+        else if ($delta <= 86400)
+        {
+            // Hours
+            $time = floor($delta / 3600);
+            $duration = $time . " hour" . (($time > 1) ? "s" : "") . " ago";
+        }
+        else
+        {
+            // Days
+            $time = floor($delta / 86400);
+            $duration = $time . " day" . (($time > 1) ? "s" : "") . " ago";
+        }
+
+        return $duration;
+    }
+
+    public function getName()
+    {
+        return 'blogger_blog_extension';
+    }
+}
+```
+
+Creating the extension is quite simple. We override the `getFilters()` method to return any number of filters we want to be available. In this case we are creating the `created_ago` filter. This filter is then registered to use the `createdAgo method`, which simply transforms a `DateTime` object into a string representing the duration passed since the value stored in the `DateTime` object.
