@@ -350,3 +350,17 @@ If you now refresh the symblog website you will see the Latest Comments being di
 ![Symblog3 sidebar](https://i.imgur.com/2ZQrfCA.jpg)
 
 ## Twig Extensions
+So far we have been displaying the posted at dates for blog comments in a standard date format such as 2011-04-21. A much nicer approach would be to display comment dates in terms of how long ago the comment was posted, such as posted 3 hours ago. We could add a method to the `Comment` entity to achieve this and change the templates to use this method instead of `{{ comment.created|date('Y-m-d h:iA') }}`.
+
+As we may want to use this functionality elsewhere it would make more sense to move it out of the `Comment` entity. As transforming the date is specifically a view layer task, we should implement this using the Twig templating engine. Twig give us this ability by providing an Extension interface.
+
+We can use the extension interface in Twig to extend the default functionality it provides. We are going to create a new Twig [filter extension](https://twig.symfony.com/doc/2.x/advanced.html) that can be used as follows.
+
+```twig
+{{ comment.created|created_ago }}
+```
+
+This would return the comment created date in a format such as _posted 2 days ago_.
+
+### The Extension
+Create a file for the Twig extension located at `src/Blogger/BlogBundle/Twig/Extensions/BloggerBlogExtension.php` and updated with the following content.
