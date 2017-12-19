@@ -157,3 +157,49 @@ public function getTagWeights($tags)
 }
 ```
 
+As the tags are stored in the database as comma separated values (CSV) we need a way to split them and return them as an array. This is achieved by the `getTags()` method. The `getTagWeights()` method is then able to use an array of tags to calculate the weight of each tag based on its popularity within the array. The tags are also shuffled to randomise their display on the page.
+
+Now we are able to generate the Tag Cloud, we need to display it. Create a new action in the `PageController` located at `src/Blogger/BlogBundle/Controller/PageController.php` to handle the sidebar.
+
+```php
+// src/Blogger/BlogBundle/Controller/PageController.php
+
+public function sidebarAction()
+{
+    $em = $this->getDoctrine()
+               ->getManager();
+
+    $tags = $em->getRepository('BloggerBlogBundle:Blog')
+               ->getTags();
+
+    $tagWeights = $em->getRepository('BloggerBlogBundle:Blog')
+                     ->getTagWeights($tags);
+
+    return $this->render('BloggerBlogBundle:Page:sidebar.html.twig', array(
+        'tags' => $tagWeights
+    ));
+}
+```
+
+The action is very simple, it uses the 2 new `BlogRepository` methods to generate the Tag Cloud, and passes this over to the view. Now let’s create this view located at `src/Blogger/BlogBundle/Resources/views/Page/sidebar.html.twig`.
+
+```twig
+{# src/Blogger/BlogBundle/Resources/views/Page/sidebar.html.twig #}
+
+<section class="section">
+    <header>
+        <h3>Tag Cloud</h3>
+    </header>
+    <p class="tags">
+        {% for tag, weight in tags %}
+            <span class="weight-{{ weight }}">{{ tag }}</span>
+        {% else %}
+            <p>There are no tags</p>
+        {% endfor %}
+    </p>
+</section>
+```
+
+The template is also very simple. It just iterates over the various tags setting a class to the weight of the tag. The `for` loop introduces how to access the `key` and `value` pairs of the array, with `tag` being the key and `weight` being the value. There are a number of variations of how to use the `for` loop provided in the [Twig documentation](https://twig.symfony.com/doc/2.x/templates.html#for).
+
+If you look back at the BloggerBlogBundle main layout template located at src/Blogger/BlogBundle/Resources/views/layout.html.twig you will notice we put a placeholder in for the sidebar block. Let’s replace this now by rendering the new sidebar action. Remember from the previous chapter that the Twig render method will render the contents from a controller action, in this case the sidebar action of the Page controller.
