@@ -98,3 +98,62 @@ Before moving on let’s make one minor addition to the homepage template for th
 
 {# .. #}
 ```
+
+## The Sidebar
+Currently the sidebar of symblog is looking a bit empty. We will update this with 2 common blog components, the Tag Cloud and a list of the Latest Comments.
+
+### Tag Cloud
+The Tag Cloud shows tags for each blog emphasized in a way that displays the more common tags bolder. To achieve this we need a way to retrieve all the tags for all the blogs. Let’s create some new methods in the `BlogRepository` class to do this. Update the `BlogRepository` class located at `src/Blogger/BlogBundle/Repository/BlogRepository.php` with the following.
+
+```php
+// src/Blogger/BlogBundle/Repository/BlogRepository.php
+
+public function getTags()
+{
+    $blogTags = $this->createQueryBuilder('b')
+                     ->select('b.tags')
+                     ->getQuery()
+                     ->getResult();
+
+    $tags = array();
+    foreach ($blogTags as $blogTag)
+    {
+        $tags = array_merge(explode(",", $blogTag['tags']), $tags);
+    }
+
+    foreach ($tags as &$tag)
+    {
+        $tag = trim($tag);
+    }
+
+    return $tags;
+}
+
+public function getTagWeights($tags)
+{
+    $tagWeights = array();
+    if (empty($tags))
+        return $tagWeights;
+
+    foreach ($tags as $tag)
+    {
+        $tagWeights[$tag] = (isset($tagWeights[$tag])) ? $tagWeights[$tag] + 1 : 1;
+    }
+    // Shuffle the tags
+    uksort($tagWeights, function() {
+        return rand() > rand();
+    });
+
+    $max = max($tagWeights);
+
+    // Max of 5 weights
+    $multiplier = ($max > 5) ? 5 / $max : 1;
+    foreach ($tagWeights as &$tag)
+    {
+        $tag = ceil($tag * $multiplier);
+    }
+
+    return $tagWeights;
+}
+```
+
