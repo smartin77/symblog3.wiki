@@ -423,3 +423,58 @@ class BloggerBlogExtension extends \Twig_Extension
 ```
 
 Creating the extension is quite simple. We override the `getFilters()` method to return any number of filters we want to be available. In this case we are creating the `created_ago` filter. This filter is then registered to use the `createdAgo method`, which simply transforms a `DateTime` object into a string representing the duration passed since the value stored in the `DateTime` object.
+
+### Registering the Extension
+To make the Twig extension available we need to update the services file located at `src/Blogger/BlogBundle/Resources/config/services.yml` with the following.
+
+```yml
+services:
+    blogger_blog.twig.extension:
+        class: Blogger\BlogBundle\Twig\Extensions\BloggerBlogExtension
+        tags:
+            - { name: twig.extension }
+```
+
+You can see this is registering a new service using the `BloggerBlogExtension` Twig extension class we have just created.
+
+### Updating the view
+The new Twig filter is now ready to be used. Let’s update the sidebar Latest Comments list to use the `created_ago` filter. Update the sidebar template located at `src/Blogger/BlogBundle/Resources/views/Page/sidebar.html.twig` with the following.
+
+```twig
+{# src/Blogger/BlogBundle/Resources/views/Page/sidebar.html.twig #}
+
+{# .. #}
+
+<section class="section">
+    <header>
+        <h3>Latest Comments</h3>
+    </header>
+    {% for comment in latestComments %}
+        {# .. #}
+        <em><time datetime="{{ comment.created|date('c') }}">{{ comment.created|created_ago }}</time></em>
+        {# .. #}
+    {% endfor %}
+</section>
+```
+
+If you now point your browser to `http://symblog.dev/app_dev.php/` or `http://localhost:8000` you will see the latest comment dates are using the Twig filter to render the duration since the comment was posted.
+
+Let’s also update the comments listed on the blog show page to use the new filter. Replace the content in the template located at `src/Blogger/BlogBundle/Resources/views/Comment/index.html.twig` with the following.
+
+```twig
+{# src/Blogger/BlogBundle/Resources/views/Comment/index.html.twig #}
+
+{% for comment in comments %}
+    <article class="comment {{ cycle(['odd', 'even'], loop.index0) }}" id="comment-{{ comment.id }}">
+        <header>
+            <p><span class="highlight">{{ comment.user }}</span> commented <time datetime="{{ comment.created|date('c') }}">{{ comment.created|created_ago }}</time></p>
+        </header>
+        <p>{{ comment.comment }}</p>
+    </article>
+{% else %}
+    <p>There are no comments for this post. Be the first to comment...</p>
+{% endfor %}
+```
+
+#### Tip
+> There are a number of useful Twig extensions available via the Twig-Extensions library on GitHub. If you create a useful extension send over a pull request for this repository and it may get included for other people to use.
