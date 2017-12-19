@@ -258,3 +258,95 @@ $ php bin/console assets:install web
 ```
 
 If you now refresh the symblog website you will see the Tag Cloud rendered in the sidebar. In order to get the tags to render with different weights, you may need to update the blog fixtures so some tags are used more than others.
+
+### Recent Comments
+Now the Tag Cloud is in place, let’s also add the Latest Comments component to the sidebar.
+
+First we need a way to retrieve the latest comments for the blogs. To do this we will add a new method to the `CommentRepository` located at `src/Blogger/BlogBundle/Repository/CommentRepository.php`.
+
+```php
+<?php
+// src/Blogger/BlogBundle/Repository/CommentRepository.php
+
+public function getLatestComments($limit = 10)
+{
+    $qb = $this->createQueryBuilder('c')
+                ->select('c')
+                ->addOrderBy('c.id', 'DESC');
+
+    if (false === is_null($limit))
+        $qb->setMaxResults($limit);
+
+    return $qb->getQuery()
+              ->getResult();
+}
+```
+
+Next update the sidebar action located at `src/Blogger/BlogBundle/Controller/PageController.php` to retrieve the latest comments and pass them over to the view.
+
+```php
+// src/Blogger/BlogBundle/Controller/PageController.php
+
+public function sidebarAction()
+{
+    // ..
+
+    $commentLimit   = $this->container
+                           ->getParameter('blogger_blog.comments.latest_comment_limit');
+    $latestComments = $em->getRepository('BloggerBlogBundle:Comment')
+                         ->getLatestComments($commentLimit);
+
+    return $this->render('BloggerBlogBundle:Page:sidebar.html.twig', array(
+        'latestComments'    => $latestComments,
+        'tags'              => $tagWeights
+    ));
+}
+```
+
+You will notice we have used a new parameter called `blogger_blog.comments.latest_comment_limit` to limit the number of comments retrieved. To create this parameter update the config located at `src/Blogger/BlogBundle/Resources/config/config.yml` with the following.
+
+```yml
+# src/Blogger/BlogBundle/Resources/config/config.yml
+
+parameters:
+    # ..
+
+    # Blogger max latest comments
+    blogger_blog.comments.latest_comment_limit: 10
+```
+
+Finally we need to render the latest comments in the sidebar template. Update the template located at `src/Blogger/BlogBundle/Resources/views/Page/sidebar.html.twig` with the following.
+
+```twig
+{# src/Blogger/BlogBundle/Resources/views/Page/sidebar.html.twig #}
+
+{# .. #}
+
+<section class="section">
+    <header>
+        <h3>Latest Comments</h3>
+    </header>
+    {% for comment in latestComments %}
+        <article class="comment">
+            <header>
+                <p class="small"><span class="highlight">{{ comment.user }}</span> commented on
+                    <a href="{{ path('BloggerBlogBundle_blog_show', { 'id': comment.blog.id }) }}#comment-{{ comment.id }}">
+                        {{ comment.blog.title }}
+                    </a>
+                    [<em><time datetime="{{ comment.created|date('c') }}">{{ comment.created|date('Y-m-d h:iA') }}</time></em>]
+                </p>
+            </header>
+            <p>{{ comment.comment }}</p>
+            </p>
+        </article>
+    {% else %}
+        <p>There are no recent comments</p>
+    {% endfor %}
+</section>
+```
+
+If you now refresh the symblog website you will see the Latest Comments being displayed in the sidebar under the Tag Cloud.
+
+![Symblog3 sidebar](https://i.imgur.com/2ZQrfCA.jpg)
+
+## Twig Extensions
