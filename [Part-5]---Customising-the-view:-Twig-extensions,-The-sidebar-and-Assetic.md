@@ -202,4 +202,59 @@ The action is very simple, it uses the 2 new `BlogRepository` methods to generat
 
 The template is also very simple. It just iterates over the various tags setting a class to the weight of the tag. The `for` loop introduces how to access the `key` and `value` pairs of the array, with `tag` being the key and `weight` being the value. There are a number of variations of how to use the `for` loop provided in the [Twig documentation](https://twig.symfony.com/doc/2.x/templates.html#for).
 
-If you look back at the BloggerBlogBundle main layout template located at src/Blogger/BlogBundle/Resources/views/layout.html.twig you will notice we put a placeholder in for the sidebar block. Let’s replace this now by rendering the new sidebar action. Remember from the previous chapter that the Twig render method will render the contents from a controller action, in this case the sidebar action of the Page controller.
+If you look back at the `BloggerBlogBundle` main layout template located at `src/Blogger/BlogBundle/Resources/views/layout.html.twig` you will notice we put a placeholder in for the sidebar block. Let’s replace this now by rendering the new sidebar action. Remember from the previous chapter that the Twig `render` method will render the contents from a controller action, in this case the `sidebar` action of the `Page` controller.
+
+```twig
+{# src/Blogger/BlogBundle/Resources/views/layout.html.twig #}
+
+{# .. #}
+
+{% block sidebar %}
+    {% render "BloggerBlogBundle:Page:sidebar" %}
+{% endblock %}
+```
+
+Finally let’s add the CSS for the tag cloud. Add a new stylesheet located at `src/Blogger/BlogBundle/Resources/public/css/sidebar.css`.
+
+```css
+.sidebar .section { margin-bottom: 20px; }
+.sidebar h3 { line-height: 1.2em; font-size: 20px; margin-bottom: 10px; font-weight: normal; background: #eee; padding: 5px;  }
+.sidebar p { line-height: 1.5em; margin-bottom: 20px; }
+.sidebar ul { list-style: none }
+.sidebar ul li { line-height: 1.5em }
+.sidebar .small { font-size: 12px; }
+.sidebar .comment p { margin-bottom: 5px; }
+.sidebar .comment { margin-bottom: 10px; padding-bottom: 10px; }
+.sidebar .tags { font-weight: bold; }
+.sidebar .tags span { color: #000; font-size: 12px; }
+.sidebar .tags .weight-1 { font-size: 12px; }
+.sidebar .tags .weight-2 { font-size: 15px; }
+.sidebar .tags .weight-3 { font-size: 18px; }
+.sidebar .tags .weight-4 { font-size: 21px; }
+.sidebar .tags .weight-5 { font-size: 24px; }
+```
+
+As we have added a new stylesheet we need to include it. Update the `BloggerBlogBundle` main layout template located at `src/Blogger/BlogBundle/Resources/views/layout.html.twig` with the following.
+
+```twig
+{# src/Blogger/BlogBundle/Resources/views/layout.html.twig #}
+
+{# .. #}
+
+{% block stylesheets %}
+    {{ parent() }}
+    <link href="{{ asset('bundles/bloggerblog/css/blog.css') }}" type="text/css" rel="stylesheet" />
+    <link href="{{ asset('bundles/bloggerblog/css/sidebar.css') }}" type="text/css" rel="stylesheet" />
+{% endblock %}
+
+{# .. #}
+```
+
+#### Note
+> If you are not using the symlink method for referencing bundle assets into the `web` folder you must re-run the assets install task now to copy over the new CSS file.
+
+```shell
+$ php bin/console assets:install web
+```
+
+If you now refresh the symblog website you will see the Tag Cloud rendered in the sidebar. In order to get the tags to render with different weights, you may need to update the blog fixtures so some tags are used more than others.
