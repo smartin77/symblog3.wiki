@@ -210,7 +210,7 @@ If you look back at the `BloggerBlogBundle` main layout template located at `src
 {# .. #}
 
 {% block sidebar %}
-    {% render "BloggerBlogBundle:Page:sidebar" %}
+    {{ render(controller("BloggerBlogBundle:Page:sidebar")) }}
 {% endblock %}
 ```
 
