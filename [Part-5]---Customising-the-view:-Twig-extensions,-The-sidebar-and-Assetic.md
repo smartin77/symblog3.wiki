@@ -478,3 +478,20 @@ Let’s also update the comments listed on the blog show page to use the new fil
 
 #### Tip
 > There are a number of useful Twig extensions available via the Twig-Extensions library on GitHub. If you create a useful extension send over a pull request for this repository and it may get included for other people to use.
+
+## Slugifying the URL
+Currently the URL for each blog post only shows the blog ID. While this is perfectly acceptable from a functional point of view, it’s not great for SEO. For example, the URL `http://symblog.dev/1` doesn’t give any information away about the content of the blog, something like `http://symblog.dev/1/a-day-with-symfony2` would be much better. To achieve this we will slugify the blog title and use it as part of this URL. Slugifying the title will remove all non ASCII characters and replace them with a `-`.
+
+### Update the routing
+To begin let’s modify the routing rule for the blog show page to add the slug component. Update the routing rule located at `src/Blogger/BlogBundle/Resources/config/routing.yml`
+
+```yml
+# src/Blogger/BlogBundle/Resources/config/routing.yml
+
+BloggerBlogBundle_blog_show:
+    pattern:  /{id}/{slug}
+    defaults: { _controller: BloggerBlogBundle:Blog:show }
+    requirements:
+        _method:  GET
+        id: \d+
+```
