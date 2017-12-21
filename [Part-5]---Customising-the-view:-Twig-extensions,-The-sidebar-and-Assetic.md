@@ -629,7 +629,7 @@ $ php bin/console doctrine:fixtures:load
 ```
 
 #### Note
-> If you perfom `doctrine:fixtures:load` more times, then ID of entries may change.
+> If you perfom `doctrine:fixtures:load` more times, ID of entries may change then.
 
 ### Updating the generated routes
 Finally we need to update the existing calls for generating routes to the blog show page. There are a number of locations where this needs to be updated.
