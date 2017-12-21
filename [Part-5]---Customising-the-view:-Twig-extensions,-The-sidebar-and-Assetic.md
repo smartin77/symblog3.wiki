@@ -707,3 +707,40 @@ public function createAction($blog_id)
 Now if you navigate to the symblog homepage at `http://symblog.dev/app_dev.php` or `http://localhost:8000` and click one of the blog titles you will see the blog slug has been appended to the end of the URL.
 
 ## Environments
+Environments are a very powerful, yet simple feature provided by Symfony. You may not be aware, but you have been using environments from part 1 of this tutorial. With environments we can configure various aspects of Symfony and the application to run differently depending on the specific needs during the applications life cycle. By default Symfony comes configured with 3 environments:
+
+1. `dev` - Development
+2. `test` - Test
+3. `prod` - Production
+
+The purpose of these environments is self explanatory, but what about these environments would be configured differently for their individual needs. When developing the application it’s useful to have the developer toolbar on screen with descriptive exceptions and errors being displayed, while in production you don’t want any of this. In fact, having this information displayed would be a security risk as a lot of details regarding the internals of the application and the server would be exposed. In production it would be better to display customised error pages with simplified messages, while quietly logging this information to text files. It would also be useful to have the caching layer enabled to ensure the application is running at its best. Having the caching layer enabled in the `development` environment would be a pain as you would need to empty the cache each time you made changes to config files, etc.
+
+The other environment is the `test` environment. This is used when running tests on the application such as unit or 
+functional test. We haven’t covered testing yet, but rest assured it will be covered in depth in the coming chapters.
+
+### Front Controllers
+So far through this tutorial we have been using the `development` environment only. We have been specifying to run in the `development` environment by using the `app_dev.php` front controller when making requests to symblog, eg `http://symblog.dev/app_dev.php/about`. If we have a look at the front controller located at web/app_dev.php you will see the following line:
+
+```php
+$kernel = new AppKernel('dev', true);
+```
+
+This line is what kick starts Symfony going. It instantiates a new instance of the Symfony `AppKernel` and sets the environment to `dev`.
+
+In contrast, if we look at the front controller for the `production` environment located at `web/app.php` we see the following:
+
+```php
+$kernel = new AppKernel('prod', false);
+```
+
+You can see the `prod` environment is passed into the `AppKernel` in this instance.
+
+The test environment is not supposed to be run via the web browser which is why there is no `app_test.php` front controller.
+
+
+
+
+## Conclusion
+We have covered a number of new areas with regards to Symfony including the Symfony environments and how to use the Assetic asset library. We also made improvements to the homepage and added some components to the sidebar.
+
+In the next chapter we will move on to testing. We will explore both unit and functional testing using PHPUnit. We will see how Symfony comes complete with a number of classes to assist in writing functional tests that simulate web requests, allow us to populate forms and click links and then inspect the returned response.
