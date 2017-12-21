@@ -495,3 +495,73 @@ BloggerBlogBundle_blog_show:
         _method:  GET
         id: \d+
 ```
+
+### The controller
+As with the existing `id` component, the new `slug` component will be passed into the controller action as an argument, so let’s update the controller located at `src/Blogger/BlogBundle/Controller/BlogController.php` to reflect this.
+
+```php
+// src/Blogger/BlogBundle/Controller/BlogController.php
+
+public function showAction($id, $slug)
+{
+    // ..
+}
+```
+
+#### Tip
+> The order in which the arguments are passed into the controller action doesn’t matter, only the name of them does. Symfony is able to match up the routing arguments with the parameter list for us. While we haven’t yet used default component values it’s worth mentioning them here. If we added another component onto the routing rule we can specify a default value for the component using the `defaults` option.
+
+```php
+BloggerBlogBundle_blog_show:
+    pattern:  /{id}/{slug}/{comments}
+    defaults: { _controller: BloggerBlogBundle:Blog:show, comments: true }
+    requirements:
+        _method:  GET
+        id: \d+
+```
+
+```php
+public function showAction($id, $slug, $comments)
+{
+    // ..
+}
+```
+
+Using this method, a request to `http://symblog.dev/1/symfony2-blog` (or `http://localhost:8000/1/symfony2-blog`) would result in `$comments` being set to true in the `showAction`.
+
+### Slugifying the title
+As we want to generate the slug from the blog title, we will auto generate the slug value. We could simply perform this operation at run time on the title field but instead we will store the slug in the `Blog` entity and persist it to the database.
+
+### Updating the Blog entity
+Let’s add a new member to the `Blog` entity to store the slug. Update the `Blog` entity located at `src/Blogger/BlogBundle/Entity/Blog.php`
+
+```php
+// src/Blogger/BlogBundle/Entity/Blog.php
+
+class Blog
+{
+    // ..
+
+    /**
+     * @ORM\Column(type="string")
+     */
+    protected $slug;
+
+    // ..
+}
+```
+
+Now generate the accessors for the new `$slug` member. As before run the following task.
+
+```shell
+$ php bin/console doctrine:generate:entities Blogger
+```
+
+Next, let’s update the database schema.
+
+```shell
+$ php bin/console doctrine:migrations:diff
+$ php bin/console doctrine:migrations:migrate
+```
+
+To generate the slug value we will use the slugify method from the  symfony 1 [Jobeet](http://symfony.com/legacy/doc/jobeet/1_4/en/08?orm=Propel) tutorial. Add the `slugify` method to the the `Blog` entity located at `src/Blogger/BlogBundle/Entity/Blog.php`
