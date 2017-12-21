@@ -565,3 +565,142 @@ $ php bin/console doctrine:migrations:migrate
 ```
 
 To generate the slug value we will use the slugify method from the  symfony 1 [Jobeet](http://symfony.com/legacy/doc/jobeet/1_4/en/08?orm=Propel) tutorial. Add the `slugify` method to the the `Blog` entity located at `src/Blogger/BlogBundle/Entity/Blog.php`
+
+```php
+// src/Blogger/BlogBundle/Entity/Blog.php
+
+public function slugify($text)
+{
+    // replace non letter or digits by -
+    $text = preg_replace('#[^\\pL\d]+#u', '-', $text);
+
+    // trim
+    $text = trim($text, '-');
+
+    // transliterate
+    if (function_exists('iconv'))
+    {
+        $text = iconv('utf-8', 'us-ascii//TRANSLIT', $text);
+    }
+
+    // lowercase
+    $text = strtolower($text);
+
+    // remove unwanted characters
+    $text = preg_replace('#[^-\w]+#', '', $text);
+
+    if (empty($text))
+    {
+        return 'n-a';
+    }
+
+    return $text;
+}
+```
+
+As we want to auto generate the slug from the title we can generate the slug when the value of the title is set. For this we can update the `setTitle` accessor to also set the value of the slug. Update the `Blog` entity located at `src/Blogger/BlogBundle/Entity/Blog.php` with the following.
+
+```php
+// src/Blogger/BlogBundle/Entity/Blog.php
+
+public function setTitle($title)
+{
+    $this->title = $title;
+
+    $this->setSlug($this->title);
+}
+```
+
+Next update the `setSlug` method to slugify the slug before it is set.
+
+```php
+// src/Blogger/BlogBundle/Entity/Blog.php
+
+public function setSlug($slug)
+{
+    $this->slug = $this->slugify($slug);
+}
+```
+
+Now reload the data fixtures to generate the blog slugs.
+
+```shell
+$ php bin/console doctrine:fixtures:load
+```
+
+### Updating the generated routes
+Finally we need to update the existing calls for generating routes to the blog show page. There are a number of locations where this needs to be updated.
+
+Open the homepage template located at `src/Blogger/BlogBundle/Resources/views/Page/index.html.twig` and replace its contents with the following. There have been 3 edits to the generation of the `BloggerBlogBundle_blog_show` route in this template. The edits simply pass in the blog slug to the Twig `path` function.
+
+```twig
+{# src/Blogger/BlogBundle/Resources/views/Page/index.html.twig #}
+
+{% extends 'BloggerBlogBundle::layout.html.twig' %}
+
+{% block body %}
+    {% for blog in blogs %}
+        <article class="blog">
+            <div class="date"><time datetime="{{ blog.created|date('c') }}">{{ blog.created|date('l, F j, Y') }}</time></div>
+            <header>
+                <h2><a href="{{ path('BloggerBlogBundle_blog_show', { 'id': blog.id, 'slug': blog.slug }) }}">{{ blog.title }}</a></h2>
+            </header>
+
+            <img src="{{ asset(['images/', blog.image]|join) }}" />
+            <div class="snippet">
+                <p>{{ blog.blog(500) }}</p>
+                <p class="continue"><a href="{{ path('BloggerBlogBundle_blog_show', { 'id': blog.id, 'slug': blog.slug }) }}">Continue reading...</a></p>
+            </div>
+
+            <footer class="meta">
+                <p>Comments: <a href="{{ path('BloggerBlogBundle_blog_show', { 'id': blog.id, 'slug': blog.slug }) }}#comments">{{ blog.comments|length }}</a></p>
+                <p>Posted by <span class="highlight">{{ blog.author }}</span> at {{ blog.created|date('h:iA') }}</p>
+                <p>Tags: <span class="highlight">{{ blog.tags }}</span></p>
+            </footer>
+        </article>
+    {% else %}
+        <p>There are no blog entries for symblog</p>
+    {% endfor %}
+{% endblock %}
+```
+
+Also, one update needs to be made to the Latest Comments section of the sidebar template located at `src/Blogger/BlogBundle/Resources/views/Page/sidebar.html.twig`.
+
+```php
+{# src/Blogger/BlogBundle/Resources/views/Page/sidebar.html.twig #}
+
+{# .. #}
+
+<a href="{{ path('BloggerBlogBundle_blog_show', { 'id': comment.blog.id, 'slug': comment.blog.slug }) }}#comment-{{ comment.id }}">
+    {{ comment.blog.title }}
+</a>
+
+{# .. #}
+```
+
+Finally the `createAction` of the `CommentController` needs to be updated when redirecting to the blog show page on a successful comment posting. Update the `CommentController` located at `src/Blogger/BlogBundle/Controller/CommentController.php` with the following.
+
+```php
+// src/Blogger/BlogBundle/Controller/CommentController.php
+
+public function createAction($blog_id)
+{
+    // ..
+
+    if ($form->isValid()) {
+        // ..
+
+        return $this->redirect($this->generateUrl('BloggerBlogBundle_blog_show', array(
+            'id'    => $comment->getBlog()->getId(),
+            'slug'  => $comment->getBlog()->getSlug())) .
+            '#comment-' . $comment->getId()
+        );
+    }
+
+    // ..
+}
+```
+
+Now if you navigate to the symblog homepage at `http://symblog.dev/app_dev.php` or `http://localhost:8000` and click one of the blog titles you will see the blog slug has been appended to the end of the URL.
+
+## Environments
