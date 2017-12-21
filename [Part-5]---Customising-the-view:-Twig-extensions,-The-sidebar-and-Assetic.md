@@ -628,6 +628,9 @@ Now reload the data fixtures to generate the blog slugs.
 $ php bin/console doctrine:fixtures:load
 ```
 
+#### Note
+> If you perfom `doctrine:fixtures:load` more times, then ID of entries may change.
+
 ### Updating the generated routes
 Finally we need to update the existing calls for generating routes to the blog show page. There are a number of locations where this needs to be updated.
 
