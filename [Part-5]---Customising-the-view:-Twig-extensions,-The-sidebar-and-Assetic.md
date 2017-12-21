@@ -376,7 +376,7 @@ class BloggerBlogExtension extends \Twig_Extension
     public function getFilters()
     {
         return array(
-            'created_ago' => new \Twig_Filter_Method($this, 'createdAgo'),
+            'created_ago' => new \Twig_SimpleFilter('created_ago', array($this, 'createdAgo')),
         );
     }
 
@@ -737,6 +737,24 @@ You can see the `prod` environment is passed into the `AppKernel` in this instan
 
 The test environment is not supposed to be run via the web browser which is why there is no `app_test.php` front controller.
 
+### Configuration Settings
+We have seen above how the front controllers are utilised to change the environment the application runs under. Now we will explore how the various settings are modified while running under each environment. If you have a look at the files in `app/config` you will see a number of `config.yml` files. Specifically there is one main one, called `config.yml` and 3 others all suffixed with the name of an environment; `config_dev.yml`, `config_test.yml` and `config_prod.yml`. Each of these files is loaded depending on the current environment. If we explore the `config_dev.yml` file you will see the following lines at the top.
+
+```yml
+imports:
+    - { resource: config.yml }
+```
+
+The imports directive will cause the `config.yml` file to be included into this file. The same imports directive can be found at the top of the other 2 environment config files, `config_test.yml` and `config_prod.yml`. By including a common set of config settings defined in `config.yml` we are able to override specific settings for each environment. We can see in the `development` config file located at `app/config/config_dev.yml` the following lines configuring the use of the developer toolbar.
+
+```yml
+# app/config/config_dev.yml
+
+web_profiler:
+    toolbar: true
+```
+
+This setting is absent from the `production` config file as we don’t want the developer toolbar displayed.
 
 
 
