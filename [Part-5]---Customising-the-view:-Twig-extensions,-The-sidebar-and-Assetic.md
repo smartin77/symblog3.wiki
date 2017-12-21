@@ -756,6 +756,19 @@ web_profiler:
 
 This setting is absent from the `production` config file as we don’t want the developer toolbar displayed.
 
+### Running in Production
+For those of you eager to see your site running in the `production` environment now is the time.
+
+First we need to clear the cache using one of the Symfony tasks.
+
+```shell
+$ php app/console cache:clear --env=prod
+```
+
+Now point your browser to `http://symblog.dev/`. Notice the `app_dev.php` front controller is missing.
+
+
+
 
 
 ## Conclusion
