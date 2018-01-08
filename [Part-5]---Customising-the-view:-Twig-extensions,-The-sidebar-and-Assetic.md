@@ -765,7 +765,23 @@ First we need to clear the cache using one of the Symfony tasks.
 $ php bin/console cache:clear --env=prod
 ```
 
-Now point your browser to `http://symblog.dev/`. Notice the `app_dev.php` front controller is missing.
+This just clears cache for specified environment.
+
+If you remember we replaced all `app.php` and `app\.php` declarations for the `app_dev.php` and `app_dev\.php`.
+Now we need to replace it back for `app.php` and `app\.php`.
+
+Now point your browser to `http://symblog.dev/` or `http://localhost:8000`.
+
+#### Note
+> For those of you using the Dynamic Virtual Hosts configuration as linked to in part 1, you will need to add the following to the .htaccess file located at `web/.htaccess`.
+<pre>
+&lt;IfModule mod_rewrite.c&gt;
+    RewriteBase /
+    # ..
+&lt;/IfModule&gt;
+</pre>
+
+You will notice the site looks pretty much the same, but a few important features are different. The developer toolbar is now gone and the detailed exception message are no longer displayed, try going to http://symblog.dev/999.
 
 
 
