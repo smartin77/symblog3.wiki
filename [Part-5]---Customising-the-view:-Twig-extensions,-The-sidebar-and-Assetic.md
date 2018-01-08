@@ -762,7 +762,7 @@ For those of you eager to see your site running in the `production` environment 
 First we need to clear the cache using one of the Symfony tasks.
 
 ```shell
-$ php app/console cache:clear --env=prod
+$ php bin/console cache:clear --env=prod
 ```
 
 Now point your browser to `http://symblog.dev/`. Notice the `app_dev.php` front controller is missing.
