@@ -792,6 +792,22 @@ Finally it’s worth noting that you can setup your own environments easily in S
 
 While creating a new environment is a simple task, it is outside the scope of this tutorial. There is an excellent [article](http://symfony.com/doc/3.3/configuration/environments.html) in the Symfony2 cookbook that covers this.
 
+## Assetic
+The Symfony Standard Distribution is bundled with a library for assets management called [Assetic](https://github.com/kriswallsmith/assetic). The library was developed by [Kris Wallsmith](http://kriswallsmith.net/) and was inspired by the Python library [webassets](http://webassets.readthedocs.io/en/latest/).
+
+Assetic deals with 2 parts of asset management, the assets such as images, stylesheets and JavaScript and the filters that can be applied to these assets. These filters are able to perform useful tasks such as minifying your CSS and JavaScript, passing [CoffeeScript](http://coffeescript.org/) files through the CoffeeScript compiler, and combining asset files together to reduce the number of HTTP requests made to the server.
+
+Currently we have been using the Twig `asset` function to include assets into the template as follows.
+
+```html
+<link href="{{ asset('bundles/bloggerblog/css/blog.css') }}" type="text/css" rel="stylesheet" />
+```
+
+The calls to the `asset` function will be replaced by Assetic.
+
+### Assets
+...
+
 ## Conclusion
 We have covered a number of new areas with regards to Symfony including the Symfony environments and how to use the Assetic asset library. We also made improvements to the homepage and added some components to the sidebar.
 
