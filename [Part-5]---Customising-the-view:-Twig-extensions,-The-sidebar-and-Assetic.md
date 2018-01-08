@@ -781,7 +781,7 @@ Now we need to replace it back for `app.php` and `app\.php`.
 
 Now point your browser to `http://symblog.dev/` or `http://localhost:8000`. You will notice the site looks pretty much the same, but a few important features are different. The developer toolbar is now gone and the detailed exception message are no longer displayed, try going to `http://symblog.dev/999` or `http://localhost:8000/999`.
 
-![Symblog3 prod 404 error](https://i.imgur.com/U36tlEI.jpg)
+![Symblog3 prod 404 error](https://i.imgur.com/jsHGNT9.jpg)
 
 The detailed exception message has been replaced by a simplified message informing the user of the problem. These exception screens can be customised to match the look and feel of your application.
 
