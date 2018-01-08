@@ -770,8 +770,6 @@ This just clears cache for specified environment.
 If you remember we replaced all `app.php` and `app\.php` declarations for the `app_dev.php` and `app_dev\.php`.
 Now we need to replace it back for `app.php` and `app\.php`.
 
-Now point your browser to `http://symblog.dev/` or `http://localhost:8000`.
-
 #### Note
 > For those of you using the Dynamic Virtual Hosts configuration as linked to in part 1, you will need to add the following to the .htaccess file located at `web/.htaccess`.
 <pre>
@@ -781,11 +779,13 @@ Now point your browser to `http://symblog.dev/` or `http://localhost:8000`.
 &lt;/IfModule&gt;
 </pre>
 
-You will notice the site looks pretty much the same, but a few important features are different. The developer toolbar is now gone and the detailed exception message are no longer displayed, try going to http://symblog.dev/999.
+Now point your browser to `http://symblog.dev/` or `http://localhost:8000`. You will notice the site looks pretty much the same, but a few important features are different. The developer toolbar is now gone and the detailed exception message are no longer displayed, try going to `http://symblog.dev/999` or `http://localhost:8000/999`.
 
+![Symblog3 prod 404 error](https://i.imgur.com/U36tlEI.jpg)
 
+The detailed exception message has been replaced by a simplified message informing the user of the problem. These exception screens can be customised to match the look and feel of your application.
 
-
+Furthermore, you’ll notice the `app/logs/prod.log` file is filling up with logs regarding the execution of the application. This is a useful point of call when you have issues with the application in `production` as errors and exceptions won’t be displayed on the screen any more.
 
 ## Conclusion
 We have covered a number of new areas with regards to Symfony including the Symfony environments and how to use the Assetic asset library. We also made improvements to the homepage and added some components to the sidebar.
