@@ -787,6 +787,11 @@ The detailed exception message has been replaced by a simplified message informi
 
 Furthermore, you’ll notice the `app/logs/prod.log` file is filling up with logs regarding the execution of the application. This is a useful point of call when you have issues with the application in `production` as errors and exceptions won’t be displayed on the screen any more.
 
+### Creating New Environments
+Finally it’s worth noting that you can setup your own environments easily in Symfony2. For example, you may want a staging environment that would run on the production server, but output some of the debugging information such as exceptions. This would allow the platform to be tested manually on the actual production server as production and development configurations of servers can differ.
+
+While creating a new environment is a simple task, it is outside the scope of this tutorial. There is an excellent [article](http://symfony.com/doc/3.3/configuration/environments.html) in the Symfony2 cookbook that covers this.
+
 ## Conclusion
 We have covered a number of new areas with regards to Symfony including the Symfony environments and how to use the Assetic asset library. We also made improvements to the homepage and added some components to the sidebar.
 
