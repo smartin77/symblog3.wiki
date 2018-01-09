@@ -795,7 +795,7 @@ While creating a new environment is a simple task, it is outside the scope of th
 ## Assetic
 The Symfony Standard Distribution used to be bundled with a library for assets management called [Assetic](https://github.com/kriswallsmith/assetic). The library was developed by [Kris Wallsmith](http://kriswallsmith.net/) and was inspired by the Python library [webassets](http://webassets.readthedocs.io/en/latest/).
 
-### Assetic Bundle Installation
+### Assetic Installation
 Starting from Symfony 2.8, Assetic is no longer included by default in the Symfony Standard Edition. Before using any of its features, you have to install it.
 
 ```shell
@@ -824,6 +824,20 @@ class AppKernel extends Kernel
 }
 ```
 
+Finally, add the following minimal configuration to enable Assetic support in your application `app/config/config.yml` as follows.
+
+```yaml
+# ..
+assetic:
+    debug:          '%kernel.debug%'
+    use_controller: '%kernel.debug%'
+    filters:
+        cssrewrite: ~
+
+# ..
+```
+
+### Assets
 Assetic deals with 2 parts of asset management, the assets such as images, stylesheets and JavaScript and the filters that can be applied to these assets. These filters are able to perform useful tasks such as minifying your CSS and JavaScript, passing [CoffeeScript](http://coffeescript.org/) files through the CoffeeScript compiler, and combining asset files together to reduce the number of HTTP requests made to the server.
 
 Currently we have been using the Twig `asset` function to include assets into the template as follows.
@@ -834,23 +848,9 @@ Currently we have been using the Twig `asset` function to include assets into th
 
 The calls to the `asset` function will be replaced by Assetic.
 
-### Assets
 The Assetic library describes an asset as follows:
 
 _An Assetic asset is something with filterable content that can be loaded and dumped. An asset also includes metadata, some of which can be manipulated and some of which is immutable._
-
-Put simply, the assets are the resources the application uses such as stylesheets and images.
-
-To enable Assetic for the `BloggerBlogBundle` we have to change the `app/config/config.yml` as follows.
-
-```yml
-# ..
-assetic:
-    bundles:    [BloggerBlogBundle]
-# ..
-```
-
-This will enable Assetic just for the `BloggerBlogBundle` and will require adjustments whenever a new bundle needs to use Assetic. We can however completely remove the `bundles` line and enable it for all future bundles aswell.
 
 ### Stylesheets
 Let’s begin by replacing the current calls to `asset` for the stylesheets in the `BloggerBlogBundle` main layout template. Update the content of the template located at `src/Blogger/BlogBundle/Resources/views/layout.html.twig` with the following.
@@ -863,36 +863,55 @@ Let’s begin by replacing the current calls to `asset` for the stylesheets in t
 {% block stylesheets %}
     {{ parent () }}
 
-    {% stylesheets
-        '@BloggerBlogBundle/Resources/public/css/*'
-    %}
-        <link href="{{ asset_url }}" rel="stylesheet" media="screen" />
+    {% stylesheets '@BloggerBlogBundle/Resources/public/css/*' %}
+        <link rel="stylesheet" href="{{ asset_url }}" />
     {% endstylesheets %}
 {% endblock %}
 
 {# .. #}
 ```
 
+Then we have to dump all assets with:
+
+```shell
+$ php bin/console assetic:dump
+```
+
 We have replaced the 2 previous links for CSS files with some Assetic functionality. Using `stylesheets` from Assetic we have specified that all CSS files in the location `src/Blogger/BlogBundle/Resources/public/css` should be combined into 1 file and then output. Combining files is a very simple but effective way to optimise your website frontend by reducing the number of files needed. Fewer files means fewer HTTP requests to the server. While we used the `*` to specify all files in the `css` directory we could have simply listed each file individually as follows.
 
 ```twig
-{% block stylesheets %}
-    {{ parent () }}
+# ..
 
     {% stylesheets
         '@BloggerBlogBundle/Resources/public/css/blog.css'
         '@BloggerBlogBundle/Resources/public/css/sidebar.css'
     %}
-        <link href="{{ asset_url }}" rel="stylesheet" media="screen" />
+        <link rel="stylesheet" href="{{ asset_url }}" />
     {% endstylesheets %}
-{% endblock %}
+
+# ..
 ```
 
 The end result in both cases is the same. The first option using the `*` ensures that when new CSS files are added to the directory, they will always be included in the combined CSS file by Assetic. This may not be the desired functionality for your website, so use either method above to suit your needs.
 
-If you have a look at the HTML output via http://symblog.dev/app_dev.php/ you will see the CSS has been included something like this (Notice we are running back in the development environment again).
+If you have a look at the HTML output via `http://symblog.dev/app_dev.php/` or `http://localhost:8000` you will see the CSS has been included something like this (Notice we are running back in the `development` environment again).
 
+```html
+<link href="/app_dev.php/css/d8f44a4_part_1_blog_1.css" rel="stylesheet" media="screen" />
+<link href="/app_dev.php/css/d8f44a4_part_1_sidebar_2.css" rel="stylesheet" media="screen" />
+```
 
+Firstly you may be wondering why there are 2 files. Above it was stated that Assetic would combine the files into 1 CSS file. This is because we are running symblog in the `development` environment. We can ask Assetic to run in non-debug mode by setting the debug flag to false as follows.
+
+```twig
+# ..
+    {% stylesheets
+        '@BloggerBlogBundle/Resources/public/css/*' debug=false
+    %}
+        <link rel="stylesheet" href="{{ asset_url }}" />
+    {% endstylesheets %}
+# ..
+```
 
 
 ## Conclusion
