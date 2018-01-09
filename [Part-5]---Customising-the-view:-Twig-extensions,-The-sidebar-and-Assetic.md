@@ -970,6 +970,32 @@ We also need to update the applications base template located at `app/Resources/
 {# .. #}
 ```
 
+### JavaScripts
+While we currently don’t have any JavaScipt files in our application, its usage in Assetic is much the same as using stylesheets.
+
+```twig
+{# src/Blogger/BlogBundle/Resources/views/layout.html.twig #}
+
+{# .. #}
+
+{% block stylesheets %}
+    {{ parent () }}
+
+    {% stylesheets '@BloggerBlogBundle/Resources/public/js/*' %}
+        <script type="text/javascript" src="{{ asset_url }}"></script>
+    {% endstylesheets %}
+{% endblock %}
+
+{# .. #}
+```
+
+### Filters
+The real power in Assetic comes from the filters. Filters can be applied to assets or collections of assets. There are a large number of filters provided within the core of the library including the following common filters.
+For further information, please see [Symfony documentation](https://symfony.com/doc/3.3/frontend/assetic/asset_management.html#filters).
+
+### Additional information
+Starting version 4 of Symfony using Assetic for assets management is no longer recomended.
+
 ## Conclusion
 We have covered a number of new areas with regards to Symfony including the Symfony environments and how to use the Assetic asset library. We also made improvements to the homepage and added some components to the sidebar.
 
