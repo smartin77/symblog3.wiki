@@ -793,7 +793,36 @@ Finally it’s worth noting that you can setup your own environments easily in S
 While creating a new environment is a simple task, it is outside the scope of this tutorial. There is an excellent [article](http://symfony.com/doc/3.3/configuration/environments.html) in the Symfony2 cookbook that covers this.
 
 ## Assetic
-The Symfony Standard Distribution is bundled with a library for assets management called [Assetic](https://github.com/kriswallsmith/assetic). The library was developed by [Kris Wallsmith](http://kriswallsmith.net/) and was inspired by the Python library [webassets](http://webassets.readthedocs.io/en/latest/).
+The Symfony Standard Distribution used to be bundled with a library for assets management called [Assetic](https://github.com/kriswallsmith/assetic). The library was developed by [Kris Wallsmith](http://kriswallsmith.net/) and was inspired by the Python library [webassets](http://webassets.readthedocs.io/en/latest/).
+
+### Assetic Bundle Installation
+Starting from Symfony 2.8, Assetic is no longer included by default in the Symfony Standard Edition. Before using any of its features, you have to install it.
+
+```shell
+$ composer require symfony/assetic-bundle
+```
+
+Then, enable the bundle in the AppKernel.php file of your Symfony application:
+
+```yml
+// app/AppKernel.php
+
+// ...
+class AppKernel extends Kernel
+{
+    // ...
+
+    public function registerBundles()
+    {
+        $bundles = array(
+            // ...
+            new Symfony\Bundle\AsseticBundle\AsseticBundle(),
+        );
+
+        // ...
+    }
+}
+```
 
 Assetic deals with 2 parts of asset management, the assets such as images, stylesheets and JavaScript and the filters that can be applied to these assets. These filters are able to perform useful tasks such as minifying your CSS and JavaScript, passing [CoffeeScript](http://coffeescript.org/) files through the CoffeeScript compiler, and combining asset files together to reduce the number of HTTP requests made to the server.
 
