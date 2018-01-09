@@ -821,6 +821,51 @@ assetic:
 # ..
 ```
 
+This will enable Assetic just for the `BloggerBlogBundle` and will require adjustments whenever a new bundle needs to use Assetic. We can however completely remove the `bundles` line and enable it for all future bundles aswell.
+
+### Stylesheets
+Let’s begin by replacing the current calls to `asset` for the stylesheets in the `BloggerBlogBundle` main layout template. Update the content of the template located at `src/Blogger/BlogBundle/Resources/views/layout.html.twig` with the following.
+
+```twig
+{# src/Blogger/BlogBundle/Resources/views/layout.html.twig #}
+
+{# .. #}
+
+{% block stylesheets %}
+    {{ parent () }}
+
+    {% stylesheets
+        '@BloggerBlogBundle/Resources/public/css/*'
+    %}
+        <link href="{{ asset_url }}" rel="stylesheet" media="screen" />
+    {% endstylesheets %}
+{% endblock %}
+
+{# .. #}
+```
+
+We have replaced the 2 previous links for CSS files with some Assetic functionality. Using `stylesheets` from Assetic we have specified that all CSS files in the location `src/Blogger/BlogBundle/Resources/public/css` should be combined into 1 file and then output. Combining files is a very simple but effective way to optimise your website frontend by reducing the number of files needed. Fewer files means fewer HTTP requests to the server. While we used the `*` to specify all files in the `css` directory we could have simply listed each file individually as follows.
+
+```twig
+{% block stylesheets %}
+    {{ parent () }}
+
+    {% stylesheets
+        '@BloggerBlogBundle/Resources/public/css/blog.css'
+        '@BloggerBlogBundle/Resources/public/css/sidebar.css'
+    %}
+        <link href="{{ asset_url }}" rel="stylesheet" media="screen" />
+    {% endstylesheets %}
+{% endblock %}
+```
+
+The end result in both cases is the same. The first option using the `*` ensures that when new CSS files are added to the directory, they will always be included in the combined CSS file by Assetic. This may not be the desired functionality for your website, so use either method above to suit your needs.
+
+If you have a look at the HTML output via http://symblog.dev/app_dev.php/ you will see the CSS has been included something like this (Notice we are running back in the development environment again).
+
+
+
+
 ## Conclusion
 We have covered a number of new areas with regards to Symfony including the Symfony environments and how to use the Assetic asset library. We also made improvements to the homepage and added some components to the sidebar.
 
