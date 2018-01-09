@@ -795,7 +795,7 @@ While creating a new environment is a simple task, it is outside the scope of th
 ## Assetic
 The Symfony Standard Distribution used to be bundled with a library for assets management called [Assetic](https://github.com/kriswallsmith/assetic). The library was developed by [Kris Wallsmith](http://kriswallsmith.net/) and was inspired by the Python library [webassets](http://webassets.readthedocs.io/en/latest/).
 
-### Assetic Installation
+### Installation
 Starting from Symfony 2.8, Assetic is no longer included by default in the Symfony Standard Edition. Before using any of its features, you have to install it.
 
 ```shell
