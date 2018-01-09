@@ -806,7 +806,20 @@ Currently we have been using the Twig `asset` function to include assets into th
 The calls to the `asset` function will be replaced by Assetic.
 
 ### Assets
-...
+The Assetic library describes an asset as follows:
+
+_An Assetic asset is something with filterable content that can be loaded and dumped. An asset also includes metadata, some of which can be manipulated and some of which is immutable._
+
+Put simply, the assets are the resources the application uses such as stylesheets and images.
+
+To enable Assetic for the `BloggerBlogBundle` we have to change the `app/config/config.yml` as follows.
+
+```yml
+# ..
+assetic:
+    bundles:    [BloggerBlogBundle]
+# ..
+```
 
 ## Conclusion
 We have covered a number of new areas with regards to Symfony including the Symfony environments and how to use the Assetic asset library. We also made improvements to the homepage and added some components to the sidebar.
