@@ -38,7 +38,7 @@ $this->assertContains('php', array('php', 'ruby', 'c++', 'JavaScript'));
 A full list of [assertions](appendixes.assertions.html) is available in the PHPUnit documentation.
 
 ## Running Symfony Tests
-Before we begin writing some tests, lets look at how we run tests in Symfony. PHPUnit can be set to execute using a configuration file. In our Symfony project this file (`phpunit.xml.dist`) is located at the root of your project directory. As this file is suffixed with `.dist`, you need to copy its contents into a file called `phpunit.xml`.
+Before we begin writing some tests, lets look at how we run tests in Symfony. PHPUnit can be set to execute using a configuration file. In our Symfony project this file (`phpunit.xml.dist`) is located at the root of project directory. As this file is suffixed with `.dist`, you need to copy its contents into a file called `phpunit.xml`.
 
 #### Tip
 > If you are using a VCS such as Git, you should add the new `/phpunit.xml` file to the VCS ignore list.
@@ -50,8 +50,9 @@ If you have a look at the contents of the PHPUnit configuration file you will se
 
 <testsuites>
     <testsuite name="Project Test Suite">
-        <directory>src/*/*Bundle/Tests</directory>
-        <directory>src/*/Bundle/*Bundle/Tests</directory>
+        <directory>src/*Bundle/Resources</directory>
+        <directory>src/*/*Bundle/Resources</directory>
+        <directory>src/*/Bundle/*Bundle/Resources</directory>
     </testsuite>
 </testsuites>
 ```
