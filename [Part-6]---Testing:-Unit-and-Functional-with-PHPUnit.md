@@ -55,3 +55,19 @@ If you have a look at the contents of the PHPUnit configuration file you will se
     </testsuite>
 </testsuites>
 ```
+
+The following settings configure some directories that are part of our test suite. When running PHPUnit it will look in the above directories for tests to run. You can also pass additional command line arguments to PHPUnit to run tests in specific directories, instead of the test suite tests. You will see how to achieve this later.
+
+You will also notice the configuration is specifying the bootstrap file located at `var/bootstrap.php.cache`. This file is used by PHPUnit to get the testing environment setup.
+
+```xml
+<!-- app/phpunit.xml -->
+
+<phpunit
+    bootstrap = "bootstrap.php.cache" >
+```
+
+#### Tip
+> For more information regarding configuring PHPUnit with an XML file see the [PHPUnit documentation](https://phpunit.de/manual/current/en/organizing-tests.html#organizing-tests.xml-configuration).
+
+## Running the Current Tests
