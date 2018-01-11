@@ -34,3 +34,24 @@ $this->assertArrayHasKey('language', array('language' => 'php', 'size' => '1024'
 // Check array contains value 'php'
 $this->assertContains('php', array('php', 'ruby', 'c++', 'JavaScript'));
 ```
+
+A full list of [assertions](appendixes.assertions.html) is available in the PHPUnit documentation.
+
+## Running Symfony Tests
+Before we begin writing some tests, lets look at how we run tests in Symfony. PHPUnit can be set to execute using a configuration file. In our Symfony project this file is located at `app/phpunit.xml.dist`. As this file is suffixed with `.dist`, you needľ  to copy its contents into a file called `app/phpunit.xml`.
+
+#### Tip
+> If you are using a VCS such as Git, you should add the new `app/phpunit.xml` file to the VCS ignore list.
+
+If you have a look at the contents of the PHPUnit configuration file you will see the following.
+
+```xml
+<!-- app/phpunit.xml -->
+
+<testsuites>
+    <testsuite name="Project Test Suite">
+        <directory>../src/*/*Bundle/Tests</directory>
+        <directory>../src/*/Bundle/*Bundle/Tests</directory>
+    </testsuite>
+</testsuites>
+```
