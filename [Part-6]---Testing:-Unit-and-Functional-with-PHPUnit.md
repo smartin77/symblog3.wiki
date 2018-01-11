@@ -77,3 +77,9 @@ $ phpunit
 ```shell
 $ php phpunit.phar
 ```
+
+#### Notice
+> Sometimes you need to clear cache also for `test` anvironment
+```shell
+$ php bin/console cache:clear --env=prod
+```
