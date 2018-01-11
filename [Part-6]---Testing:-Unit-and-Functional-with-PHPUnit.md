@@ -66,3 +66,14 @@ Just like in your real application - autoloading is automatically enabled via th
 > For more information regarding configuring PHPUnit with an XML file see the [PHPUnit documentation](https://phpunit.de/manual/current/en/organizing-tests.html#organizing-tests.xml-configuration).
 
 ## Running the Current Tests
+As we used one of the Symfony generator tasks to create the `BloggerBlogBundle` back in chapter 1, it also created a controller test for the `DefaultController` class. We can execute this test by running the following command from the root directory of the project.
+
+```shell
+$ phpunit
+```
+
+#### Tip
+> If you don't have set running `.phar` files directly from commandline. You can run this command with PHP.
+```shell
+$ php phpunit.phar
+```
