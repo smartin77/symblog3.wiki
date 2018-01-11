@@ -73,7 +73,7 @@ $ phpunit
 ```
 
 #### Tip
-> If you don't have set running `.phar` files directly from commandline. You can run this command with PHP.
+> If you don't have set `.phar` files running directly from commandline. You can run this command with PHP.
 ```shell
 $ php phpunit.phar
 ```
