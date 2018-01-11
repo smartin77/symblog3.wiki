@@ -38,20 +38,20 @@ $this->assertContains('php', array('php', 'ruby', 'c++', 'JavaScript'));
 A full list of [assertions](appendixes.assertions.html) is available in the PHPUnit documentation.
 
 ## Running Symfony Tests
-Before we begin writing some tests, lets look at how we run tests in Symfony. PHPUnit can be set to execute using a configuration file. In our Symfony project this file is located at `app/phpunit.xml.dist`. As this file is suffixed with `.dist`, you needľ  to copy its contents into a file called `app/phpunit.xml`.
+Before we begin writing some tests, lets look at how we run tests in Symfony. PHPUnit can be set to execute using a configuration file. In our Symfony project this file (`phpunit.xml.dist`) is located at the root of your project directory. As this file is suffixed with `.dist`, you need to copy its contents into a file called `phpunit.xml`.
 
 #### Tip
-> If you are using a VCS such as Git, you should add the new `app/phpunit.xml` file to the VCS ignore list.
+> If you are using a VCS such as Git, you should add the new `/phpunit.xml` file to the VCS ignore list.
 
 If you have a look at the contents of the PHPUnit configuration file you will see the following.
 
 ```xml
-<!-- app/phpunit.xml -->
+<!-- phpunit.xml -->
 
 <testsuites>
     <testsuite name="Project Test Suite">
-        <directory>../src/*/*Bundle/Tests</directory>
-        <directory>../src/*/Bundle/*Bundle/Tests</directory>
+        <directory>src/*/*Bundle/Tests</directory>
+        <directory>src/*/Bundle/*Bundle/Tests</directory>
     </testsuite>
 </testsuites>
 ```
@@ -61,10 +61,10 @@ The following settings configure some directories that are part of our test suit
 You will also notice the configuration is specifying the bootstrap file located at `var/bootstrap.php.cache`. This file is used by PHPUnit to get the testing environment setup.
 
 ```xml
-<!-- app/phpunit.xml -->
+<!-- phpunit.xml -->
 
 <phpunit
-    bootstrap = "bootstrap.php.cache" >
+    bootstrap = "var/bootstrap.php.cache" >
 ```
 
 #### Tip
