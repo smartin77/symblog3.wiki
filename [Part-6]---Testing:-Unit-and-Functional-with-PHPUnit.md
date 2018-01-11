@@ -60,6 +60,8 @@ If you have a look at the contents of the PHPUnit configuration file you will se
 #### Notice
 > By convention, the `tests/AppBundle` directory should replicate the directory of your bundle for unit tests. So, if you're testing a class in the `src/AppBundle/Util/` directory, put the test in the `tests/AppBundle/Util/` directory.
 
+Just like in your real application - autoloading is automatically enabled via the `vendor/autoload.php` file (as configured by default in the phpunit.xml.dist file).
+
 #### Tip
 > For more information regarding configuring PHPUnit with an XML file see the [PHPUnit documentation](https://phpunit.de/manual/current/en/organizing-tests.html#organizing-tests.xml-configuration).
 
