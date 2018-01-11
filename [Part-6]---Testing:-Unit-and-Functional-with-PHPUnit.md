@@ -8,3 +8,29 @@ So far we have explored a good amount of ground looking at a number of core conc
 
 ### Unit Testing
 Unit testing is concerned with ensuring individual units of code function correctly when used in isolation. In an Object Oriented code base like Symfony, a unit would be a class and its methods. For example, we could write tests for the `Blog` and `Comment` Entity classes. When writing unit tests, the test cases should be written independently of other test cases, i.e., the result of test case B should not depend on the result of test case A. It is useful when unit testing to be able to create mock objects that allow you to easily unit test functions that have external dependencies. Mocking allows you to simulate a function call instead of actually executing it. An example of this would be unit testing a class that wraps up an external API. The API class may use a transport layer for communicating with the external API. We could mock the request method of the transport layer to return the results we specify, rather than actually hitting the external API. Unit testing does not test that the components of an application function correctly together, this is covered by the next topic, functional testing.
+
+### Functional Testing
+Functional testing checks the integration of different components within the application, such as routing, controllers, and views. Functional tests are similar to the manual tests you would run yourself in the browser such as requesting the homepage, clicking a blog link and checking the correct blog is shown. Functional testing provides you with the ability to automate this process. Symfony comes complete with a number of useful classes that assist in functional testing including a Client that is able to requests pages and submit forms and DOM Crawler that we can use to traverse the Response from the client.
+
+## PHPUnit
+As stated above, Symfony tests are written using PHPUnit. You will need to install PHPUnit in order to run these tests and the tests from this chapter. For detailed [installation instructions](https://phpunit.de/manual/current/en/installation.html) refer to the official documentation on the PHPUnit website. To run the tests in Symfony you need to install PHPUnit 3.5.11 or later. PHPUnit is a very large testing library, so references to the official documentation will be made where additional reading can be found.
+
+### Assertions
+Writing tests is concerned with checking that the actual test result is equal to the expected test result. There are a number of assertion methods available in PHPUnit to assist you with this task. Some of the common assertion methods you will use are listed below.
+
+```php
+// Check 1 === 1 is true
+$this->assertTrue(1 === 1);
+
+// Check 1 === 2 is false
+$this->assertFalse(1 === 2);
+
+// Check 'Hello' equals 'Hello'
+$this->assertEquals('Hello', 'Hello');
+
+// Check array has key 'language'
+$this->assertArrayHasKey('language', array('language' => 'php', 'size' => '1024'));
+
+// Check array contains value 'php'
+$this->assertContains('php', array('php', 'ruby', 'c++', 'JavaScript'));
+```
