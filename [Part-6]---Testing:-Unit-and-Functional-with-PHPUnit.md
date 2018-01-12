@@ -202,7 +202,7 @@ OK (1 test, 1 assertion)
 The output from PHPUnit is very simple, Its start by displaying some information about PHPUnit and the outputs a number of `.` for each test it runs, in our case we are only running 1 test so only 1 . is output. The last statement informs us of the result of the tests. For our `BlogTest` we only ran 1 test with 1 assertion. If you have color output on your command line you will also see the last line displayed in green showing everything executed OK. Lets update the `testSlugify()` method to see what happens when the tests fails.
 
 ```php
-// src/Blogger/BlogBundle/Tests/Entity/BlogTest.php
+// Tests/Blogger/BlogBundle/Entity/BlogTest.php
 
 // ..
 
@@ -243,7 +243,7 @@ Tests: 1, Assertions: 2, Failures: 1.
 The output is a bit more involved this time. We can see the . for the run tests is replaced by a `F`. This tells us the test failed. You will also see the `E` character output if your test contains Errors. Next PHPUnit notifies us in detail of the failures, in this case, the 1 failure. We can see the `Tests\Blogger\BlogBundle\Entity\BlogTest::testSlugify` method failed because the Expected and the Actual values were different. If you have color output on your command line you will also see the last line displayed in red showing there were failures in your tests. Correct the `testSlugify()` method so the tests execute successfully.
 
 ```php
-// src/Blogger/BlogBundle/Tests/Entity/BlogTest.php
+// testsBlogger/BlogBundle/Entity/BlogTest.php
 
 // ..
 
@@ -259,7 +259,7 @@ public function testSlugify()
 Before moving on add some more test for `slugify()` method.
 
 ```php
-// src/Blogger/BlogBundle/Tests/Entity/BlogTest.php
+// tests/Blogger/BlogBundle/Entity/BlogTest.php
 
 // ..
 
@@ -278,7 +278,7 @@ public function testSlugify()
 Now we have tested the Blog entity `slugify` method, we need to ensure the `Blog` `$slug` member is correctly set when the `$title` member of the `Blog` is updated. Add the following methods to the `BlogTest` file located at `tests/src/Blogger/BlogBundle/Entity/BlogTest.php`.
 
 ```php
-// src/Blogger/BlogBundle/Tests/Entity/BlogTest.php
+// tests/Blogger/BlogBundle/Entity/BlogTest.php
 
 // ..
 
@@ -302,3 +302,41 @@ public function testSetTitle()
 We begin by testing the `setSlug` method to ensure the `$slug` member is correctly slugified when updated. Next we check the `$slug` member is correctly updated when the `setTitle` method is called on the `Blog` entity.
 
 Run the tests to verify the `Blog` entity is functioning correctly.
+
+### Testing the Twig extension
+In the previous chapter we created a Twig extension to convert a `\DateTime` instance into a string detailing the duration since a time period. Create a new test file located at `tests/Blogger/BlogBundle/Twig/Extensions/BloggerBlogExtensionTest.php` and update with the following content.
+
+```php
+<?php
+// tests/Blogger/BlogBundle/Twig/Extensions/BloggerBlogExtensionTest.php
+
+namespace Tests\Blogger\BlogBundle\Twig\Extensions;
+
+use Blogger\BlogBundle\Twig\Extensions\BloggerBlogExtension;
+use PHPUnit\Framework\TestCase;
+
+class BloggerBlogExtensionTest extends TestCase
+{
+    public function testCreatedAgo()
+    {
+        $blog = new BloggerBlogExtension();
+
+        $this->assertEquals("0 seconds ago", $blog->createdAgo(new \DateTime()));
+        $this->assertEquals("34 seconds ago", $blog->createdAgo($this->getDateTime(-34)));
+        $this->assertEquals("1 minute ago", $blog->createdAgo($this->getDateTime(-60)));
+        $this->assertEquals("2 minutes ago", $blog->createdAgo($this->getDateTime(-120)));
+        $this->assertEquals("1 hour ago", $blog->createdAgo($this->getDateTime(-3600)));
+        $this->assertEquals("1 hour ago", $blog->createdAgo($this->getDateTime(-3601)));
+        $this->assertEquals("2 hours ago", $blog->createdAgo($this->getDateTime(-7200)));
+
+        // Cannot create time in the future
+        $this->setExpectedException('\InvalidArgumentException');
+        $blog->createdAgo($this->getDateTime(60));
+    }
+
+    protected function getDateTime($delta)
+    {
+        return new \DateTime(date("Y-m-d H:i:s", time()+$delta));
+    }
+}
+```
