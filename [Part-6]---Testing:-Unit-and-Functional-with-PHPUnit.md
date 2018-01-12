@@ -83,3 +83,30 @@ $ php phpunit.phar
 ```shell
 $ php bin/console cache:clear --env=test
 ```
+
+Once the testing has completed you should be notified that the tests failed. If you look at the `DefaultControllerTest` class located at `src/Blogger/BlogBundle/Tests/Controller/DefaultControllerTest.php` you will see the following content.
+
+```php
+<?php
+
+namespace Blogger\BlogBundle\Tests\Controller;
+
+use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
+
+class DefaultControllerTest extends WebTestCase
+{
+    public function testIndex()
+    {
+        $client = static::createClient();
+
+        $crawler = $client->request('GET', '/');
+
+        $this->assertContains('Hello World', $client->getResponse()->getContent());
+    }
+}
+
+```
+
+This is a functional test for the `DefaultController` class that Symfony generated. If you remember back to chapter 1, this Controller had an action that handled requests to `/hello/{name}`. The fact that we removed this controller is why the above test is failing. Try going to the URL `http://symblog.dev/app_dev.php/hello/Fabien` or `http://localhost:8000/hello/Fabien` in your browser. You should be informed that the route could not be found. As the above test makes a request to the same URL, it will also get the same response, hence why the test fails. Functional testing is a large part of this chapter and will be covered in detail later.
+
+As the `DefaultController` class has been removed, you can also remove this test class. Delete the `DefaultControllerTest` class located at `src/Blogger/BlogBundle/Tests/Controller/DefaultControllerTest.php`.
