@@ -110,3 +110,32 @@ class DefaultControllerTest extends WebTestCase
 This is a functional test for the `DefaultController` class that Symfony generated. If you remember back to chapter 1, this Controller had an action that handled requests to `/hello/{name}`. The fact that we removed this controller is why the above test is failing. Try going to the URL `http://symblog.dev/app_dev.php/hello/Fabien` or `http://localhost:8000/hello/Fabien` in your browser. You should be informed that the route could not be found. As the above test makes a request to the same URL, it will also get the same response, hence why the test fails. Functional testing is a large part of this chapter and will be covered in detail later.
 
 As the `DefaultController` class has been removed, you can also remove this test class. Delete the `DefaultControllerTest` class located at `src/Blogger/BlogBundle/Tests/Controller/DefaultControllerTest.php`.
+
+## Unit Testing
+As explained previously, unit testing is concerned with testing individual units of your application in isolation. When writing unit tests it is recommend that you replicate the Bundle structure under the Tests folder. For example, if you wanted to test the `Blog` entity class located at `src/Blogger/BlogBundle/Entity/Blog.php` the test file would reside at `tests/Blogger/BlogBundle/Tests/Entity/BlogTest.php`. An example folder layout would be as follows.
+
+```
+tests/Blogger/BlogBundle/
+                Entity/
+                    Blog.php
+                    Comment.php
+                Controller/
+                    PageController.php
+                Twig/
+                    Extensions/
+                        BloggerBlogExtension.php
+                Tests/
+                    Entity/
+                        BlogTest.php
+                        CommentTest.php
+                    Controller/
+                        PageControllerTest.php
+                    Twig/
+                        Extensions/
+                            BloggerBlogExtensionTest.php
+```
+
+Notice that each of the Test files are suffixed with Tes
+
+### Testing the Blog Entity - Slugify method
+We begin by testing the slugify method in the `Blog` entity. Lets write some tests to ensure this method is working correctly. Create a new file located at `src/Blogger/BlogBundle/Tests/Entity/BlogTest.php` and add the following.
