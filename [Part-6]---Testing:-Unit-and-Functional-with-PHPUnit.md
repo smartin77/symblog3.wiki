@@ -156,7 +156,7 @@ class BlogTest extends \PHPUnit_Framework_TestCase
 
 We have created a test class for the `Blog` entity. Notice the location of the file complies with the folder structure mentioned above. The `BlogTest` class extends the base PHPUnit class `PHPUnit\Framework\TestCase`. All tests you write for PHPUnit will be a child of this class.
 
-Now we have the skeleton class for our `Blog` entity tests, lets write a test case. Test cases in PHPUnit are methods of the Test class suffixed with `Test`, such as `SlugifyTest()`. Update the `BlogTest` located at `tests/Blogger/BlogBundle/Entity/BlogTest.php` with the following.
+Now we have the skeleton class for our `Blog` entity tests, lets write a test case. Test cases in PHPUnit are methods of the Test class prefixed with `test`, such as `testSlugify()`. Update the `BlogTest` located at `tests/Blogger/BlogBundle/Entity/BlogTest.php` with the following.
 
 ```php
 <?php
@@ -187,3 +187,73 @@ Lets run our new unit test. Run the following on the command line.
 $ phpunit
 ```
 
+You should see the following output.
+
+```
+PHPUnit 6.5.5 by Sebastian Bergmann and contributors.
+
+.                                                                   1 / 1 (100%)
+
+Time: 418 ms, Memory: 8.00MB
+
+OK (1 test, 1 assertion)
+```
+
+The output from PHPUnit is very simple, Its start by displaying some information about PHPUnit and the outputs a number of `.` for each test it runs, in our case we are only running 1 test so only 1 . is output. The last statement informs us of the result of the tests. For our `BlogTest` we only ran 1 test with 1 assertion. If you have color output on your command line you will also see the last line displayed in green showing everything executed OK. Lets update the `testSlugify()` method to see what happens when the tests fails.
+
+```php
+// src/Blogger/BlogBundle/Tests/Entity/BlogTest.php
+
+// ..
+
+public function testSlugify()
+{
+    $blog = new Blog();
+
+    $this->assertEquals('hello-world', $blog->slugify('Hello World'));
+    $this->assertEquals('a day with symfony2', $blog->slugify('A Day With Symfony2'));
+}
+```
+
+Re run the unit tests as before. The following output will be displayed
+
+```
+PHPUnit 6.5.5 by Sebastian Bergmann and contributors.
+
+F                                                                   1 / 1 (100%)
+
+Time: 400 ms, Memory: 8.00MB
+
+There was 1 failure:
+
+1) Tests\Blogger\BlogBundle\Entity\BlogTest::testSlugify
+Failed asserting that two strings are equal.
+--- Expected
++++ Actual
+@@ @@
+-'a day with symfony2'
++'a-day-with-symfony2'
+
+C:\dev\sfprojects\symblog3\tests\Blogger\BlogBundle\Entity\BlogTest.php:16
+
+FAILURES!
+Tests: 1, Assertions: 2, Failures: 1.
+```
+
+The output is a bit more involved this time. We can see the . for the run tests is replaced by a `F`. This tells us the test failed. You will also see the `E` character output if your test contains Errors. Next PHPUnit notifies us in detail of the failures, in this case, the 1 failure. We can see the `Tests\Blogger\BlogBundle\Entity\BlogTest::testSlugify` method failed because the Expected and the Actual values were different. If you have color output on your command line you will also see the last line displayed in red showing there were failures in your tests. Correct the `testSlugify()` method so the tests execute successfully.
+
+```php
+// src/Blogger/BlogBundle/Tests/Entity/BlogTest.php
+
+// ..
+
+public function testSlugify()
+{
+    $blog = new Blog();
+
+    $this->assertEquals('hello-world', $blog->slugify('Hello World'));
+    $this->assertEquals('a-day-with-symfony2', $blog->slugify('A Day With Symfony2'));
+}
+```
+
+Before moving on add some more test for slugify() method.
