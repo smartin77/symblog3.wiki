@@ -340,3 +340,5 @@ class BloggerBlogExtensionTest extends TestCase
     }
 }
 ```
+
+The class is setup much the same as before, creating a method `testCreatedAgo()` to test the Twig Extension. We introduce another PHPUnit method in this test case, the `setExpectedException()` method. This method should be called before executing a method you expect to throw an exception. We know that the `createdAgo` method of the Twig extension cannot handle dates in the future and will throw an `\Exception`. The `getDateTime()` method is simply a helper method for creating a `\DateTime` instance. Notice it is not prefixed with `test` so PHPUnit will not try to execute it as a test case. Open up the command line and run the tests for this file. We could simply run the test as before, but we can also tell PHPUnit to run tests for a specific folder (and its sub folders) or a file. Run the following command.
