@@ -154,6 +154,36 @@ class BlogTest extends \PHPUnit_Framework_TestCase
 }
 ```
 
-We have created a test class for the `Blog` entity. Notice the location of the file complies with the folder structure mentioned above. The `BlogTest` class extends the base PHPUnit class PHPUnit_Framework_TestCase. All tests you write for PHPUnit will be a child of this class. You’ll remember from previous chapters that the \ must be placed in front of the PHPUnit_Framework_TestCase class name as the class is declared in the PHP public namespace.
+We have created a test class for the `Blog` entity. Notice the location of the file complies with the folder structure mentioned above. The `BlogTest` class extends the base PHPUnit class `PHPUnit\Framework\TestCase`. All tests you write for PHPUnit will be a child of this class.
 
-Now we have the skeleton class for our Blog entity tests, lets write a test case. Test cases in PHPUnit are methods of the Test class prefixed with test, such as testSlugify(). Update the BlogTest located at src/Blogger/BlogBundle/Tests/Entity/BlogTest.php with the following.
+Now we have the skeleton class for our `Blog` entity tests, lets write a test case. Test cases in PHPUnit are methods of the Test class suffixed with `Test`, such as `SlugifyTest()`. Update the `BlogTest` located at `tests/Blogger/BlogBundle/Entity/BlogTest.php` with the following.
+
+```php
+<?php
+// tests/Blogger/BlogBundle/Entity/BlogTest.php
+
+namespace Tests\Blogger\BlogBundle\Entity;
+
+use Blogger\BlogBundle\Entity\Blog;
+use PHPUnit\Framework\TestCase;
+
+class BlogTest extends TestCase
+{
+    public function testSlugify()
+    {
+        $blog = new Blog();
+
+        $this->assertEquals('hello-world', $blog->slugify('Hello World'));
+    }
+}
+
+```
+
+This is a very simple test case. It instantiates a new `Blog` entity and runs an `assertEquals()` on the result of the `slugify` method. The `assertEquals()` method takes 2 mandatory arguments, the expected result and the actual result. An optional 3rd argument can be passed in to specify a message to display when the test case fails.
+
+Lets run our new unit test. Run the following on the command line.
+
+```shell
+$ phpunit
+```
+
