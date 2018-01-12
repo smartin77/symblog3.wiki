@@ -342,3 +342,109 @@ class BloggerBlogExtensionTest extends TestCase
 ```
 
 The class is setup much the same as before, creating a method `testCreatedAgo()` to test the Twig Extension. We introduce another PHPUnit method in this test case, the `setExpectedException()` method. This method should be called before executing a method you expect to throw an exception. We know that the `createdAgo` method of the Twig extension cannot handle dates in the future and will throw an `\Exception`. The `getDateTime()` method is simply a helper method for creating a `\DateTime` instance. Notice it is not prefixed with `test` so PHPUnit will not try to execute it as a test case. Open up the command line and run the tests for this file. We could simply run the test as before, but we can also tell PHPUnit to run tests for a specific folder (and its sub folders) or a file. Run the following command.
+
+```shell
+$ phpunit tests/Blogger/BlogBundle/Twig/Extensions/BloggerBlogExtensionTest.php
+```
+
+This will run the tests for the `BloggerBlogExtensionTest` file only. PHPUnit will inform us that the tests failed. The output is shown below.
+
+```
+There was 1 failure:
+
+1) Tests\Blogger\BlogBundle\Twig\Extensions\BloggerBlogExtensionTest::testCreatedAgo
+Failed asserting that two strings are equal.
+--- Expected
++++ Actual
+@@ @@
+-'0 seconds ago'
++'0 second ago'
+
+C:\dev\sfprojects\symblog3\tests\Blogger\BlogBundle\Twig\Extensions\BloggerBlogExtensionTest.php:15
+
+FAILURES!
+Tests: 1, Assertions: 1, Failures: 1.
+```
+
+We were expecting the first assertion to return `0 seconds ago` but it didn’t, the word second was not plural. Lets update the Twig Extension located at `src/Blogger/BlogBundle/Twig/Extensions/BloggerBlogBundle.php` to correct this.
+
+```php
+<?php
+// src/Blogger/BlogBundle/Twig/Extensions/BloggerBlogBundle.php
+
+namespace Blogger\BlogBundle\Twig\Extensions;
+
+class BloggerBlogExtension extends \Twig_Extension
+{
+    // ..
+
+    public function createdAgo(\DateTime $dateTime)
+    {
+        // ..
+        if ($delta < 60)
+        {
+            // Seconds
+            $time = $delta;
+            $duration = $time . " second" . (($time === 0 || $time > 1) ? "s" : "") . " ago";
+        }
+        // ..
+    }
+
+    // ..
+}
+```
+
+Re run the PHPUnit tests. You should see the first assertion passing correctly, but our test case still fails. Lets examine the next output.
+
+```
+There was 1 failure:
+
+1) Tests\Blogger\BlogBundle\Twig\Extensions\BloggerBlogExtensionTest::testCreatedAgo
+Failed asserting that two strings are equal.
+--- Expected
++++ Actual
+@@ @@
+-'1 hour ago'
++'60 minutes ago'
+
+C:\dev\sfprojects\symblog3\tests\Blogger\BlogBundle\Twig\Extensions\BloggerBlogExtensionTest.php:19
+
+FAILURES!
+Tests: 1, Assertions: 5, Failures: 1.
+```
+
+We can see now that the 5th assertion is failing (notice the 19 at the end of the output, this gives us the line number in the file where the assertion failed). Looking at the test case we can see that the Twig Extension has functioned incorrectly. 1 hour ago should have been returned, but instead 60 minutes ago was. If we examine the code in the `BloggerBlogExtension` Twig extension we can see the reason. We compare the time to be inclusive, i.e., we use `<=` rather than `<`. We can also see this is the case when checking for hours. Update the Twig extension located at `src/Blogger/BlogBundle/Twig/Extensions/BloggerBlogBundle.php` to correct this.
+
+```php
+<?php
+// src/Blogger/BlogBundle/Twig/Extensions/BloggerBlogBundle.php
+
+namespace Blogger\BlogBundle\Twig\Extensions;
+
+class BloggerBlogExtension extends \Twig_Extension
+{
+    // ..
+
+    public function createdAgo(\DateTime $dateTime)
+    {
+        // ..
+
+        else if ($delta < 3600)
+        {
+            // Mins
+            $time = floor($delta / 60);
+            $duration = $time . " minute" . (($time > 1) ? "s" : "") . " ago";
+        }
+        else if ($delta < 86400)
+        {
+            // Hours
+            $time = floor($delta / 3600);
+            $duration = $time . " hour" . (($time > 1) ? "s" : "") . " ago";
+        }
+
+        // ..
+    }
+
+    // ..
+}
+```
