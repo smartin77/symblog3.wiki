@@ -256,4 +256,49 @@ public function testSlugify()
 }
 ```
 
-Before moving on add some more test for slugify() method.
+Before moving on add some more test for `slugify()` method.
+
+```php
+// src/Blogger/BlogBundle/Tests/Entity/BlogTest.php
+
+// ..
+
+public function testSlugify()
+{
+    $blog = new Blog();
+
+    $this->assertEquals('hello-world', $blog->slugify('Hello World'));
+    $this->assertEquals('a-day-with-symfony2', $blog->slugify('A Day With Symfony2'));
+    $this->assertEquals('hello-world', $blog->slugify('Hello    world'));
+    $this->assertEquals('symblog', $blog->slugify('symblog '));
+    $this->assertEquals('symblog', $blog->slugify(' symblog'));
+}
+```
+
+Now we have tested the Blog entity `slugify` method, we need to ensure the `Blog` `$slug` member is correctly set when the `$title` member of the `Blog` is updated. Add the following methods to the `BlogTest` file located at `tests/src/Blogger/BlogBundle/Entity/BlogTest.php`.
+
+```php
+// src/Blogger/BlogBundle/Tests/Entity/BlogTest.php
+
+// ..
+
+public function testSetSlug()
+{
+    $blog = new Blog();
+
+    $blog->setSlug('Symfony2 Blog');
+    $this->assertEquals('symfony2-blog', $blog->getSlug());
+}
+
+public function testSetTitle()
+{
+    $blog = new Blog();
+
+    $blog->setTitle('Hello World');
+    $this->assertEquals('hello-world', $blog->getSlug());
+}
+```
+
+We begin by testing the `setSlug` method to ensure the `$slug` member is correctly slugified when updated. Next we check the `$slug` member is correctly updated when the `setTitle` method is called on the `Blog` entity.
+
+Run the tests to verify the `Blog` entity is functioning correctly.
