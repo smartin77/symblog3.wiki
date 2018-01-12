@@ -448,3 +448,11 @@ class BloggerBlogExtension extends \Twig_Extension
     // ..
 }
 ```
+
+Now re run all our tests using the following command.
+
+```shell
+$ phpunit
+```
+
+This runs all our tests, and shows all tests pass successfully. Although we have only written a small number of unit tests you should be getting a feel for how powerful and important testing is when writing code. While the above errors were minor, they were still errors. Testing also helps any future functionality added to the project breaking previous features. This concludes the unit testing for now. We will see more unit testing in the following chapters. Try adding some of your own unit tests to test functionality that has been missed.
