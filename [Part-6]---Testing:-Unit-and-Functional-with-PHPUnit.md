@@ -139,3 +139,21 @@ Notice that each of the Test files are suffixed with Tes
 
 ### Testing the Blog Entity - Slugify method
 We begin by testing the slugify method in the `Blog` entity. Lets write some tests to ensure this method is working correctly. Create a new file located at `tests/Blogger/BlogBundle/Entity/BlogTest.php` and add the following.
+
+```php
+<?php
+// tests/Blogger/BlogBundle/Entity/BlogTest.php
+
+namespace Blogger\BlogBundle\Tests\Entity;
+
+use Blogger\BlogBundle\Entity\Blog;
+
+class BlogTest extends \PHPUnit_Framework_TestCase
+{
+
+}
+```
+
+We have created a test class for the `Blog` entity. Notice the location of the file complies with the folder structure mentioned above. The `BlogTest` class extends the base PHPUnit class PHPUnit_Framework_TestCase. All tests you write for PHPUnit will be a child of this class. You’ll remember from previous chapters that the \ must be placed in front of the PHPUnit_Framework_TestCase class name as the class is declared in the PHP public namespace.
+
+Now we have the skeleton class for our Blog entity tests, lets write a test case. Test cases in PHPUnit are methods of the Test class prefixed with test, such as testSlugify(). Update the BlogTest located at src/Blogger/BlogBundle/Tests/Entity/BlogTest.php with the following.
