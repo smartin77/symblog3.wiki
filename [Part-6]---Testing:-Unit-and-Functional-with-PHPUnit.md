@@ -330,7 +330,7 @@ class BloggerBlogExtensionTest extends TestCase
         $this->assertEquals("2 hours ago", $blog->createdAgo($this->getDateTime(-7200)));
 
         // Cannot create time in the future
-        $this->setExpectedException('\InvalidArgumentException');
+        $this->expectException(\InvalidArgumentException::class);
         $blog->createdAgo($this->getDateTime(60));
     }
 
