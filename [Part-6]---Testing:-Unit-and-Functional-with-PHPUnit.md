@@ -519,3 +519,21 @@ $ phpunit tests/Blogger/BlogBundle/Controller/PageControllerTest.php
 You should be greeted with the message `OK (1 test, 1 assertion)` letting us know that 1 test (the `testAbout()`) ran, with 1 assertion (the `assertEquals()`).
 
 Try changing the `About symblog` string to `Contact` and then re run the test. The test will now fail as `Contact` wont be found, causing `asertEquals` to equate to false.
+
+```
+1) Blogger\BlogBundle\Tests\Controller\PageControllerTest::testAbout
+Failed asserting that 0 matches expected 1.
+```
+
+Revert the string back to About symblog before moving on.
+
+The `Crawler` instance used allows you to traverse either HTML or XML documents (which means the `Crawler` will only work with responses that return HTML or XML). We can use the `Crawler` to traverse the generated response using methods such as `filter()`, `first()`, `last()`, and `parents()`. If you have used [jQuery](http://jquery.com/) before you should feel right at home with the `Crawler` class. A full list of supported `Crawler` traversal methods can be found in the [Testing](http://symfony.com/doc/current/testing.html#traversing) chapter of the Symfony book. We will explore more of the `Crawler` features as we continue.
+
+### Homepage
+While the test for the about page was simple, it has outlined the basic principles of functional testing the website pages.
+
+1. Create the client
+2. Request a page
+3. Check the response
+
+This is a simple overview of the process, in fact there are a number of other steps we could also do such as clicking links and populating and submitting forms.
