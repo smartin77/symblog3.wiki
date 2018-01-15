@@ -456,3 +456,9 @@ $ phpunit
 ```
 
 This runs all our tests, and shows all tests pass successfully. Although we have only written a small number of unit tests you should be getting a feel for how powerful and important testing is when writing code. While the above errors were minor, they were still errors. Testing also helps any future functionality added to the project breaking previous features. This concludes the unit testing for now. We will see more unit testing in the following chapters. Try adding some of your own unit tests to test functionality that has been missed.
+
+## Functional Testing
+Now we have written some unit tests, lets move on to testing multiple components together. The first section of the functional testing will involve simulating browser requests to tests the generated responses.
+
+### Testing the About page
+We begin testing the `PageController` class for the about page. As the about page is very simple, this is a good place to start. Create a new file located at `tests/Blogger/BlogBundle/Controller/PageControllerTest.php` and add the following content.
