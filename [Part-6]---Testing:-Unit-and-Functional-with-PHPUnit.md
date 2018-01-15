@@ -515,3 +515,7 @@ Lets run the `PageControllerTest` using the following command. When writing test
 ```shell
 $ phpunit tests/Blogger/BlogBundle/Controller/PageControllerTest.php
 ```
+
+You should be greeted with the message `OK (1 test, 1 assertion)` letting us know that 1 test (the `testAbout()`) ran, with 1 assertion (the `assertEquals()`).
+
+Try changing the `About symblog` string to `Contact` and then re run the test. The test will now fail as `Contact` wont be found, causing `asertEquals` to equate to false.
