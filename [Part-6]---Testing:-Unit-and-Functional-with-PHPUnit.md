@@ -462,3 +462,50 @@ Now we have written some unit tests, lets move on to testing multiple components
 
 ### Testing the About page
 We begin testing the `PageController` class for the about page. As the about page is very simple, this is a good place to start. Create a new file located at `tests/Blogger/BlogBundle/Controller/PageControllerTest.php` and add the following content.
+
+```php
+<?php
+// tests/Blogger/BlogBundle/Controller/PageControllerTest.php
+
+namespace Blogger\BlogBundle\Tests\Controller;
+
+use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
+
+class PageControllerTest extends WebTestCase
+{
+    public function testAbout()
+    {
+        $client = static::createClient();
+
+        $crawler = $client->request('GET', '/about');
+
+        $this->assertEquals(1, $crawler->filter('h1:contains("About symblog")')->count());
+    }
+}
+```
+
+We have already seen a Controller test very similar to this when we briefly looked at the `DefaultControllerTest` class. This is testing the about page of symblog, checking the string `About symblog` is present in the generated HTML, specifically within the `H1` tag. The `PageControllerTest` class doesn’t extend the `\PHPUnit_Framework_TestCase` as we saw with the unit testing examples, it instead extends the class `WebTestCase`. This class is part of the Symfony FrameworkBundle.
+
+As explained before PHPUnit test classes must extend the `TestCase`, but when extra or common functionality is required across multiple Test cases it is useful to encapsulate this in its own class and have your Test classes extend this. The `WebTestCase` does exactly this, it provides a number of useful method for running functional tests in Symfony. Have a look at the `WebTestCase` file located at `vendor/symfony/src/Symfony/Bundle/FrameworkBundle/Test/WebTestCase.php`, you will see that this class is in fact extending the `TestCase` by extending `KernelTestCase` class.
+
+```php
+// vendor/symfony/symfony/src/Symfony/Bundle/FrameworkBundle/Test/WebTestCase.php
+
+abstract class WebTestCase extends KernelTestCase
+{
+    // ..
+}
+```
+
+```php
+// vendor/symfony/symfony/src/Symfony/Bundle/FrameworkBundle/Test/KernelTestCase.php
+
+abstract class KernelTestCase extends TestCase
+{
+    // ..
+}
+```
+
+If you look at the `createClient()` method in the `WebTestCase` class you can see it creates an instance of the Symfony Kernel. Following the methods through you will also notice that the `environment` is set to `test` (unless overridden as one of the arguments to `createClient()`). This is the `test` environment we spoke about in the previous chapter.
+
+Looking back at our test class we can see the createClient() method is called to get the test up and running. We then call the request() method on the client to simulate a browser HTTP GET request to the url /about (this would be just like you visiting http://symblog.dev/about in your browser). The request gives us a Crawler object back, which contains the Response. The Crawler class is very useful as it lets us traverse the returned HTML. We use the Crawler instance to check that the H1 tag in the response HTML contains the words About symblog. You’ll notice that even though we are extending the class WebTestCase we still use the assert method as before (remember the PageControllerTest class is still is child of the \PHPUnit_Framework_TestCase class).
