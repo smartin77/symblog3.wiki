@@ -508,4 +508,10 @@ abstract class KernelTestCase extends TestCase
 
 If you look at the `createClient()` method in the `WebTestCase` class you can see it creates an instance of the Symfony Kernel. Following the methods through you will also notice that the `environment` is set to `test` (unless overridden as one of the arguments to `createClient()`). This is the `test` environment we spoke about in the previous chapter.
 
-Looking back at our test class we can see the createClient() method is called to get the test up and running. We then call the request() method on the client to simulate a browser HTTP GET request to the url /about (this would be just like you visiting http://symblog.dev/about in your browser). The request gives us a Crawler object back, which contains the Response. The Crawler class is very useful as it lets us traverse the returned HTML. We use the Crawler instance to check that the H1 tag in the response HTML contains the words About symblog. You’ll notice that even though we are extending the class WebTestCase we still use the assert method as before (remember the PageControllerTest class is still is child of the \PHPUnit_Framework_TestCase class).
+Looking back at our test class we can see the `createClient()` method is called to get the test up and running. We then call the `request()` method on the client to simulate a browser HTTP GET request to the url `/about` (this would be just like you visiting `http://symblog.dev/about` or `http://localhost:8000/about` in your browser). The request gives us a `Crawler` object back, which contains the `Response`. The `Crawler` class is very useful as it lets us traverse the returned HTML. We use the `Crawler` instance to check that the `H1` tag in the response HTML contains the words `About symblog`. You’ll notice that even though we are extending the class `WebTestCase` we still use the assert method as before (remember the `PageControllerTest` class is still is child of the `\PHPUnit_Framework_TestCase` class).
+
+Lets run the `PageControllerTest` using the following command. When writing tests its useful to only execute the tests for the file you are currently working on. As your test suite gets large, running tests can be a time consuming tasks.
+
+```shell
+$ phpunit tests/Blogger/BlogBundle/Controller/PageControllerTest.php
+```
