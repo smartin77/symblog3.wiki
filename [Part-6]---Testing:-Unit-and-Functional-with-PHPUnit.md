@@ -579,3 +579,22 @@ public function testIndex()
 ```
 
 The first thing we do it use the `Crawler` to extract the text within the first blog title link. This is done using the filter `article.blog h2 a`. This filter is used return the `a` tag within the `H2` tag of the `article.blog` article. To understand this better, have a look at the markup used on the homepage for displaying blogs.
+
+```html
+<article class="blog">
+    <div class="date"><time datetime="2017-12-21T14:43:11+01:00">Thursday, December 21, 2017</time></div>
+    <header>
+        <h2><a href="/1/a-day-with-symfony2">A day with Symfony2</a></h2>
+    </header>
+
+    <!-- .. -->
+</article>
+<article class="blog">
+    <div class="date"><time datetime="2011-07-23T06:12:33+02:00">Saturday, July 23, 2011</time></div>
+    <header>
+        <h2><a href="/2/the-pool-on-the-roof-must-have-a-leak">The pool on the roof must have a leak</a></h2>
+    </header>
+
+    <!-- .. -->
+</article>
+```
