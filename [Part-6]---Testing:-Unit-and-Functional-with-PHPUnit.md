@@ -736,3 +736,13 @@ After the form submit we check to see if the profiler is available as it may hav
 
 #### Tip
 > Remember tests don’t have to be run in the `test` environment, they could be run on the `production` environment where things like the profiler wont be available.
+
+If we are able to get the profiler we make a request to retrieve the `swiftmailer` collector. The `swiftmailer` collector works behind the scenes to gather information about how the emailing service is used. We can use this to get information regarding which emails have been sent.
+
+Next we use the `getMessageCount()` method to check that 1 email was sent. This maybe enough to ensure that at least an email is going to be sent, but it doesn’t verify that the email will be sent to the correct location. It could be very embarrassing or even damaging for emails to be sent to the wrong email address. To check this isn’t the case we verify the email to address is correct.
+
+Now re run the tests to check everything is working correctly.
+
+```shell
+$ phpunit tests/Blogger/BlogBundle/Controller/PageControllerTest.php
+```
