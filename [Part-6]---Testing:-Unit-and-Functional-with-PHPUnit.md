@@ -234,7 +234,7 @@ Failed asserting that two strings are equal.
 -'a day with symfony2'
 +'a-day-with-symfony2'
 
-C:\dev\sfprojects\symblog3\tests\Blogger\BlogBundle\Entity\BlogTest.php:16
+..\symblog3\tests\Blogger\BlogBundle\Entity\BlogTest.php:16
 
 FAILURES!
 Tests: 1, Assertions: 2, Failures: 1.
@@ -360,7 +360,7 @@ Failed asserting that two strings are equal.
 -'0 seconds ago'
 +'0 second ago'
 
-C:\dev\sfprojects\symblog3\tests\Blogger\BlogBundle\Twig\Extensions\BloggerBlogExtensionTest.php:15
+..\symblog3\tests\Blogger\BlogBundle\Twig\Extensions\BloggerBlogExtensionTest.php:15
 
 FAILURES!
 Tests: 1, Assertions: 1, Failures: 1.
@@ -407,7 +407,7 @@ Failed asserting that two strings are equal.
 -'1 hour ago'
 +'60 minutes ago'
 
-C:\dev\sfprojects\symblog3\tests\Blogger\BlogBundle\Twig\Extensions\BloggerBlogExtensionTest.php:19
+..\symblog3\tests\Blogger\BlogBundle\Twig\Extensions\BloggerBlogExtensionTest.php:19
 
 FAILURES!
 Tests: 1, Assertions: 5, Failures: 1.
@@ -656,3 +656,36 @@ $ phpunit tests/Blogger/BlogBundle/Controller/PageControllerTest.php
 ```
 
 The tests failed. We are given the following output from PHPUnit.
+
+```
+1) Blogger\BlogBundle\Tests\Controller\PageControllerTest::testContact
+InvalidArgumentException: Unreachable field "blogger_blogbundle_enquirytype"
+
+..\symblog3\vendor\symfony\symfony\src\Symfony\Component\DomCrawler\FormFieldRegistry.php:84
+..\symblog3\vendor\symfony\symfony\src\Symfony\Component\DomCrawler\FormFieldRegistry.php:120
+..\symblog3\vendor\symfony\symfony\src\Symfony\Component\DomCrawler\Form.php:343
+..\symblog3\tests\Blogger\BlogBundle\Controller\PageControllerTest.php:48
+
+ERRORS!
+Tests: 3, Assertions: 4, Errors: 1.
+```
+
+The output is informing us that the flash message could not be found in the response from the form submit. This is because when in the `test` environment, redirects are not followed. When the form is successfully validated in the `PageController` class a redirect happens. This redirect is not being followed; We need to explicitly say that the redirect should be followed. The reason redirects are not followed is simple, you may want to check the current response first. We will demonstrate this soon to check the email was sent. Update the `PageControllerTest` class to set the client to follow the redirect.
+
+```php
+// tests/Blogger/BlogBundle/Controller/PageControllerTest.php
+
+public function testContact()
+{
+    // ..
+
+    $crawler = $client->submit($form);
+
+    // Need to follow redirect
+    $crawler = $client->followRedirect();
+
+    $this->assertEquals(1, $crawler->filter('.blogger-notice:contains("Your contact enquiry was successfully sent. Thank you!")')->count());
+}
+```
+
+No when you run the PHPUnit tests they should pass. Lets now look at the final step of checking the contact form submission process, step 4, checking an email was sent to symblog. We already know that emails will not be delivered in the `test` environment due to the following configuration.
