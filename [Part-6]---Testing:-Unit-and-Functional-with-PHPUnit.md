@@ -689,3 +689,50 @@ public function testContact()
 ```
 
 No when you run the PHPUnit tests they should pass. Lets now look at the final step of checking the contact form submission process, step 4, checking an email was sent to symblog. We already know that emails will not be delivered in the `test` environment due to the following configuration.
+
+```yml
+# app/config/config_test.yml
+
+swiftmailer:
+    disable_delivery: true
+```
+
+We can test the emails were sent using the information gathered by the web profiler. This is where the importance of the client not following redirects comes in. The check on the profiler needs to be done before the redirect happens, as the information in the profiler will be lost. Update the `testContact()` method with the following.
+
+```php
+// tests/Blogger/BlogBundle/Controller/PageControllerTest.php
+
+public function testContact()
+{
+    // ..
+
+    $client->submit($form);
+
+    // Check email has been sent
+    if ($profile = $client->getProfile())
+    {
+        $swiftMailerProfiler = $profile->getCollector('swiftmailer');
+
+        // Only 1 message should have been sent
+        $this->assertEquals(1, $swiftMailerProfiler->getMessageCount());
+
+        // Get the first message
+        $messages = $swiftMailerProfiler->getMessages();
+        $message  = array_shift($messages);
+
+        $symblogEmail = $client->getContainer()->getParameter('blogger_blog.emails.contact_email');
+        // Check message is being sent to correct address
+        $this->assertArrayHasKey($symblogEmail, $message->getTo());
+    }
+
+    // Need to follow redirect
+    $crawler = $client->followRedirect();
+
+    $this->assertTrue($crawler->filter('.blogger-notice:contains("Your contact enquiry was successfully sent. Thank you!")')->count() > 0);
+}
+```
+
+After the form submit we check to see if the profiler is available as it may have been disabled by a configuration setting for the current environment.
+
+#### Tip
+> Remember tests don’t have to be run in the `test` environment, they could be run on the `production` environment where things like the profiler wont be available.
