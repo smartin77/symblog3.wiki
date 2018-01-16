@@ -537,3 +537,19 @@ While the test for the about page was simple, it has outlined the basic principl
 3. Check the response
 
 This is a simple overview of the process, in fact there are a number of other steps we could also do such as clicking links and populating and submitting forms.
+
+Lets create a method to test the homepage. We know the homepage is available via the URL `/` and that is should display the latest blog posts. Add a new method `testIndex()` to the `PageControllerTest` class located at `tests/Blogger/BlogBundle/Controller/PageControllerTest.php` as shown below.
+
+```php
+// tests/Blogger/BlogBundle/Controller/PageControllerTest.php
+
+public function testIndex()
+{
+    $client = static::createClient();
+
+    $crawler = $client->request('GET', '/');
+
+    // Check there are some blog entries on the page
+    $this->assertTrue($crawler->filter('article.blog')->count() > 0);
+}
+```
