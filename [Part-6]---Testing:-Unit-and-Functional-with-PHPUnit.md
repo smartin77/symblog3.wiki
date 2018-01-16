@@ -553,3 +553,29 @@ public function testIndex()
     $this->assertTrue($crawler->filter('article.blog')->count() > 0);
 }
 ```
+You can see the same steps are taken as with the tests for the about page. Run the test to ensure everything is working as expected.
+
+```shell
+$ phpunit tests/Blogger/BlogBundle/Controller/PageControllerTest.php
+```
+
+Lets now take the testing a bit further. Part of functional testing involves being able to replicate what a user would do on the site. In order for users to move between pages on your website they click links. Lets simulate this action now to test the links to the show blog page work correctly when the blog title is clicked. Update the `testIndex()` method in the `PageControllerTest` class with the following.
+
+```php
+// tests/Blogger/BlogBundle/Controller/PageControllerTest.php
+
+public function testIndex()
+{
+    // ..
+
+    // Find the first link, get the title, ensure this is loaded on the next page
+    $blogLink   = $crawler->filter('article.blog h2 a')->first();
+    $blogTitle  = $blogLink->text();
+    $crawler    = $client->click($blogLink->link());
+
+    // Check the h2 has the blog title in it
+    $this->assertEquals(1, $crawler->filter('h2:contains("' . $blogTitle .'")')->count());
+}
+```
+
+The first thing we do it use the `Crawler` to extract the text within the first blog title link. This is done using the filter `article.blog h2 a`. This filter is used return the `a` tag within the `H2` tag of the `article.blog` article. To understand this better, have a look at the markup used on the homepage for displaying blogs.
