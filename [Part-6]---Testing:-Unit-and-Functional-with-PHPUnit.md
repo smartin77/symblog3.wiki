@@ -598,3 +598,17 @@ The first thing we do it use the `Crawler` to extract the text within the first 
     <!-- .. -->
 </article>
 ```
+
+You can see the filter `article.blog h2 a` structure in place in the homepage markup. You’ll also notice that there is more than one `<article class="blog">` in the markup, meaning the `Crawler` filter will return a collection. As we only want the first link, we use the `first()` method on the collection. Finally we use the `text()` method to extract the link text, in this case it will be the text `A day with Symfony2`. Next, the blog title link is clicked to navigate to the blog show page. The client `click()` method takes a link object and returns the `Response` in a `Crawler` instance. You should by now be noticing that the `Crawler` object is a key part to functional testing.
+
+The `Crawler` object now contains the Response for the blog show page. We need to test that the link we navigated took us to the right page. We can use the `$blogTitle` value we retrieved earlier to check this against the title in the Response.
+
+Run the tests to ensure that navigation between the homepage and the blog show pages is working correctly.
+
+```shell
+$ phpunit tests/Blogger/BlogBundle/Controller/PageControllerTest.php
+```
+
+Now you have an understanding of how to navigate through the website pages when functional testing, lets move onto testing forms.
+
+### Testing the Contact Page
