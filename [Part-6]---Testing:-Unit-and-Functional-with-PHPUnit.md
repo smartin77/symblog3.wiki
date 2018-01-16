@@ -612,3 +612,47 @@ $ phpunit tests/Blogger/BlogBundle/Controller/PageControllerTest.php
 Now you have an understanding of how to navigate through the website pages when functional testing, lets move onto testing forms.
 
 ### Testing the Contact Page
+Users of symblog are able to submit contact enquiries by completing the form on the contact page `http://symblog.dev/contact` (or `http://localhost:8000/contact`). Lets test that submissions of this form work correctly. First we need to outline what should happen when the form is successfully submitted (successfully submitted in this case means there are no errors present in the form).
+
+1. Navigate to contact page
+2. Populate contact form with values
+3. Submit form
+4. Check email was sent to symblog
+5. Check response to client contains notification of successful contact
+
+So far we have explored enough to be able to complete steps 1 and 5 only. We will now look at how to test the 3 middle steps.
+
+Add a new method `testContact()` to the `PageControllerTest` class located at `tests/Blogger/BlogBundle/Controller/PageControllerTest.php`.
+
+```php
+// tests/Blogger/BlogBundle/Controller/PageControllerTest.php
+
+public function testContact()
+{
+    $client = static::createClient();
+
+    $crawler = $client->request('GET', '/contact');
+
+    $this->assertEquals(1, $crawler->filter('h1:contains("Contact symblog")')->count());
+
+    // Select based on button value, or id or name for buttons
+    $form = $crawler->selectButton('Submit')->form();
+
+    $form['blogger_blogbundle_enquirytype[name]']       = 'name';
+    $form['blogger_blogbundle_enquirytype[email]']      = 'email@email.com';
+    $form['blogger_blogbundle_enquirytype[subject]']    = 'Subject';
+    $form['blogger_blogbundle_enquirytype[body]']       = 'The comment body must be at least 50 characters long as there is a validation constrain on the Enquiry entity';
+
+    $crawler = $client->submit($form);
+
+    $this->assertEquals(1, $crawler->filter('.blogger-notice:contains("Your contact enquiry was successfully sent. Thank you!")')->count());
+}
+```
+
+We begin in the usual fashion, making a request to the `/contact` URL, and checking the page contains the correct `H1` title. Next we use the `Crawler` to select the form submit button. The reason we select the button and not the form is that a form may contain multiple buttons that we may want to click independently. From the selected button we are able to retrieve the form. We are able to set the form values using the array subscript notation `[]`. Finally the form is passed to the client `submit()` method to actually submit the form. As usual, we receive a `Crawler` instance back. Using the `Crawler` response we check to ensure the flash message is present in the returned response. Run the test to check everything is functioning correctly.
+
+```shell
+$ phpunit tests/Blogger/BlogBundle/Controller/PageControllerTest.php
+```
+
+The tests failed. We are given the following output from PHPUnit.
