@@ -638,12 +638,12 @@ public function testContact()
     // Select based on button value, or id or name for buttons
     $form = $crawler->selectButton('Submit')->form();
 
-    $form['blogger_blogbundle_enquirytype[name]']       = 'name';
-    $form['blogger_blogbundle_enquirytype[email]']      = 'email@email.com';
-    $form['blogger_blogbundle_enquirytype[subject]']    = 'Subject';
-    $form['blogger_blogbundle_enquirytype[body]']       = 'The comment body must be at least 50 characters long as there is a validation constrain on the Enquiry entity';
+    $form['enquiry[name]']       = 'name';
+    $form['enquiry[email]']      = 'email@email.com';
+    $form['enquiry[subject]']    = 'Subject';
+    $form['enquiry[body]']       = 'The comment body must be at least 50 characters long as there is a validation constrain on the Enquiry entity';
 
-    $crawler = $client->submit($form);
+    $client->submit($form);
 
     $this->assertEquals(1, $crawler->filter('.blogger-notice:contains("Your contact enquiry was successfully sent. Thank you!")')->count());
 }
@@ -679,7 +679,7 @@ public function testContact()
 {
     // ..
 
-    $crawler = $client->submit($form);
+    $client->submit($form);
 
     // Need to follow redirect
     $crawler = $client->followRedirect();
