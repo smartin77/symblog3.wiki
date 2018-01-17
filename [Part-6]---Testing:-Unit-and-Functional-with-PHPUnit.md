@@ -746,3 +746,85 @@ Now re run the tests to check everything is working correctly.
 ```shell
 $ phpunit tests/Blogger/BlogBundle/Controller/PageControllerTest.php
 ```
+
+### Testing Adding Blog Comments
+Lets now use the knowledge we have gained from the previous tests on the contact page to test the process of submitting a blog comment. Again we outline what should happen when the form is successfully submitted.
+
+1. Navigate to a blog page
+2. Populate comment form with values
+3. Submit form
+4. Check new comment is added to end of blog comment list
+5. Also check sidebar latest comments to ensure comment is at top of list
+
+Create a new file located at tests/Blogger/BlogBundle/Controller/BlogControllerTest.php and add in the following.
+
+```php
+<?php
+// tests/Blogger/BlogBundle/Controller/BlogControllerTest.php
+
+namespace Blogger\BlogBundle\Tests\Controller;
+
+use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
+
+class BlogControllerTest extends WebTestCase
+{
+    public function testAddBlogComment()
+    {
+        $client = static::createClient();
+
+        $crawler = $client->request('GET', '/1/a-day-with-symfony');
+
+        $this->assertEquals(1, $crawler->filter('h2:contains("A day with Symfony2")')->count());
+
+        // Select based on button value, or id or name for buttons
+        $form = $crawler->selectButton('Submit')->form();
+
+        $crawler = $client->submit($form, array(
+            'blogger_blogbundle_commenttype[user]'          => 'name',
+            'blogger_blogbundle_commenttype[comment]'       => 'comment',
+        ));
+
+        // Need to follow redirect
+        $crawler = $client->followRedirect();
+
+        // Check comment is now displaying on page, as the last entry. This ensure comments
+        // are posted in order of oldest to newest
+        $articleCrawler = $crawler->filter('section .previous-comments article')->last();
+
+        $this->assertEquals('name', $articleCrawler->filter('header span.highlight')->text());
+        $this->assertEquals('comment', $articleCrawler->filter('p')->last()->text());
+
+        // Check the sidebar to ensure latest comments are display and there is 10 of them
+
+        $this->assertEquals(10, $crawler->filter('aside.sidebar section')->last()
+            ->filter('article')->count()
+        );
+
+        $this->assertEquals('name', $crawler->filter('aside.sidebar section')->last()
+            ->filter('article')->first()
+            ->filter('header span.highlight')->text()
+        );
+    }
+}
+```
+
+We jump straight in this time with the entire test. Before we begin dissecting the code, run the tests for this file to ensure everything is working correctly.
+
+```shell
+$ phpunit tests/Blogger/BlogBundle/Controller/BlogControllerTest.php
+```
+
+PHPUnit should inform you that the 1 test was executed successfully. Looking at the code for the `testAddBlogComment()` we can see things begin in the usual format, creating a client, requesting a page and checking the page we are on is correct. We then proceed to get the add comment form, and submit the form. The way we populate the form values is slightly different than the previous version. This time we use the 2nd argument of the client `submit()` method to pass in the values for the form.
+
+#### Tip
+> We could also use the Object Oriented interface to set the values of the form fields. Some examples are shown below.
+
+```php
+// Tick a checkbox
+$form['show_emal']->tick();
+
+// Select an option or a radio
+$form['gender']->select('Male');
+```
+
+After submitting the form, we request the client should follow the redirect so we can check the response. We use the `Crawler` again to get the last blog comment, which should be the one we just submitted. Finally we check the latest comments in the sidebar to check the comment is also the first one in the list.
