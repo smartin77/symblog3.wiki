@@ -918,3 +918,10 @@ $ phpunit tests/Blogger/BlogBundle/Entity/Repository/BlogRepositoryTest.php
 ```
 
 ## Code Coverage
+Before we move on lets quickly touch on code coverage. Code coverage gives us an insight into which parts of the code are executed when the tests are run. Using this we can see the parts of our code that have no tests run on them, and determine if we need to write test for them.
+
+To output the code coverage analysis for your application run the following
+
+This will output the code coverage analysis to the folder phpunit-report. Open the index.html file in your browser to see the analysis output.
+
+See the [Code Coverage Analysis](https://phpunit.de/manual/current/en/code-coverage-analysis.html) chapter in the PHPUnit documentation for more information.
