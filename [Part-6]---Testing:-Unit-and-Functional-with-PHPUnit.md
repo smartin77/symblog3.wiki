@@ -845,3 +845,76 @@ $client->submit($form, array(
 After submitting the form, we request the client should follow the redirect so we can check the response. We use the `Crawler` again to get the last blog comment, which should be the one we just submitted. Finally we check the latest comments in the sidebar to check the comment is also the first one in the list.
 
 ### Blog Repository
+The last part of the functional testing we will explore in this chapter is testing a Doctrine 2 repository. Create a new file located at `tests/Blogger/BlogBundle/Repository/BlogRepositoryTest.php` and add the following content.
+
+```php
+<?php
+// tests/Blogger/BlogBundle/Repository/BlogRepositoryTest.php
+
+namespace Blogger\BlogBundle\Tests\Repository;
+
+use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
+
+class BlogRepositoryTest extends WebTestCase
+{
+    /**
+     * @var \Blogger\BlogBundle\Entity\Repository\BlogRepository
+     */
+    private $blogRepository;
+
+    public function setUp()
+    {
+        $kernel = static::createKernel();
+        $kernel->boot();
+        $this->blogRepository = $kernel->getContainer()
+            ->get('doctrine.orm.entity_manager')
+            ->getRepository('BloggerBlogBundle:Blog');
+    }
+
+    public function testGetTags()
+    {
+        $tags = $this->blogRepository->getTags();
+
+        $this->assertTrue(count($tags) > 1);
+        $this->assertContains('symblog', $tags);
+    }
+
+    public function testGetTagWeights()
+    {
+        $tagsWeight = $this->blogRepository->getTagWeights(
+            array('php', 'code', 'code', 'symblog', 'blog')
+        );
+
+        $this->assertTrue(count($tagsWeight) > 1);
+
+        // Test case where count is over max weight of 5
+        $tagsWeight = $this->blogRepository->getTagWeights(
+            array_fill(0, 10, 'php')
+        );
+
+        $this->assertTrue(count($tagsWeight) >= 1);
+
+        // Test case with multiple counts over max weight of 5
+        $tagsWeight = $this->blogRepository->getTagWeights(
+            array_merge(array_fill(0, 10, 'php'), array_fill(0, 2, 'html'), array_fill(0, 6, 'js'))
+        );
+
+        $this->assertEquals(5, $tagsWeight['php']);
+        $this->assertEquals(3, $tagsWeight['js']);
+        $this->assertEquals(1, $tagsWeight['html']);
+
+        // Test empty case
+        $tagsWeight = $this->blogRepository->getTagWeights(array());
+
+        $this->assertEmpty($tagsWeight);
+    }
+}
+```
+
+As we want to perform tests that require a valid connection to the database we extend the WebTestCase again as this allows us to bootstrap the Symfony2 Kernel. Run this test for this file using the following command.
+
+```shell
+$ phpunit tests/Blogger/BlogBundle/Entity/Repository/BlogRepositoryTest.php
+```
+
+## Code Coverage
