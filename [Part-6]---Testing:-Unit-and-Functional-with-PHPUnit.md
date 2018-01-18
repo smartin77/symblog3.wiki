@@ -922,6 +922,10 @@ Before we move on lets quickly touch on code coverage. Code coverage gives us an
 
 To output the code coverage analysis for your application run the following
 
+```shell
+$ phpunit --coverage-html ./phpunit-report
+```
+
 This will output the code coverage analysis to the folder phpunit-report. Open the index.html file in your browser to see the analysis output.
 
 See the [Code Coverage Analysis](https://phpunit.de/manual/current/en/code-coverage-analysis.html) chapter in the PHPUnit documentation for more information.
