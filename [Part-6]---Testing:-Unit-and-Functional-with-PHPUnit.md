@@ -926,5 +926,8 @@ This will output the code coverage analysis to the folder phpunit-report. Open t
 
 See the [Code Coverage Analysis](https://phpunit.de/manual/current/en/code-coverage-analysis.html) chapter in the PHPUnit documentation for more information.
 
+#### Note
+> If you get error `No code coverage driver is available` you have to install [Xdebug](https://xdebug.org/download.php) extension.
+
 ## Conclusion
 We have covered a number of key areas with regards to testing. We have explored both unit and functional testing to ensure our website is functioning correctly. We have seen how to simulate browser requests and how to use the Symfony `Crawler` class to check the Response from these requests.
