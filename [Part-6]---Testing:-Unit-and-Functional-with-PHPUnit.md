@@ -772,7 +772,7 @@ class BlogControllerTest extends WebTestCase
     {
         $client = static::createClient();
 
-        $crawler = $client->request('GET', '/1/a-day-with-symfony');
+        $crawler = $client->request('GET', '/1/a-day-with-symfony2');
 
         $this->assertEquals(1, $crawler->filter('h2:contains("A day with Symfony2")')->count());
 
