@@ -827,4 +827,19 @@ $form['show_emal']->tick();
 $form['gender']->select('Male');
 ```
 
+#### Tip
+> If you need to have [CSFR](https://www.owasp.org/index.php/Cross-Site_Request_Forgery_(CSRF)) token, you can use following extraction
+
+```php
+$extract = $crawler->filter('input[name="blogger_blogbundle_comment[_token]"]')
+    ->extract(array('value'));
+$csrf_token = $extract[0];
+
+$client->submit($form, array(
+    'blogger_blogbundle_comment[_token]'        => $csrf_token,
+    'blogger_blogbundle_comment[user]'          => 'name',
+    'blogger_blogbundle_comment[comment]'       => 'comment',
+));
+```
+
 After submitting the form, we request the client should follow the redirect so we can check the response. We use the `Crawler` again to get the last blog comment, which should be the one we just submitted. Finally we check the latest comments in the sidebar to check the comment is also the first one in the list.
