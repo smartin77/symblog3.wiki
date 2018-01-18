@@ -925,3 +925,6 @@ To output the code coverage analysis for your application run the following
 This will output the code coverage analysis to the folder phpunit-report. Open the index.html file in your browser to see the analysis output.
 
 See the [Code Coverage Analysis](https://phpunit.de/manual/current/en/code-coverage-analysis.html) chapter in the PHPUnit documentation for more information.
+
+## Conclusion
+We have covered a number of key areas with regards to testing. We have explored both unit and functional testing to ensure our website is functioning correctly. We have seen how to simulate browser requests and how to use the Symfony `Crawler` class to check the Response from these requests.
