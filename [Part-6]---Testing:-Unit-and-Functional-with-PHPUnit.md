@@ -779,17 +779,17 @@ class BlogControllerTest extends WebTestCase
         // Select based on button value, or id or name for buttons
         $form = $crawler->selectButton('Submit')->form();
 
-        $crawler = $client->submit($form, array(
-            'blogger_blogbundle_commenttype[user]'          => 'name',
-            'blogger_blogbundle_commenttype[comment]'       => 'comment',
+        $client->submit($form, array(
+            'blogger_blogbundle_comment[user]'          => 'name',
+            'blogger_blogbundle_comment[comment]'       => 'comment',
         ));
 
         // Need to follow redirect
-        $crawler = $client->followRedirect();
+        $client->followRedirect();
 
         // Check comment is now displaying on page, as the last entry. This ensure comments
         // are posted in order of oldest to newest
-        $articleCrawler = $crawler->filter('section .previous-comments article')->last();
+        $articleCrawler = $crawler->filter('#comments .comment')->last();
 
         $this->assertEquals('name', $articleCrawler->filter('header span.highlight')->text());
         $this->assertEquals('comment', $articleCrawler->filter('p')->last()->text());
