@@ -65,10 +65,10 @@ On windows you can use any WAMP (Windows Apache MySQL Php) service. I ([smartin7
 Click on button "Apache config"...
 
 On opened view click to plus button beneath "Virtual Server" tab. There will be new virtual host added. Click on it and edit:
-Host IP: leave *
-Port: for example 8000
-Server name: localhost
-_project will be available on `http://localhost:8000`_
+> Host IP: leave *
+> Port: for example 8000
+> Server name: localhost
+> _project will be available on `http://localhost:8000`_
 
 Document Root: path to your installation of symfony and folder /web inside it (for example: `d:/dev/sfprojects/symblog3/web/`)
 
