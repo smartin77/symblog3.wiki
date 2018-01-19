@@ -100,7 +100,7 @@ Inside .htaccess file in `/web` directory of your project replace all app.php de
 By default Symfony framework is switched to prod environment without toolbar.
 
 #### Tip
-> I you want to avoid starting project from `/web` directory and you batter want to use root of your project, put following .htaccess file to root of your project:
+> I you want to avoid starting project from `/web` directory and you better want to use root of your project, put following .htaccess file to root of your project:
 <pre>
 &lt;IfModule mod_rewrite.c&gt;
         RewriteEngine On
