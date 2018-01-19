@@ -72,7 +72,7 @@ Server name: localhost
 </pre>
 _project will be available on `http://localhost:8000`_
 
-Document Root: path to your installation of symfony and folder /web inside it (for example: `d:/dev/sfprojects/symblog3/web/`)
+Document Root: path to your installation of symfony and folder /web inside it (for example: `c:/dev/sfprojects/symblog3/web/`)
 
 Also click to plus button uder the "Folder:" and use this same path. Click on this path. New view labelled "Directory" will be opened and there set these options:
 Check options Follow Symlinks, Includes, Indexes
