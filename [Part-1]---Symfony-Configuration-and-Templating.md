@@ -81,7 +81,7 @@ Also click to plus button uder the "Folder:" and use this same path. Click on th
 Check options Follow Symlinks, Includes, Indexes
 Allow Override: All
 
-After you confirm this setting apeche will be restarted. And you can check project on Server name and Port address in your browser.
+After you confirm this setting apache will be restarted. And you can check project on Server name and Port address in your browser.
 
 #### Note
 > Please read UwAmp documentation how to setup php.ini (php_uwamp.ini) for UwAmp.
