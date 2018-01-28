@@ -28,13 +28,8 @@ This tutorial aims to cover the common tasks you are faced with when creating we
 * Asset Management
 * Emailing
 * Environments
-* Customising Error pages
-* Security
-* The User & Sessions
 * CRUD Generation
-* Caching
 * Testing
-* Deployment
 
 Symfony is highly customisable and provides a number of different ways to perform the same task. Some examples of this include writing configuration options in YAML, XML, PHP, or Annotation, and creating templates using Twig or PHP. To keep this tutorial simple we will use YAML and Annotations for configuration and Twig for templating. The Symfony book provides a great resource for examples of how to use the other methods. If other people would like to contribute to the completion of alternative methods simply fork the repository on Github and send over the pull requests :)
 
