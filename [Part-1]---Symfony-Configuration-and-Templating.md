@@ -157,7 +157,7 @@ Upon completion of the generator Symfony will have constructed the basic bundle 
 > You don’t have to use the generator tasks that Symfony provides, they are simply there to assist you. You could have manually created the Bundle folder structure and files. While it is not mandatory to use the generators, they do provide some benefits such as they are quick to use and perform all tasks required to get the bundle up and running. One such example is registering the bundle.
 
 #### Notice
-> From version 3.3.3 Symfony Bundle generator can return notice "Edit composer.json file and register namespace in `autoload` section". This [Symfony issue](https://github.com/sensiolabs/SensioGeneratorBundle/issues/555) tou can fix:
+> From version 3.3.3 Symfony Bundle generator can return notice "Edit composer.json file and register namespace in `autoload` section". This [Symfony issue](https://github.com/sensiolabs/SensioGeneratorBundle/issues/555) you can fix:
 
 ```json
 "autoload": {
