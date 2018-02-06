@@ -93,14 +93,15 @@ You should now be able to visit `http://symblog.dev/app_dev.php` or `http://loca
 If this is your first visit to the Symfony welcome page, take some time to view the demo pages. Each demo page provides code snippets that demonstrate how each page works behind the scenes. [Demo pages](https://symfony.com/blog/introducing-the-symfony-demo-application) are no longer in standard Symfony bundle, but you can download it separatelly: https://symfony.com/blog/introducing-the-symfony-demo-application.
 
 ## Switch to DEV environment
-Inside .htaccess file in `/web` directory of your project replace all app.php declarations with app_dev.php. Use it only for development.
+As you may noticed we are starting browsing with `app_dev.php`. Inside `/web` directory of your project, you can find two starting files `app.php` and `app_dev.php`. The `app.php` is for production environment and `app_dev.php` for development environment. In `/web` directory you can also find `.htaccess` file. Our server has its document root set to the `/web`, but there are `index.html` or `index.php` missing, so server look into `.htaccess` first and run application as specified in this file. If you want to switch to development (`dev`) by default, you have to replace all `app.php` declarations with `app_dev.php`. Use it only for development.
+You can now use `http://symblog.dev/` or `http://localhost:8000` in browser to see our application.
 
 #### Warning
 > Do not use .htaccess with app_dev.php on production!
 
 #### Note
 > You will also notice a toolbar at the bottom of the welcome screen. This is the developer toolbar and provides you will invaluable information about the state of the application. Information including the page execution time, memory usage, database queries, authentication state and much more can be viewed from this toolbar. By default the toolbar is only visible when running in the `dev` environment, as providing the toolbar in production would be a big security risk as it exposes a lot of the internals of your application. References to the toolbar will be made through this tutorial as we introduce new features.
-By default Symfony framework is switched to prod environment without toolbar.
+By default Symfony framework is switched to `prod` environment without toolbar.
 
 #### Tip
 > I you want to avoid starting project from `/web` directory and you better want to use root of your project, put following .htaccess file to root of your project:
