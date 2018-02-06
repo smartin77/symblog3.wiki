@@ -135,6 +135,9 @@ Bundles are the basic building block of any Symfony application, in fact the Sym
 #### Tip
 > A good understanding of namespaces can help eliminate common problems you may face when folder structures do not correctly map to namespace structures.
 
+#### Notice
+> In Symfony versions prior to 3.4, it was recommended to organize your own application code using bundles. This is no longer recommended and bundles should only be used to share code and features between multiple applications.
+
 ### Creating the bundle
 To encapsulate the functionality for the blog we will create a Blog bundle. This will house all the required files and so could easily be dropped into another Symfony application. Symfony provides a number of tasks to assist us when performing common operations. One such task is the bundle generator.
 
