@@ -94,8 +94,8 @@ If this is your first visit to the Symfony welcome page, take some time to view 
 
 ## Switch to DEV environment
 As you may noticed we are starting browsing with `app_dev.php`.
-You can find two starting files `app.php` and `app_dev.php` inside `/web` directory of our project. The `app.php` is for production environment and `app_dev.php` for development environment. In `/web` directory, where our server has its document root you can also find `.htaccess` file. There are no `index.html` or `index.php`, so server looks into `.htaccess` first and run application as specified in this file.
-If you want to switch to development (`dev`) by default, you have to replace all `app.php` declarations with `app_dev.php`.
+You can find two starting files `app.php` and `app_dev.php` inside `/web` directory of our project. The `app.php` is for production (`prod`) environment and `app_dev.php` for development (`dev`) environment. In `/web` directory, where our server has its document root you can also find `.htaccess` file. There are no `index.html` or `index.php`, so server looks into `.htaccess` first and run application as specified in this file.
+If you want to switch to `dev` environment by default, you have to replace all `app.php` or `app\.php` declarations with `app_dev.php` or `app_dev\.php`.
 You can now use `http://symblog.dev/` or `http://localhost:8000` in browser to see our application.
 
 #### Warning
