@@ -130,7 +130,7 @@ You can also set basic project settings in `app/config/parameters.yml` file.
 Now you should be able to see default Symfony welcome screen again.
 
 ## Bundles: Symfony Building Blocks
-Bundles are the basic building block of any Symfony application, in fact the Symfony framework is itself a bundle. Bundles allow us to separate functionality to provide reusable units of code. They encapsulate the entire needs to support the bundles purpose including the controllers, the model, the templates, and the various resources such as images and CSS. We will create a bundle for our website in the namespace Blogger. If you are not familiar with namespaces in PHP you should spend some time reading up on them as they are heavily used in Symfony, everything is namespaced. See the Symfony autoloader for specific details on how Symfony achieves autoloading.
+[Bundles](https://symfony.com/doc/3.3/bundles.html) are the basic building block of any Symfony application, in fact the Symfony framework is itself a bundle. Bundles allow us to separate functionality to provide reusable units of code. They encapsulate the entire needs to support the bundles purpose including the controllers, the model, the templates, and the various resources such as images and CSS. We will create a bundle for our website in the namespace Blogger. If you are not familiar with namespaces in PHP you should spend some time reading up on them as they are heavily used in Symfony, everything is namespaced. See the Symfony autoloader for specific details on how Symfony achieves autoloading.
 
 #### Tip
 > A good understanding of namespaces can help eliminate common problems you may face when folder structures do not correctly map to namespace structures.
