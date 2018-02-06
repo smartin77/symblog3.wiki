@@ -86,7 +86,7 @@ After you confirm this setting apache will be restarted. And you can check proje
 #### Note
 > Please read UwAmp documentation how to setup php.ini (php_uwamp.ini) for UwAmp.
 
-You should now be able to visit `http://symblog.dev/app_dev.php` or `http://localhost:8000` depending on your preferred setup of virtual server.
+You should now be able to visit `http://symblog.dev/app_dev.php` or `http://localhost:8000/app_dev.php` depending on your preferred setup of virtual server.
 
 ![Symfony 3 welcome page](https://i.imgur.com/Vln5I61.jpg)
 
