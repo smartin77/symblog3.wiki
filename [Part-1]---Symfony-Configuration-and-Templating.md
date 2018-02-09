@@ -187,7 +187,7 @@ If you want to avoid manipulate for each bundle use this:
     },
 ```
 #### Warnig
-> Previous example is not good idea for performance!
+> Abovementioned example is not good idea for performance!
 
 ### Registering the bundle
 Our new bundle BloggerBlogBundle has been registered in the Kernel located at app/AppKernel.php. Symfony requires us to register all bundles that the application needs to use. You will also notice that some bundles are only registered when in the dev or test environments. Loading these bundles in the prod (production) environment would introduce additional overhead for functionality that wouldn’t be used. The snippet below shows how the BloggerBlogBundle has been registered.
