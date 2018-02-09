@@ -154,7 +154,7 @@ $ php bin/console generate:bundle --namespace=Blogger/BlogBundle --format=yml --
 
 Read more about [bundle generation](https://symfony.com/doc/current/bundles/SensioGeneratorBundle/commands/generate_bundle.html) in Symfony Documentation.
 
-#### Note
+#### Notice
 > Commands of Symfony lower than version 3 starts with `app/console`. From version 3 of Symfony commands are starting with `bin/console`
 
 Upon completion of the generator Symfony will have constructed the basic bundle layout. A few important changes need to be noted here.
@@ -186,6 +186,8 @@ If you want to avoid manipulate for each bundle use this:
         
     },
 ```
+#### Warnig
+> Previous example is not good ide for porformance
 
 ### Registering the bundle
 Our new bundle BloggerBlogBundle has been registered in the Kernel located at app/AppKernel.php. Symfony requires us to register all bundles that the application needs to use. You will also notice that some bundles are only registered when in the dev or test environments. Loading these bundles in the prod (production) environment would introduce additional overhead for functionality that wouldn’t be used. The snippet below shows how the BloggerBlogBundle has been registered.
