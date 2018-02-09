@@ -269,7 +269,7 @@ class DefaultController extends Controller
 > You shouldn't use `BloggerBlogBundle:Default:index.html.twig`. Use `@BloggerBlog/Default/index.html.twig` instead. Because of better performance.
 
 #### Tip
-> If you want to use `BloggerBlogBundle:Default:index.html.twig` anyway, then check if you have templating engines set to twig in `config.yml`
+> If you want to use `BloggerBlogBundle:Default:index.html.twig` anyway, then check if you have templating engines set to `twig` in `config.yml`
 
 ```yml
 # app/config/config.yml
