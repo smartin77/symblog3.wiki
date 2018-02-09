@@ -265,7 +265,24 @@ class DefaultController extends Controller
 }
 ```
 
-#### The Template (The View)
+#### Notice
+> You shouldn't use `BloggerBlogBundle:Default:index.html.twig`. Use `@BloggerBlog/Default/index.html.twig` instead. Because of better performance.
+
+#### Tip
+> If you want to use `BloggerBlogBundle:Default:index.html.twig` anyway, then check if you have templating engines set to twig in `config.yml`
+
+```yml
+# app/config/config.yml
+
+framework:
+    #...
+    #serializer: { enable_annotations: true }
+    templating:
+        engines: ['twig']
+    #...
+```
+
+### The Template (The View)
 As you can see the template is very simple. It prints out Hello followed by the name argument passed over from the controller.
 
 ```twig
