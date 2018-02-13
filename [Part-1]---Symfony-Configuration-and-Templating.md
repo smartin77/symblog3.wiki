@@ -316,7 +316,7 @@ We have 2 options by default when using Symfony for templating; [Twig](https://t
 These are just some of the benefits of Twig. For more reasons why you should use Twig see the official [Twig](https://twig.symfony.com/) site.
 
 ### Layout Structure
-As Twig supports template inheritance, we are going to use the [Three level inheritance](https://symfony.com/doc/current/templating/inheritance.html) approach. This approach allows us to modify the view at 3 distinct levels within the application, giving us plenty of room for customisations.
+As Twig supports template inheritance, we are going to use the [Three level inheritance](https://symfony.com/doc/3.3/templating/inheritance.html) approach. This approach allows us to modify the view at 3 distinct levels within the application, giving us plenty of room for customisations.
 
 #### Main Template - Level 1
 Lets start by creating our basic block level template for symblog. We need 2 files here, the template and the CSS. As Symfony supports [HTML5](http://diveintohtml5.info/) we will also be using it.
