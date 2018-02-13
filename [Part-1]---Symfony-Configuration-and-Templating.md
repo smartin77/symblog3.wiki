@@ -282,6 +282,9 @@ framework:
     #...
 ```
 
+#### Notice
+> From Symfony version 3.4, the `DefaultController` is simpler and it only renders simple template with plain text.
+
 ### The Template (The View)
 As you can see the template is very simple. It prints out Hello followed by the name argument passed over from the controller.
 
