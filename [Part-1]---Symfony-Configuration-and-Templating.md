@@ -515,8 +515,7 @@ Now lets add a route for our homepage. Update the Bundle routing config located 
 BloggerBlogBundle_homepage:
     path:  /
     defaults: { _controller: BloggerBlogBundle:Page:index }
-    requirements:
-        methods:  [GET]
+    methods:  [GET]
 ```
 
 Lastly we need to remove the default route for the Symfony welcome screen. Remove the `app` route at the bottom of the routing file located at `app/config/routing.yml`.
