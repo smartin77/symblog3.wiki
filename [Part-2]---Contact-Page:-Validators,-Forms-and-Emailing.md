@@ -163,7 +163,7 @@ As you can see this class just defines some protected members and the accessors 
 Next we will create the form. Symfony comes bundled with a very powerful form framework that makes the tedious task of dealing with forms easy. As with all Symfony components, it can be used outside of Symfony in your own projects. The [Form Component Source](https://github.com/symfony/Form) is available on Github. We will begin by creating an `AbstractType` class that represents the enquiry form. We could have created the form directly in the controller and not bothered with this class, however separating the form into its own class allows us to reuse the form throughout the application. It also prevents us cluttering up the controller. After all, the controller is supposed to be simple. It purpose is to provide the glue between the Model and the View.
 
 ### EnquiryType
-reate a new file located at `src/Blogger/BlogBundle/Form/EnquiryType.php` and paste in the following content.
+Create a new file located at `src/Blogger/BlogBundle/Form/EnquiryType.php` and paste in the following content.
 
 ```php
 <?php
