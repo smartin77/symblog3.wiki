@@ -313,13 +313,13 @@ For our contact form, we will opt for the middle ground. Replace the template co
 
 As you can see, we use 4 new Twig methods to render the form.
 
-The first method `form_start` renders form opening tag with its attributes.
+The first method `form_start` renders the start tag of the form, including the correct enctype attribute when using file uploads.
 
 The second method `form_errors` will render any errors the form has in the event that validation failed.
 
 The third method `form_row `outputs the entire elements related to each form field. This include any errors for the field, the field label and the actual field element.
 
-Finally we use the `form_end` method with form tag closing.
+Finally we use the `form_end` renders the end tag of the form and any fields that have not yet been rendered, in case you rendered each field yourself. This is useful for rendering hidden fields and taking advantage of the automatic CSRF Protection.
 
 #### Note
 > Cross-site request forgery ([CSRF](http://symfony.com/doc/current/components/form.html#csrf-protection)) is explained in details in the Forms chapter of the Symfony book.
