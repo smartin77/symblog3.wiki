@@ -145,7 +145,7 @@ As you can see this class just defines some protected members and the accessors 
 // ..
     "autoload": {
         "psr-4": {
-            "": "src/"
+            "Blogger\\BlogBundle\\": "src/Blogger/BlogBundle/"
         },
         "classmap": [ "app/AppKernel.php", "app/AppCache.php" ]
     },
